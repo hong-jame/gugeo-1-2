@@ -1,0 +1,208 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>새말 만들기 · 단어의 세계 ②</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#6b4e9e; --brand2:#8a6db8; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#f0ecf7; --ok:#6b4e9e; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.violet{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  /* method cards */
+  .method{border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;margin:9px 0}
+  .method .h{font-weight:800;font-size:15.5px;color:var(--brand)}
+  .method .eq{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px;font-weight:700;font-size:14.5px}
+  .method .p{background:var(--soft);border-radius:8px;padding:4px 9px}
+  .method .p.cut{background:#fdf1e3;color:var(--warn)}
+  .method .arr{color:var(--sub)}
+  .method .res{background:#efe9f7;color:var(--brand);border-radius:8px;padding:4px 10px;font-weight:800}
+  .word-big{text-align:center;font-size:24px;font-weight:800;color:var(--brand);margin:6px 0 4px;letter-spacing:1px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .hintline{text-align:center;font-size:13px;color:var(--sub);margin-bottom:8px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#efe9f7;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  /* trend cards */
+  .trend{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#fbfbf9}
+  .trend .w{font-size:19px;font-weight:800;color:var(--brand)}
+  .trend .mean{font-size:13.5px;color:var(--sub);margin:3px 0 2px}
+  .tapmore{color:var(--brand);font-weight:800;font-size:13.5px;cursor:pointer;display:inline-block;margin-top:6px}
+  .reveal{display:none;margin-top:7px;background:var(--soft);border:1px solid #ddd2ee;border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.5}
+  .reveal.show{display:block;animation:f .3s}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>새말 만들기 <small>3단원 단어의 세계 · ② 새말의 형성 원리</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="how" class="on">🆕 새말 만드는 법</button>
+    <button data-t="game">🔍 분석 게임</button>
+    <button data-t="trend">🍰 요즘 유행어</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== HOW ===== -->
+  <section id="how" class="on">
+    <div class="card">
+      <span class="eyebrow">🆕 새말이란?</span>
+      <h2 class="big" style="font-size:18px">새로 생겨난 말</h2>
+      <p class="lead">새로운 <b>사물·개념</b>이 생기거나, 외국어를 <b>우리말로 다듬으면</b> 새말이 만들어져.</p>
+      <div class="kbox violet"><b>예)</b> ‘스마트폰’(새 물건) · ‘누리꾼’(‘네티즌’을 다듬은 말)</div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🏭 만드는 방식 4가지</span>
+      <div class="method"><div class="h">① 합성 — 어근 + 어근</div>
+        <div class="eq"><span class="p">둘레</span><span class="arr">+</span><span class="p">길</span><span class="arr">→</span><span class="res">둘레길</span></div></div>
+      <div class="method"><div class="h">② 파생 — 어근 + 접사</div>
+        <div class="eq"><span class="p">누리</span><span class="arr">+</span><span class="p">-꾼</span><span class="arr">→</span><span class="res">누리꾼</span></div></div>
+      <div class="method"><div class="h">③ 앞부분 따기 — 각 단어의 앞을 따서</div>
+        <div class="eq"><span class="p cut">먹</span>는 <span class="p cut">방</span>송<span class="arr">→</span><span class="res">먹방</span></div></div>
+      <div class="method"><div class="h">④ 앞·뒤 따기 — 앞 단어는 앞, 뒤 단어는 뒤</div>
+        <div class="eq"><span class="p cut">쫄</span>면<span class="arr">+</span>떡<span class="p cut">볶이</span><span class="arr">→</span><span class="res">쫄볶이</span></div></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('game')">분석 게임 하러 →</button></div>
+  </section>
+
+  <!-- ===== GAME ===== -->
+  <section id="game">
+    <div class="card" style="padding-bottom:8px">
+      <span class="eyebrow">🔍 새말 분석 게임</span>
+      <h2 class="big" style="font-size:18px">어떤 방식으로 만들었을까?</h2>
+      <p class="lead">힌트를 보고 만든 방식을 골라 봐!</p>
+    </div>
+    <div id="gameList"></div>
+    <div class="scoreline" id="gameScore"></div>
+    <div style="text-align:center;margin:8px 0"><button class="btn" onclick="go('trend')">요즘 유행어 보러 →</button></div>
+  </section>
+
+  <!-- ===== TREND ===== -->
+  <section id="trend">
+    <div class="card">
+      <span class="eyebrow">🍰 요즘 유행어 뜯어보기</span>
+      <h2 class="big" style="font-size:18px">이 말도 다 원리가 있어!</h2>
+      <p class="lead">평소 쓰는 말도 새말 원리로 만들어졌어. 눌러서 확인해 봐.</p>
+      <div id="trendList"></div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 3단원 단어의 세계 · ② 새말 만들기<br>진도와 점수는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 새말 분석 게임 ===== */
+const GAME=[
+  {w:"소금빵",hint:"소금 + 빵 (둘 다 뜻이 있는 말)",a:"합성",ex:"어근 ‘소금’ + 어근 ‘빵’ → 합성!"},
+  {w:"캠핑족",hint:"캠핑 + -족 (‘-족’은 뜻을 더하는 접사)",a:"파생",ex:"어근 ‘캠핑’ + 접사 ‘-족’ → 파생!"},
+  {w:"먹방",hint:"‘먹는 방송’에서 따온 말",a:"앞따기",ex:"‘먹는 방송’의 앞 글자 먹·방 → 앞부분 따기!"},
+  {w:"쫄볶이",hint:"쫄면 + 떡볶이",a:"앞뒤따기",ex:"‘쫄면’의 앞 + ‘떡볶이’의 뒤 → 앞·뒤 따기!"},
+  {w:"둘레길",hint:"둘레 + 길 (둘 다 뜻이 있음)",a:"합성",ex:"어근 ‘둘레’ + 어근 ‘길’ → 합성!"},
+  {w:"인강",hint:"‘인터넷 강의’에서 따온 말",a:"앞따기",ex:"‘인터넷 강의’의 앞 글자 인·강 → 앞부분 따기!"},
+];
+const G_OPS=[["합성","합성 (어근+어근)"],["파생","파생 (어근+접사)"],["앞따기","앞부분 따기"],["앞뒤따기","앞·뒤 따기"]];
+/* ===== 유행어 ===== */
+const TREND=[
+  {w:"붕세권",mean:"붕어빵 파는 곳이 가까운 동네",how:"‘붕어빵’의 <b>붕</b> + ‘역세권’의 <b>세권</b> → 앞·뒤를 섞어 만든 말"},
+  {w:"겉바속촉",mean:"겉은 바삭, 속은 촉촉",how:"‘<b>겉</b>은 <b>바</b>삭 <b>속</b>은 <b>촉</b>촉’ 각 부분의 앞 글자를 따서 만든 말"},
+  {w:"득템",mean:"좋은 물건을 얻음",how:"‘얻을 <b>득(得)</b>’ + ‘아이<b>템</b>(item)’ → 한자어 + 외래어를 섞어 만든 말"},
+  {w:"누리집",mean:"‘홈페이지’를 다듬은 우리말",how:"‘세상’을 뜻하는 <b>누리</b> + <b>집</b> → 어근 + 어근(합성)으로 다듬은 말"},
+];
+
+/* ===== 상태 ===== */
+const KEY="dan2_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.game=ST.game||{}; ST.seen=ST.seen||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+function renderGame(){
+  const box=document.getElementById('gameList'); box.innerHTML='';
+  GAME.forEach((it,i)=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="word-big">${it.w}</div><div class="hintline">🔎 ${it.hint}</div>`;
+    G_OPS.forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=label;
+      if(ST.game[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.game[i]!==undefined)return;
+        ST.game[i]=(v===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach(x=>{
+          const xv=G_OPS.find(o=>o[1]===x.textContent)[0];
+          if(xv===it.a)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim');
+        });
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('gameScore',ST.game,GAME.length);
+      };
+      c.appendChild(b);
+    });
+    if(ST.game[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.game[i]?'ok':'no');fb.innerHTML=(ST.game[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('gameScore',ST.game,GAME.length);
+}
+function renderTrend(){
+  const box=document.getElementById('trendList'); box.innerHTML='';
+  TREND.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='trend';
+    d.innerHTML=`<div class="w">${it.w}</div><div class="mean">뜻: ${it.mean}</div>
+      <span class="tapmore">🔍 만든 원리 보기</span>
+      <div class="reveal">${it.how}</div>`;
+    d.querySelector('.tapmore').onclick=()=>{
+      d.querySelector('.reveal').classList.toggle('show');
+      if(!ST.seen[i]){ST.seen[i]=1;save();updateProg();}
+    };
+    box.appendChild(d);
+  });
+}
+function updateProg(){
+  const done=cnt(ST.game)+cnt(ST.seen);
+  const total=GAME.length+TREND.length;
+  const pct=Math.min(100,Math.round(done/total*100));
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderGame(); renderTrend(); updateProg();
+</script>

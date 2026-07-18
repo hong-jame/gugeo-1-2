@@ -1,0 +1,278 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>단어의 짜임 · 단어의 세계 ①</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#6b4e9e; --brand2:#8a6db8; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#f0ecf7; --ok:#6b4e9e; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.violet{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)} .kbox h3{margin:0 0 5px;font-size:15.5px}
+  /* split visual */
+  .split{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin:10px 0;font-size:18px;font-weight:800}
+  .split .word{background:var(--soft);border:1.5px solid var(--brand2);border-radius:10px;padding:6px 12px;color:var(--brand)}
+  .split .plus{color:var(--sub);font-size:16px}
+  .split .whole{background:#eef4ef;border:1.5px solid #bcd9c6;border-radius:10px;padding:6px 12px;color:var(--green)}
+  .split .piece{background:#fff;border:1.5px dashed var(--brand2);border-radius:10px;padding:6px 12px}
+  .tagchip{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+  .t-root{background:#e7f0e9;color:var(--green)} .t-aff{background:#f0ecf7;color:var(--brand)}
+  /* quiz */
+  .q{font-weight:800;font-size:15.5px;margin:10px 0 8px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .word-big{text-align:center;font-size:26px;font-weight:800;color:var(--brand);margin:6px 0 10px;letter-spacing:1px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px;margin:6px 0;font-size:15px;cursor:pointer;transition:.15s}
+  .opt.center{text-align:center}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#efe9f7;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  /* type cards */
+  .types{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+  .types .ty{border:1.5px solid var(--line);border-radius:13px;padding:11px 13px}
+  .types .ty b{font-size:15.5px} .types .ty .d{font-size:13.5px;color:var(--sub);margin-top:2px}
+  .types .ty .eg{font-size:13px;color:var(--brand);font-weight:700;margin-top:4px}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>단어의 짜임 <small>3단원 단어의 세계 · ① 형태소·어근·접사</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="morph" class="on">🧩 형태소</button>
+    <button data-t="root">🌱 어근·접사</button>
+    <button data-t="type">🏗️ 단어의 종류</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== MORPHEME ===== -->
+  <section id="morph" class="on">
+    <div class="card">
+      <span class="eyebrow">3단원 · 단어의 세계</span>
+      <h2 class="big">가장 작은 ‘뜻 조각’, 형태소</h2>
+      <p class="lead">단어를 가위로 잘라 보자. 더 자르면 <b>뜻이 사라지는</b> 그 순간까지가 조각이야.</p>
+      <div class="kbox violet"><h3>🧩 형태소란</h3><b>뜻을 가진 가장 작은 말의 단위.</b><br><span class="mini">더 쪼개면 뜻이 없어져!</span></div>
+      <div class="split"><span class="word">꽃</span><span class="plus">+</span><span class="word">병</span></div>
+      <div class="mini" style="text-align:center;margin-top:-4px">‘꽃병’ = 꽃 + 병 (형태소 <b>2개</b>)</div>
+      <div class="split" style="margin-top:12px"><span class="word">지우-</span><span class="plus">+</span><span class="word">-개</span></div>
+      <div class="mini" style="text-align:center;margin-top:-4px">‘지우개’ = 지우- + -개 (형태소 <b>2개</b>)</div>
+      <div class="split" style="margin-top:12px"><span class="whole">하늘</span></div>
+      <div class="mini" style="text-align:center;margin-top:-4px">‘하늘’ = 더 자르면 뜻이 사라져 → 형태소 <b>1개</b></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 형태소 세기</span>
+      <h2 class="big" style="font-size:18px">이 단어는 형태소 몇 개?</h2>
+      <div id="morphQ"></div>
+      <div class="scoreline" id="morphScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('root')">어근·접사 배우러 →</button></div>
+  </section>
+
+  <!-- ===== ROOT/AFFIX ===== -->
+  <section id="root">
+    <div class="card">
+      <span class="eyebrow">🌱 어근과 접사</span>
+      <h2 class="big" style="font-size:18px">중심 뜻 + 꾸며 주는 조각</h2>
+      <div class="kbox"><b>어근</b> = 단어에서 <b>실질적 의미(중심 뜻)</b>를 지닌 부분 <span class="tagchip t-root">밤·나무</span></div>
+      <div class="kbox violet"><b>접사</b> = 어근 앞·뒤에 붙어 <b>뜻을 더해 주는</b> 부분 <span class="tagchip t-aff">햇-·-꾼</span><br>
+        <span class="mini">• 앞에 붙으면 <b>접두사</b> (햇-, 풋-, 맨-)<br>• 뒤에 붙으면 <b>접미사</b> (-꾼, -보, -쟁이)</span></div>
+      <div class="split"><span class="piece">나무<span style="font-size:10px;color:var(--green)"> 어근</span></span><span class="plus">+</span><span class="piece">-꾼<span style="font-size:10px;color:var(--brand)"> 접미사</span></span><span class="plus">=</span><span class="word">나무꾼</span></div>
+      <div class="split"><span class="piece">햇-<span style="font-size:10px;color:var(--brand)"> 접두사</span></span><span class="plus">+</span><span class="piece">밤<span style="font-size:10px;color:var(--green)"> 어근</span></span><span class="plus">=</span><span class="word">햇밤</span></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 접사 찾기</span>
+      <h2 class="big" style="font-size:18px">이 단어의 접사는 접두사? 접미사?</h2>
+      <div id="rootQ"></div>
+      <div class="scoreline" id="rootScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('type')">단어의 종류 배우러 →</button></div>
+  </section>
+
+  <!-- ===== TYPE ===== -->
+  <section id="type">
+    <div class="card">
+      <span class="eyebrow">🏗️ 단어의 종류</span>
+      <h2 class="big" style="font-size:18px">짜임에 따라 세 가지</h2>
+      <div class="types">
+        <div class="ty"><b>① 단일어</b><div class="d">어근 <b>하나</b>로 된 단어</div><div class="eg">예) 하늘, 책, 바다</div></div>
+        <div class="ty"><b>② 합성어</b> <span class="mini">(복합어)</span><div class="d">어근 <b>+ 어근</b> (뜻 있는 것끼리 결합)</div><div class="eg">예) 밤나무, 김밥, 돌다리</div></div>
+        <div class="ty"><b>③ 파생어</b> <span class="mini">(복합어)</span><div class="d">어근 <b>+ 접사</b> (앞·뒤에 접사가 붙음)</div><div class="eg">예) 햇밤, 나무꾼, 풋사과</div></div>
+      </div>
+      <div class="kbox violet" style="font-size:13.5px">🔑 <b>구별 요령</b><br>둘 다 뜻이 있으면 → <b>합성어</b><br>한쪽이 ‘접사(뜻만 더함)’면 → <b>파생어</b><br>안 나뉘면 → <b>단일어</b></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 분류 게임</span>
+      <h2 class="big" style="font-size:18px">이 단어는 어디에?</h2>
+      <div id="typeQ"></div>
+      <div class="scoreline" id="typeScore"></div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 3단원 단어의 세계 · ① 단어의 짜임<br>진도와 점수는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 형태소 세기 ===== */
+const MORPH=[
+  {w:"김밥",ops:["1개","2개","3개"],a:1,ex:"김 + 밥 → 뜻 있는 조각 2개!"},
+  {w:"바다",ops:["1개","2개","3개"],a:0,ex:"더 자르면 뜻이 사라져 → 1개(단일어)."},
+  {w:"나무꾼",ops:["1개","2개","3개"],a:1,ex:"나무 + -꾼(접사) → 2개."},
+  {w:"손수건",ops:["1개","2개","3개"],a:1,ex:"손 + 수건 → 2개."},
+  {w:"산",ops:["1개","2개","3개"],a:0,ex:"한 글자, 더 못 자름 → 1개."},
+];
+/* ===== 접사 찾기 (접두사/접미사) ===== */
+const ROOT=[
+  {w:"햇밤",aff:"햇-",a:"접두사",ex:"‘햇-’이 어근 ‘밤’ 앞에 붙음 → 접두사"},
+  {w:"나무꾼",aff:"-꾼",a:"접미사",ex:"‘-꾼’이 어근 ‘나무’ 뒤에 붙음 → 접미사"},
+  {w:"풋사과",aff:"풋-",a:"접두사",ex:"‘풋-(덜 익은)’이 앞에 붙음 → 접두사"},
+  {w:"멋쟁이",aff:"-쟁이",a:"접미사",ex:"‘-쟁이’가 뒤에 붙음 → 접미사"},
+  {w:"맨발",aff:"맨-",a:"접두사",ex:"‘맨-(다른 것이 없는)’이 앞에 붙음 → 접두사"},
+];
+/* ===== 단어 분류 (단일/합성/파생) ===== */
+const TYPE=[
+  {w:"책",a:"단일어",ex:"더 못 나눔 → 단일어"},
+  {w:"허리띠",a:"합성어",ex:"허리(어근) + 띠(어근) → 합성어"},
+  {w:"덧버선",a:"파생어",ex:"덧-(접두사) + 버선(어근) → 파생어"},
+  {w:"책가방",a:"합성어",ex:"책(어근) + 가방(어근) → 합성어"},
+  {w:"울보",a:"파생어",ex:"울-(어근) + -보(접미사) → 파생어"},
+  {w:"거울",a:"단일어",ex:"더 못 나눔 → 단일어"},
+  {w:"귀염둥이",a:"파생어",ex:"귀염(어근) + -둥이(접미사) → 파생어"},
+  {w:"오가다",a:"합성어",ex:"오-(어근) + 가-(어근) → 합성어"},
+];
+const TYPE_OPS=["단일어","합성어","파생어"];
+
+/* ===== 상태 ===== */
+const KEY="dan1_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.morph=ST.morph||{}; ST.root=ST.root||{}; ST.type=ST.type||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+/* 형태소 세기 */
+function renderMorph(){
+  const box=document.getElementById('morphQ'); box.innerHTML='';
+  MORPH.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='16px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="word-big">${it.w}</div>`;
+    const w=document.createElement('div'); w.className='row3';
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt center'; b.textContent=o;
+      if(ST.morph[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.morph[i]!==undefined)return;
+        ST.morph[i]=(k===it.a); save(); updateProg();
+        [...w.children].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(k===it.a?'ok':'no');fb.innerHTML=(k===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('morphScore',ST.morph,MORPH.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(ST.morph[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.morph[i]?'ok':'no');fb.innerHTML=(ST.morph[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('morphScore',ST.morph,MORPH.length);
+}
+/* 접사 찾기 */
+function renderRoot(){
+  const box=document.getElementById('rootQ'); box.innerHTML='';
+  ROOT.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='16px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="word-big">${it.w} <span style="font-size:14px;color:var(--sub)">→ 접사 ‘${it.aff}’</span></div>`;
+    const w=document.createElement('div'); w.className='row2';
+    ["접두사","접미사"].forEach(v=>{
+      const b=document.createElement('button'); b.className='opt center'; b.textContent=v;
+      if(ST.root[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.root[i]!==undefined)return;
+        ST.root[i]=(v===it.a); save(); updateProg();
+        [...w.children].forEach(x=>{if(x.textContent===it.a)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('rootScore',ST.root,ROOT.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(ST.root[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.root[i]?'ok':'no');fb.innerHTML=(ST.root[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('rootScore',ST.root,ROOT.length);
+}
+/* 단어 분류 */
+function renderType(){
+  const box=document.getElementById('typeQ'); box.innerHTML='';
+  TYPE.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='16px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="word-big">${it.w}</div>`;
+    const w=document.createElement('div'); w.className='row3';
+    TYPE_OPS.forEach(v=>{
+      const b=document.createElement('button'); b.className='opt center'; b.style.fontSize='14px'; b.textContent=v;
+      if(ST.type[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.type[i]!==undefined)return;
+        ST.type[i]=(v===it.a); save(); updateProg();
+        [...w.children].forEach(x=>{if(x.textContent===it.a)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('typeScore',ST.type,TYPE.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(ST.type[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.type[i]?'ok':'no');fb.innerHTML=(ST.type[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('typeScore',ST.type,TYPE.length);
+}
+function updateProg(){
+  const done=cnt(ST.morph)+cnt(ST.root)+cnt(ST.type);
+  const total=MORPH.length+ROOT.length+TYPE.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderMorph(); renderRoot(); renderType(); updateProg();
+</script>

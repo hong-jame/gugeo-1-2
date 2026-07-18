@@ -1,0 +1,240 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>어휘의 양상 · 단어의 세계 ③</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#6b4e9e; --brand2:#8a6db8; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#f0ecf7; --ok:#6b4e9e; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.violet{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+  .two .g{border-radius:13px;padding:11px;border:1.5px solid}
+  .two .old{border-color:#d8c9a0;background:#faf6ea} .two .young{border-color:#c8bce0;background:#f4f0fa}
+  .two .g .h{font-weight:800;text-align:center} .two .old .h{color:#a3862f} .two .young .h{color:var(--brand)}
+  .two .g .egs{font-size:12.5px;color:var(--sub);text-align:center;margin-top:4px;line-height:1.6}
+  .word-big{text-align:center;font-size:22px;font-weight:800;color:var(--brand);margin:6px 0 2px}
+  .meanline{text-align:center;font-size:13px;color:var(--sub);margin-bottom:9px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .q{font-weight:800;font-size:15px;margin:8px 0 6px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt.center{text-align:center}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#efe9f7;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .netword{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:7px 0;background:#fbfbf9}
+  .netword b{flex:0 0 68px;color:var(--brand);font-size:16px}
+  .netword .arr{color:var(--sub)} .netword .m{flex:1;font-size:14px}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>어휘의 양상 <small>3단원 단어의 세계 · ③ 세대·분야·매체</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="gen" class="on">👵🧑 세대</button>
+    <button data-t="field">⚖️🍳 분야</button>
+    <button data-t="media">💬 매체·태도</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== GENERATION ===== -->
+  <section id="gen" class="on">
+    <div class="card">
+      <span class="eyebrow">③ 어휘의 양상</span>
+      <h2 class="big" style="font-size:18px">같은 뜻, 다른 말</h2>
+      <p class="lead"><b>어휘</b>는 세대·분야·매체에 따라 달라져. 먼저 <b>세대</b>부터!</p>
+      <div class="two">
+        <div class="g old"><div class="h">👵 노년층</div><div class="egs">한자어·전통 생활 어휘<br>별고·무탈·처서·그믐</div></div>
+        <div class="g young"><div class="h">🧑 청소년층</div><div class="egs">줄임말·유행어·새말<br>생파·꿀잼·열공·걍</div></div>
+      </div>
+      <div class="kbox violet mini" style="font-size:13px">노년층은 <b>한자어와 전통 생활 문화</b> 어휘를, 청소년층은 <b>유행하는 변형·새말</b>을 많이 써.</div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 누구의 말일까?</span>
+      <div id="genQ"></div>
+      <div class="scoreline" id="genScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('field')">분야에 따른 어휘 →</button></div>
+  </section>
+
+  <!-- ===== FIELD ===== -->
+  <section id="field">
+    <div class="card">
+      <span class="eyebrow">⚖️🍳 분야에 따른 어휘 · 전문어</span>
+      <h2 class="big" style="font-size:18px">그 분야 사람만 아는 말</h2>
+      <div class="kbox"><b>전문어</b> = 특정 <b>전문 분야</b>에서 주로 쓰는 말.<br>
+        <span class="mini">그 분야 사람끼리는 <b>정확·효율적</b>으로 소통 👍 / 밖의 사람은 <b>이해하기 어려움</b> 😵</span></div>
+      <div class="mini" style="margin:2px 2px">예) ⚖️ 법률: 변론·심리 &nbsp; 🍳 요리: 수비드·시포나드</div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 어느 분야의 말?</span>
+      <div id="fieldQ"></div>
+      <div class="scoreline" id="fieldScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('media')">매체·태도 →</button></div>
+  </section>
+
+  <!-- ===== MEDIA ===== -->
+  <section id="media">
+    <div class="card">
+      <span class="eyebrow">💬 매체에 따른 어휘</span>
+      <h2 class="big" style="font-size:18px">인터넷에서 쓰는 말</h2>
+      <p class="lead">인터넷·SNS에서는 <b>줄임말</b>이 많고, <b>소리·동작</b>으로 감정을 나타내기도 해.</p>
+      <div class="netword"><b>넘</b><span class="arr">→</span><span class="m">‘너무’를 줄인 말</span></div>
+      <div class="netword"><b>찐맛집</b><span class="arr">→</span><span class="m">‘진짜 맛집’</span></div>
+      <div class="netword"><b>꾸벅</b><span class="arr">→</span><span class="m">고맙다고 인사하는 <b>동작</b>을 글자로</span></div>
+      <div class="netword"><b>짝짝</b><span class="arr">→</span><span class="m">박수 치는 <b>소리</b>로 기쁨을 표현</span></div>
+      <div class="kbox violet mini" style="font-size:13px">단, 같은 인터넷이라도 <b>공적인 공간</b>(공지·보고서)에서는 이런 말을 줄이고, <b>사적인 공간</b>(친구 채팅)에서 더 많이 써.</div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🤝 바람직한 태도</span>
+      <h2 class="big" style="font-size:17px">상황과 상대에 맞게</h2>
+      <div class="kbox">할아버지가 손녀의 ‘<b>찐친·스카·문상</b>’을 못 알아들었어. 왜? <b>세대가 달라</b> 쓰는 말이 다르기 때문이야.</div>
+      <p style="margin:6px 2px">👉 다른 세대·집단과 대화할 땐, 상대가 <b>이해할 수 있는 말</b>로 바꿔 <b>배려</b>하고, 다른 언어를 <b>존중(관용적 태도)</b>해야 해.</p>
+      <div id="mediaQ"></div>
+      <div class="scoreline" id="mediaScore"></div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 3단원 단어의 세계 · ③ 어휘의 양상<br>진도와 점수는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 세대 어휘 ===== */
+const GEN=[
+  {w:"춘부장",mean:"남의 아버지를 높여 이르는 말",a:"노년층",ex:"한자어·전통 예절 어휘 → 노년층"},
+  {w:"꿀잼",mean:"‘꿀+재미’, 아주 재미있음",a:"청소년층",ex:"유행하는 새말 → 청소년층"},
+  {w:"별고",mean:"특별한 사고(‘별고 없으셨죠?’)",a:"노년층",ex:"한자어 인사말 → 노년층"},
+  {w:"생파",mean:"‘생일 파티’의 줄임말",a:"청소년층",ex:"줄임말 → 청소년층"},
+  {w:"그믐",mean:"음력으로 그달의 마지막 날",a:"노년층",ex:"전통 생활 문화 어휘 → 노년층"},
+];
+const GEN_OPS=[["노년층","👵 노년층"],["청소년층","🧑 청소년층"]];
+/* ===== 분야 어휘 ===== */
+const FIELD=[
+  {w:"변론",mean:"법정에서 주장·진술함",a:"법률",ex:"재판에서 쓰는 말 → 법률"},
+  {w:"수비드",mean:"진공 밀봉해 낮은 온도로 조리",a:"요리",ex:"조리법 용어 → 요리"},
+  {w:"심리",mean:"재판에서 사실·법률 관계를 살핌",a:"법률",ex:"재판 절차 용어 → 법률"},
+  {w:"시포나드",mean:"허브잎을 말아 가늘게 써는 법",a:"요리",ex:"조리 기법 → 요리"},
+];
+const FIELD_OPS=[["법률","⚖️ 법률"],["요리","🍳 요리"]];
+/* ===== 태도 O/X ===== */
+const MEDIA=[
+  {q:"할머니와 대화할 때, 내가 늘 쓰는 줄임말·유행어를 그대로 많이 쓴다.",ok:false,ex:"상대가 못 알아들을 수 있어. 이해할 말로 바꿔야 해."},
+  {q:"세대가 다른 사람의 말이 낯설어도, 무시하지 않고 존중한다.",ok:true,ex:"다른 언어를 존중하는 관용적 태도! 바람직해."},
+  {q:"학교 공지 글에는 유행어 대신 누구나 아는 말을 쓴다.",ok:true,ex:"공적인 공간에서는 상황에 맞는 어휘를! 바람직해."},
+  {q:"전문어는 아무 데서나 많이 쓸수록 멋있으니 대화에 마구 넣는다.",ok:false,ex:"전문어는 그 분야 안에서 정확·효율적 소통을 위해 써. 일상에 마구 쓰면 소통이 어려워."},
+];
+
+/* ===== 상태 ===== */
+const KEY="dan3_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.gen=ST.gen||{}; ST.field=ST.field||{}; ST.media=ST.media||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+/* 세대/분야 공통 (단어→분류, 뜻 표시) */
+function renderWordClass(listId,data,ops,store,scoreId){
+  const box=document.getElementById(listId); box.innerHTML='';
+  data.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='16px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="word-big">${it.w}</div><div class="meanline">뜻: ${it.mean}</div>`;
+    const w=document.createElement('div'); w.className='row2';
+    ops.forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt center'; b.textContent=label;
+      if(store[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(store[i]!==undefined)return;
+        store[i]=(v===it.a); save(); updateProg();
+        [...w.children].forEach(x=>{const xv=ops.find(o=>o[1]===x.textContent)[0];if(xv===it.a)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn(scoreId,store,data.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(store[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(store[i]?'ok':'no');fb.innerHTML=(store[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn(scoreId,store,data.length);
+}
+/* 태도 O/X */
+function renderMedia(){
+  const box=document.getElementById('mediaQ'); box.innerHTML='';
+  MEDIA.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="q" style="font-weight:700;font-size:14.5px">${i+1}. ${it.q}</div>`;
+    const w=document.createElement('div'); w.className='row2';
+    [["O","👍 바람직함"],["X","👎 아니야"]].forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt center'; b.textContent=label;
+      const ans=it.ok?"O":"X";
+      if(ST.media[i]!==undefined&&v===ans)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.media[i]!==undefined)return;
+        ST.media[i]=(v===ans); save(); updateProg();
+        [...w.children].forEach((x,xi)=>{const xv=xi===0?"O":"X";if(xv===ans)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===ans?'ok':'no');fb.innerHTML=(v===ans?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('mediaScore',ST.media,MEDIA.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(ST.media[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.media[i]?'ok':'no');fb.innerHTML=(ST.media[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('mediaScore',ST.media,MEDIA.length);
+}
+function updateProg(){
+  const done=cnt(ST.gen)+cnt(ST.field)+cnt(ST.media);
+  const total=GEN.length+FIELD.length+MEDIA.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderWordClass('genQ',GEN,GEN_OPS,ST.gen,'genScore');
+renderWordClass('fieldQ',FIELD,FIELD_OPS,ST.field,'fieldScore');
+renderMedia(); updateProg();
+</script>

@@ -86,6 +86,15 @@ const UNITS=[
      {k:"churon3_v1", total:8,  count:s=>cnt(s.medal)+cnt(s.talk)},
      {k:"churon4_v1", total:10, count:s=>cnt(s.quiz)+cnt(s.seen)}
    ]},
+  {no:"3", title:"단어의 세계", desc:"단어 짜임·새말·어휘의 양상 (문법)",
+   href:"3단원_단어의세계_목차.html", ready:true,
+   subs:["단어의 짜임","새말","어휘의 양상"],
+   keys:[
+     {k:"dan1_v1", total:18, count:s=>cnt(s.morph)+cnt(s.root)+cnt(s.type)},
+     {k:"dan2_v1", total:10, count:s=>cnt(s.game)+cnt(s.seen)},
+     {k:"dan3_v1", total:13, count:s=>cnt(s.gen)+cnt(s.field)+cnt(s.media)},
+     {k:"dan4_v1", total:11, count:s=>cnt(s.refine)+cnt(s.quiz)}
+   ]},
 ];
 function cnt(o){return o?Object.keys(o).length:0}
 function unitProgress(u){

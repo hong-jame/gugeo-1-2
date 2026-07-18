@@ -1,0 +1,118 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>3단원 단어의 세계 · 목차</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#6b4e9e; --brand2:#8a6db8; --gold:#c8973f;
+    --soft:#f0ecf7; --sh:0 3px 14px rgba(0,0,0,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.7;font-size:17px;padding-bottom:40px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .back{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;margin-bottom:14px}
+  .hero{background:linear-gradient(135deg,#6b4e9e,#513a7a);color:#fff;padding:22px 20px 26px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;bottom:-50px;width:170px;height:170px;background:rgba(255,255,255,.06);border-radius:50%}
+  .hero .u{font-size:13px;font-weight:700;opacity:.9;letter-spacing:.5px}
+  .hero h1{font-size:25px;margin:4px 0 6px;letter-spacing:-.5px;font-weight:800}
+  .hero p{margin:0;font-size:14px;opacity:.92;line-height:1.55}
+  .overall{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;box-shadow:var(--sh)}
+  .overall .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+  .overall .prog{height:8px;background:var(--line);border-radius:8px;margin-top:9px;overflow:hidden}
+  .overall .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .6s}
+  .subhead{display:flex;align-items:center;gap:8px;margin:16px 2px 2px;font-weight:800;color:var(--brand);font-size:15px}
+  .subhead .l{flex:1;height:1px;background:var(--line)}
+  .mod{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px;margin:10px 0;box-shadow:var(--sh);transition:.15s}
+  .mod:active{transform:scale(.99)}
+  .mod .top{display:flex;align-items:flex-start;gap:12px}
+  .mod .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .mod .t{flex:1;min-width:0}
+  .mod .step{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.5px}
+  .mod h3{margin:1px 0 3px;font-size:16.5px;letter-spacing:-.3px}
+  .mod .d{font-size:13px;color:var(--sub);line-height:1.5}
+  .mod .go{color:var(--brand);font-weight:800;font-size:20px;align-self:center}
+  .mod .prog{height:6px;background:var(--line);border-radius:6px;margin-top:12px;overflow:hidden}
+  .mod .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .5s}
+  .mod .pt{font-size:11px;color:var(--sub);font-weight:700;margin-top:5px;display:flex;justify-content:space-between}
+  .mod .pt .done{color:var(--brand)}
+  .note{background:#fbf6ec;border:1px solid #ecdcbb;border-radius:12px;padding:11px 13px;margin:16px 0;font-size:12.5px;color:#7a5f2a;line-height:1.6}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:22px 10px 6px;line-height:1.7}
+</style>
+
+<div class="hero">
+  <div class="wrap" style="padding:0 16px">
+    <a class="back" href="index.html">← 전체 목차</a>
+    <div class="u">3단원</div>
+    <h1>단어의 세계</h1>
+    <p>단어가 어떻게 <b>짜여</b> 있고 <b>새말</b>이 어떻게 생기는지, 세대·분야·매체에 따라 <b>어휘</b>가 어떻게 다른지 알아봐요. 🧩</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="overall">
+    <div class="row"><span>📊 이 단원 전체 진도</span><span id="allPct">0%</span></div>
+    <div class="prog"><i id="allBar"></i></div>
+  </div>
+
+  <div class="subhead">🧩 (1) 단어의 짜임 <span class="l"></span></div>
+  <div id="g1"></div>
+  <div class="subhead">🗣️ (2) 어휘의 양상 <span class="l"></span></div>
+  <div id="g2"></div>
+  <div class="subhead">🌏 한 걸음 더 · 마무리 <span class="l"></span></div>
+  <div id="g3"></div>
+
+  <div class="note">📌 이 자료는 교과서를 바탕으로 만든 <b>학급·개인 학습용</b>입니다. 자세한 설명과 예문은 <b>교과서를 펴서</b> 함께 보며 학습하세요.</div>
+  <div class="foot">청계중학교 국어 1-2 · 3. 단어의 세계<br>진도와 점수는 이 기기에 자동 저장돼요</div>
+</div>
+
+<script>
+const MODULES=[
+  {group:"g1", step:"STEP 1", ic:"🧩", title:"단어의 짜임",
+   d:"형태소, 어근·접사, 단일어·합성어·파생어를 게임으로 익혀요.",
+   href:"단어_1_단어의짜임.html",
+   key:"dan1_v1", total:18, count:s=>cnt(s.morph)+cnt(s.root)+cnt(s.type)},
+  {group:"g1", step:"STEP 2", ic:"🆕", title:"새말 만들기",
+   d:"새말이 만들어지는 4가지 방식과 요즘 유행어의 원리를 분석해요.",
+   href:"단어_2_새말만들기.html",
+   key:"dan2_v1", total:10, count:s=>cnt(s.game)+cnt(s.seen)},
+  {group:"g2", step:"STEP 3", ic:"🗣️", title:"어휘의 양상",
+   d:"세대·분야·매체에 따라 달라지는 어휘와, 바람직한 언어 태도를 배워요.",
+   href:"단어_3_어휘의양상.html",
+   key:"dan3_v1", total:13, count:s=>cnt(s.gen)+cnt(s.field)+cnt(s.media)},
+  {group:"g3", step:"STEP 4", ic:"🌏", title:"한 걸음 더 · 단원 마무리",
+   d:"외국어를 우리말로 다듬어 보고, 3단원 전체를 총정리·종합 퀴즈로 마무리해요.",
+   href:"단어_4_한걸음더_마무리.html",
+   key:"dan4_v1", total:11, count:s=>cnt(s.refine)+cnt(s.quiz)},
+];
+function cnt(o){return o?Object.keys(o).length:0}
+function modPct(m){
+  try{const s=JSON.parse(localStorage.getItem(m.key)||"{}");return Math.min(100,Math.round(Math.min(m.total,m.count(s))/m.total*100));}
+  catch(e){return 0}
+}
+function render(){
+  let sumDone=0,sumTot=0; const html={g1:'',g2:'',g3:''};
+  MODULES.forEach(m=>{
+    const pct=modPct(m); const done=pct>=100;
+    sumTot+=m.total; sumDone+=Math.round(pct/100*m.total);
+    html[m.group]+=`<a class="mod" href="${m.href}">
+      <div class="top"><div class="ic">${m.ic}</div>
+        <div class="t"><div class="step">${m.step}</div><h3>${m.title}</h3><div class="d">${m.d}</div></div>
+        <div class="go">→</div></div>
+      <div class="prog"><i style="width:${pct}%"></i></div>
+      <div class="pt"><span>학습 진도</span><span class="${done?'done':''}">${done?'✅ 완료':pct+'%'}</span></div>
+    </a>`;
+  });
+  document.getElementById('g1').innerHTML=html.g1;
+  document.getElementById('g2').innerHTML=html.g2;
+  document.getElementById('g3').innerHTML=html.g3;
+  const all=sumTot?Math.round(sumDone/sumTot*100):0;
+  document.getElementById('allPct').textContent=all+'%';
+  document.getElementById('allBar').style.width=all+'%';
+}
+render();
+window.addEventListener('pageshow',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+</script>

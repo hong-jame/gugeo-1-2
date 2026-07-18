@@ -1,0 +1,233 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>한 걸음 더 · 3단원 마무리</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#6b4e9e; --brand2:#8a6db8; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#f0ecf7; --ok:#6b4e9e; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .readbox{background:linear-gradient(135deg,#6b4e9e,#513a7a);color:#fff;border-radius:14px;padding:14px 15px;margin:10px 0}
+  .readbox .pg{font-size:12px;opacity:.9;font-weight:700}
+  .readbox .big{font-size:20px;font-weight:800;margin:3px 0 2px}
+  .readbox .sub{font-size:12.5px;opacity:.92;line-height:1.5}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.violet{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  /* refine match */
+  .refine{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fbfbf9}
+  .refine .en{flex:0 0 auto;background:#f0e6da;color:var(--warn);border-radius:8px;padding:5px 10px;font-weight:700;font-size:14px}
+  .refine .arr{color:var(--sub);font-weight:800}
+  .refine .ko{background:#efe9f7;color:var(--brand);border-radius:8px;padding:5px 10px;font-weight:800;font-size:14px}
+  /* map */
+  .map{border:1.5px solid var(--brand);border-radius:14px;padding:6px 14px 14px;margin:10px 0}
+  .map .root{font-weight:800;font-size:16px;color:var(--brand);margin:10px 0 4px}
+  .node{border-left:3px solid var(--line);margin-left:8px;padding:5px 0 2px 12px}
+  .node b{color:var(--ink)} .node .d{font-size:13.5px;color:var(--sub);line-height:1.5}
+  .ex{font-size:12.5px;color:var(--gold);font-weight:700}
+  .q{font-weight:800;font-size:15px;margin:8px 0 6px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#efe9f7;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .fb{margin-top:8px;font-size:13.5px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .badge-final{text-align:center;padding:22px 14px}
+  .badge-final .medal{font-size:64px;line-height:1}
+  .badge-final h2{font-size:22px;margin:8px 0 2px;color:var(--gold)}
+  .stars{font-size:22px;letter-spacing:4px;margin:8px 0}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>한 걸음 더 · 3단원 마무리 <small>다듬은 말 + 총정리</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="more" class="on">🌏 다듬은 말</button>
+    <button data-t="sum">🗂️ 3단원 총정리</button>
+    <button data-t="quiz">🏆 종합 퀴즈</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== MORE ===== -->
+  <section id="more" class="on">
+    <div class="card">
+      <span class="eyebrow">한 걸음 더</span>
+      <h2 class="big" style="font-size:18px">‘싱크홀’ 대신 ‘땅꺼짐’ 어때요</h2>
+      <div class="readbox">
+        <div class="pg">📖 교과서 152~쪽 (한 걸음 더)</div>
+        <div class="big">교과서를 펴서 읽어요</div>
+        <div class="sub">어려운 외국어·외래어를 <b>쉬운 우리말로 다듬는</b> 이야기야.</div>
+      </div>
+      <p style="margin:8px 2px">낯선 외국어를 <b>고유어를 살려</b> 다듬으면, 뜻을 이해하기 쉽고 친근해져. 예를 볼까?</p>
+      <div class="refine"><span class="en">싱크홀</span><span class="arr">→</span><span class="ko">땅꺼짐</span></div>
+      <div class="refine"><span class="en">네티즌</span><span class="arr">→</span><span class="ko">누리꾼</span></div>
+      <div class="refine"><span class="en">홈페이지</span><span class="arr">→</span><span class="ko">누리집</span></div>
+      <div class="refine"><span class="en">패셔니스타</span><span class="arr">→</span><span class="ko">맵시꾼</span></div>
+      <div class="kbox violet mini" style="font-size:13px">💡 ‘맵시꾼’ = ‘맵시(보기 좋은 모양새)’ + 접사 ‘-꾼’ → <b>파생</b>의 방식으로 다듬은 말! (배운 원리가 여기 쓰여)</div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 다듬은 말 맞히기</span>
+      <div id="refineQ"></div>
+      <div class="scoreline" id="refineScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('sum')">3단원 총정리 →</button></div>
+  </section>
+
+  <!-- ===== SUMMARY ===== -->
+  <section id="sum">
+    <div class="card">
+      <span class="eyebrow">🗂️ 3단원 총정리</span>
+      <h2 class="big">「단어의 세계」 한눈에</h2>
+      <p class="lead">시험 전에 여기만 봐도 돼!</p>
+    </div>
+    <div class="card">
+      <div class="map">
+        <div class="root">🧩 단어의 짜임</div>
+        <div class="node"><b>형태소</b><div class="d">뜻을 가진 <b>가장 작은</b> 말의 단위</div></div>
+        <div class="node"><b>어근 / 접사</b><div class="d">어근=중심 뜻 · 접사=뜻 더함(<b>접두사</b> 앞/<b>접미사</b> 뒤)</div></div>
+        <div class="node"><b>단어 종류</b>
+          <div class="d">• 단일어 = 어근 하나 <span class="ex">하늘·책</span></div>
+          <div class="d">• 합성어 = 어근+어근 <span class="ex">밤나무·김밥</span></div>
+          <div class="d">• 파생어 = 어근+접사 <span class="ex">햇밤·나무꾼</span></div></div>
+      </div>
+      <div class="map" style="border-color:var(--gold)">
+        <div class="root" style="color:var(--gold)">🆕 새말 & 어휘의 양상</div>
+        <div class="node"><b>새말 만드는 법</b><div class="d">합성 · 파생 · 앞부분 따기(먹방) · 앞뒤 따기(쫄볶이)</div></div>
+        <div class="node"><b>어휘의 양상</b><div class="d">세대(노년/청소년) · 분야(전문어) · 매체(인터넷 말)에 따라 달라짐</div></div>
+        <div class="node"><b>태도</b><div class="d">상대·상황에 맞는 어휘를, 다른 언어를 <b>존중(관용적 태도)</b></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('quiz')">종합 퀴즈 풀기 →</button></div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz">
+    <div class="card" style="padding-bottom:8px">
+      <span class="eyebrow">🏆 종합 퀴즈</span>
+      <h2 class="big" style="font-size:18px">3단원 전체 확인 (8문제)</h2>
+      <p class="lead">다 풀면 완주 배지를 줄게!</p>
+    </div>
+    <div id="quizList"></div>
+    <div class="card" id="result" style="display:none">
+      <div class="badge-final">
+        <div class="medal">🏅</div>
+        <h2>3단원 완주!</h2>
+        <div class="stars" id="stars"></div>
+        <p style="margin:4px 2px"><b id="scoreTxt"></b></p>
+        <p class="mini" id="msg"></p>
+      </div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 3단원 단어의 세계 마무리<br>한 걸음 더: ‘싱크홀’ 대신 ‘땅꺼짐’ 어때요 · 진도는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 다듬은 말 맞히기 ===== */
+const REFINE=[
+  {q:"‘네티즌’을 다듬은 우리말은?",ops:["누리꾼","땅꺼짐","맵시꾼"],a:0,ex:"사이버 공간에서 활동하는 사람 → ‘누리꾼’"},
+  {q:"‘땅꺼짐’은 어떤 외국어를 다듬은 말일까?",ops:["싱크홀","홈페이지","패셔니스타"],a:0,ex:"땅이 갑자기 꺼지는 현상 ‘싱크홀’ → ‘땅꺼짐’"},
+  {q:"‘홈페이지’를 다듬은 우리말은?",ops:["댓글","누리집","맵시꾼"],a:1,ex:"‘누리(세상)+집’ → ‘누리집’"},
+];
+/* ===== 종합 퀴즈 ===== */
+const QUIZ=[
+  {q:"‘형태소’란 무엇일까?",ops:["문장의 종류","뜻을 가진 가장 작은 말의 단위","글자의 모양"],a:1,ex:"더 쪼개면 뜻이 사라지는, 가장 작은 뜻 단위야."},
+  {q:"‘나무꾼’의 ‘-꾼’은 무엇일까?",ops:["어근","접사(접미사)","단일어"],a:1,ex:"어근 뒤에 붙어 뜻을 더하는 접미사(접사)야."},
+  {q:"‘꽃병’은 파생어이다.",ops:["⭕ 맞다","❌ 아니다"],a:1,ex:"‘꽃+병’ 둘 다 어근 → 합성어야!"},
+  {q:"‘덧버선’은 어떤 단어일까?",ops:["단일어","합성어","파생어"],a:2,ex:"‘덧-(접두사)+버선(어근)’ → 파생어."},
+  {q:"‘밤나무’는 어떤 단어일까?",ops:["단일어","합성어","파생어"],a:1,ex:"‘밤(어근)+나무(어근)’ → 합성어."},
+  {q:"‘먹방’(먹는 방송)을 만든 방식은?",ops:["앞부분 따기","어근+접사(파생)","한 어근"],a:0,ex:"각 단어의 앞 글자 먹·방을 따서 만든 말이야."},
+  {q:"전문어(변론·수비드 등)를 그 분야에서 쓰는 까닭은?",ops:["멋있어 보여서","정확하고 효율적으로 소통하려고","외우기 쉬워서"],a:1,ex:"전문 개념을 정확·효율적으로 주고받기 위해서야."},
+  {q:"세대가 다른 사람과 대화할 때 바람직한 태도는?",ops:["내 유행어를 그대로 많이 쓴다","상대가 이해할 말로 배려하고 존중한다","말을 아예 안 한다"],a:1,ex:"상대가 이해할 수 있게 배려하고, 다른 언어를 존중해야 해."},
+];
+
+const KEY="dan4_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.refine=ST.refine||{}; ST.quiz=ST.quiz||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+function renderPick(listId,data,store,scoreId,afterFn){
+  const box=document.getElementById(listId); box.innerHTML='';
+  data.forEach((it,i)=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="qlabel">${i+1}${listId==='quizList'?' / '+data.length:'번'}</div><div class="q">${it.q}</div>`;
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      if(store[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(store[i]!==undefined)return;
+        store[i]=(k===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(k===it.a?'ok':'no');fb.innerHTML=(k===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        if(scoreId)scoreFn(scoreId,store,data.length);
+        if(afterFn)afterFn();
+      };
+      c.appendChild(b);
+    });
+    if(store[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(store[i]?'ok':'no');fb.innerHTML=(store[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  if(scoreId)scoreFn(scoreId,store,data.length);
+  if(afterFn)afterFn();
+}
+function checkResult(){
+  const done=cnt(ST.quiz);
+  if(done<QUIZ.length){document.getElementById('result').style.display='none';return;}
+  const ok=Object.values(ST.quiz).filter(Boolean).length;
+  document.getElementById('result').style.display='block';
+  const st=ok>=7?3:ok>=5?2:1;
+  document.getElementById('stars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
+  document.getElementById('scoreTxt').textContent=`${QUIZ.length}문제 중 ${ok}문제 정답!`;
+  document.getElementById('msg').textContent = ok>=7?'완벽해! 단어의 세계를 정복했어. 🎉':ok>=5?'잘했어! 틀린 건 총정리에서 다시 보면 완벽해질 거야.':'괜찮아. 총정리를 다시 보고 도전해 보자. 넌 할 수 있어!';
+}
+function updateProg(){
+  const done=cnt(ST.refine)+cnt(ST.quiz);
+  const total=REFINE.length+QUIZ.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderPick('refineQ',REFINE,ST.refine,'refineScore');
+renderPick('quizList',QUIZ,ST.quiz,null,checkResult);
+updateProg();
+</script>
