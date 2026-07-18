@@ -77,8 +77,15 @@ const UNITS=[
      {k:"toui1_v1",total:20, count:s=>cnt(s.tt)+cnt(s.role)+cnt(s.or)+cnt(s.att)},
      {k:"ggb1_v1", total:15, count:s=>cnt(s.readOk)+cnt(s.mind)+cnt(s.quiz)}
    ]},
-  {no:"2", title:"다음 단원", desc:"교과서 자료가 준비되면 열려요",
-   ready:false, subs:[]},
+  {no:"2", title:"추론하며 읽고 듣기", desc:"숨은 의도·관점을 추론하기",
+   href:"2단원_추론하며읽고듣기_목차.html", ready:true,
+   subs:["육지의 배설물","송사리","동메달"],
+   keys:[
+     {k:"churon1_v1", total:14, count:s=>cnt(s.game)+cnt(s.vp)+cnt(s.int)},
+     {k:"churon2_v1", total:10, count:s=>cnt(s.read)+cnt(s.infer)+cnt(s.poem)},
+     {k:"churon3_v1", total:8,  count:s=>cnt(s.medal)+cnt(s.talk)},
+     {k:"churon4_v1", total:10, count:s=>cnt(s.quiz)+cnt(s.seen)}
+   ]},
 ];
 function cnt(o){return o?Object.keys(o).length:0}
 function unitProgress(u){

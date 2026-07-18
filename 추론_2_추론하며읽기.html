@@ -1,0 +1,258 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>추론하며 읽기 · 추론하며 읽고 듣기 ②</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#3a5aa0; --brand2:#5a7cc4; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#eef1f8; --ok:#3a5aa0; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:19px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .readbox{background:linear-gradient(135deg,#3a5aa0,#2f4884);color:#fff;border-radius:14px;padding:14px 15px;margin:10px 0}
+  .readbox .pg{font-size:12px;opacity:.9;font-weight:700}
+  .readbox .big{font-size:20px;font-weight:800;margin:3px 0 2px}
+  .readbox .sub{font-size:12.5px;opacity:.92;line-height:1.5}
+  /* summary 3 */
+  .sum3{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+  .sum3 .row{display:flex;gap:10px;background:#fbfbf9;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .sum3 .k{flex:0 0 82px;font-weight:800;color:var(--brand);font-size:13px}
+  .sum3 .v{flex:1;font-size:14px;line-height:1.5}
+  .clue{background:#fff;border:1.5px dashed var(--brand2);border-radius:12px;padding:11px 13px;margin:6px 0 10px;font-size:14.5px}
+  .clue .l{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.5px;display:block;margin-bottom:3px}
+  .clue em{font-style:normal;background:#e3ebf7;padding:0 4px;border-radius:4px;font-weight:700}
+  .q{font-weight:800;font-size:15px;margin:10px 0 8px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e9eef8;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.blue{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  .result{background:var(--soft);border:1.5px solid var(--brand);border-radius:14px;padding:13px 14px;margin:10px 0}
+  .result .t{font-weight:800;color:var(--brand);font-size:13px;margin-bottom:3px}
+  .result .badge{display:inline-block;background:var(--warn);color:#fff;font-size:12px;font-weight:800;padding:2px 10px;border-radius:20px;margin:2px 0}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+  .verseline{background:#f6f8fc;border-left:3px solid var(--brand2);padding:8px 12px;margin:8px 0;font-size:14.5px;border-radius:0 10px 10px 0;line-height:1.7}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>추론하며 읽기 <small>2단원 · ② 글·시에서 의도·관점 찾기</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="read" class="on">🌊 글 읽기</button>
+    <button data-t="infer">🔬 숨은 뜻 추론</button>
+    <button data-t="poem">🐟 시 「송사리」</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== READ ===== -->
+  <section id="read" class="on">
+    <div class="card">
+      <span class="eyebrow">② 추론하며 읽기 · 글</span>
+      <h2 class="big" style="font-size:18px">육지의 배설물은 바다에 쌓인다</h2>
+      <div class="mini" style="margin:2px 2px 6px">남종영 · 주장하는 글</div>
+      <div class="readbox">
+        <div class="pg">📖 교과서 86~90쪽</div>
+        <div class="big">교과서를 펴서 읽어요</div>
+        <div class="sub">태평양 ‘쓰레기 섬’과 플라스틱 문제를 다룬 글이야. 읽고 아래에서 내용을 정리해 보자.</div>
+      </div>
+      <div class="kbox blue" style="font-size:13.5px">🧭 <b>추론 요정 ‘추로니’</b>가 던지는 질문에 답하며, 글에 <b>안 드러난 글쓴이의 의도·관점</b>을 찾는 게 목표야!</div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🧩 내용 정리</span>
+      <h2 class="big" style="font-size:17px">글의 뼈대 잡기</h2>
+      <p class="lead">이 글이 무엇을 말하는지 세 가지로 정리하면:</p>
+      <div class="sum3">
+        <div class="row"><div class="k">🔴 문제</div><div class="v">바다에 쌓이는 <b>플라스틱 쓰레기</b>(태평양 쓰레기 섬)</div></div>
+        <div class="row"><div class="k">🌊 영향</div><div class="v">바다거북·고래가 고통받고, <b>미세 플라스틱</b>이 바다 생물과 <b>사람 몸속</b>에 쌓여 건강을 위협</div></div>
+        <div class="row"><div class="k">✅ 할 일</div><div class="v">플라스틱을 <b>적게 쓰고 재활용</b>, 쓰레기를 잘 관리해 바다로 흘러드는 것을 막기</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">✅ 내용 이해 확인</span>
+      <div id="readQ"></div>
+      <div class="scoreline" id="readScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('infer')">숨은 뜻 추론하러 →</button></div>
+  </section>
+
+  <!-- ===== INFER ===== -->
+  <section id="infer">
+    <div class="card" style="padding-bottom:8px">
+      <span class="eyebrow">🔬 숨은 뜻 추론</span>
+      <h2 class="big" style="font-size:18px">표현 속에 관점이 숨어 있어</h2>
+      <p class="lead">글쓴이가 고른 <b>낱말·표현</b>이 단서야. 그 속에서 글쓴이의 생각을 추론해 봐.</p>
+    </div>
+    <div id="inferList"></div>
+    <div class="scoreline" id="inferScore"></div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 정리 · 글쓴이의 관점과 의도</span>
+      <div class="result">
+        <div class="t">👀 관점 (어떻게 보는가)</div>
+        <span class="badge">부정적 관점 👎</span>
+        <div class="mini" style="margin-top:4px;color:var(--ink)">‘골칫거리·지구를 점령·육지의 배설물’ 같은 표현으로 보아, 플라스틱 쓰레기를 <b>나쁘고 심각한 것</b>으로 봄.</div>
+      </div>
+      <div class="result" style="border-color:var(--gold)">
+        <div class="t" style="color:var(--gold)">🎯 의도 (무엇을 하려는가)</div>
+        <div style="font-size:14.5px">플라스틱 쓰레기 문제의 <b>심각성을 알려</b>, 사람들이 <b>플라스틱 사용을 줄이고</b> 바다로 흘러드는 것을 막도록 <b>설득</b>하려는 것.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('poem')">시 「송사리」 보러 →</button></div>
+  </section>
+
+  <!-- ===== POEM ===== -->
+  <section id="poem">
+    <div class="card">
+      <span class="eyebrow">🐟 적용 · 시</span>
+      <h2 class="big" style="font-size:18px">송사리</h2>
+      <div class="mini" style="margin:2px 2px 6px">이문구 · 시</div>
+      <div class="readbox">
+        <div class="pg">📖 교과서 94쪽</div>
+        <div class="big">교과서를 펴서 읽어요</div>
+        <div class="sub">‘송사리’가 사람에게 말을 거는 형식의 시야. 시인이 무슨 말을 하려는지 추론해 보자.</div>
+      </div>
+      <p style="margin:8px 2px 2px">시 속 송사리는 이렇게 호소해:</p>
+      <div class="verseline">“그런데 논에는 농약 / 연못엔 폐수 / 이젠 살 데가 없네요.”</div>
+      <div class="verseline">“어디 살 만한 데가 있으면 / 꼭 좀 알려 주세요.”</div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🔎 시인의 의도·관점 추론</span>
+      <div id="poemQ"></div>
+      <div class="scoreline" id="poemScore"></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 정리</span>
+      <div class="kbox">
+        🐟 <b>송사리의 상황</b>: 논엔 농약, 연못엔 폐수 — <b>오염돼 살 곳이 없어짐</b><br>
+        👀 <b>시인의 관점</b>: 부정적 (인간 때문에 벌어진 이 일이 <b>옳지 않다</b>고 봄)<br>
+        🎯 <b>시인의 의도</b>: 환경 오염을 멈추고, <b>생물이 살 곳을 지켜 주자</b>는 말을 전하려는 것
+      </div>
+      <p class="mini" style="text-align:center;margin-top:8px">💡 송사리 = 환경 오염으로 피해 입는 <b>모든 생명</b>을 대신 보여 주는 존재!</p>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 2단원 추론하며 읽고 듣기 · ② 추론하며 읽기<br>원문은 교과서로 읽어요 · 진도는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 내용 이해 ===== */
+const READQ=[
+  {q:"이 글이 다루는 핵심 문제는?",ops:["바다에 쌓이는 플라스틱 쓰레기","물고기 수의 감소","바닷물 온도 상승"],a:0,ex:"태평양 쓰레기 섬에서 시작해 플라스틱 쓰레기 문제를 다뤄."},
+  {q:"플라스틱이 특히 무서운 까닭은? (미세 플라스틱)",ops:["색이 예뻐서","잘게 쪼개져 생물·사람 몸속에 쌓여서","물에 잘 녹아서"],a:1,ex:"미세 플라스틱이 바다 생물과 사람 몸속에 쌓여 건강을 위협해."},
+  {q:"글쓴이가 제시한 현실적인 해결 방안은?",ops:["플라스틱을 아예 안 쓴다","적게 쓰고 재활용하며 바다 유입을 막는다","바다를 청소하는 로봇을 만든다"],a:1,ex:"플라스틱을 안 쓸 순 없으니, 적게 쓰고 재활용하며 관리하자고 해."},
+];
+/* ===== 숨은 뜻 추론 ===== */
+const INFER=[
+  {clue:"글쓴이는 플라스틱이 <em>범람</em>한다고 표현했어. (‘범람’ = 큰물이 흘러넘침)",
+   q:"이렇게 표현한 까닭은?",ops:["플라스틱이 물에 잘 뜬다는 뜻","플라스틱이 넘칠 만큼 지나치게 많음을 강조","플라스틱이 물처럼 맑다는 뜻"],a:1,
+   ex:"‘범람’이라는 강한 말로, 플라스틱이 바다까지 넘칠 만큼 너무 많다는 걸 강조한 거야."},
+  {clue:"‘<em>골칫거리</em>’, ‘<em>지구를 점령했다</em>’, ‘<em>육지의 배설물</em>’ 같은 표현을 썼어.",
+   q:"이 표현들에서 알 수 있는 글쓴이의 관점은?",ops:["긍정적(좋게 봄)","부정적(나쁘고 심각하게 봄)","중립적(사실만 전함)"],a:1,
+   ex:"모두 부정적인 느낌의 표현! → 글쓴이는 플라스틱 쓰레기를 심각한 문제로 보고 있어."},
+  {clue:"글쓴이는 바다에 떠다니는 실제 플라스틱 쓰레기 <em>사진</em>을 글에 넣었어.",
+   q:"사진을 제시한 의도는?",ops:["글을 예쁘게 꾸미려고","실제 모습을 보여 줘 문제의 심각성을 느끼게 하려고","분량을 늘리려고"],a:1,
+   ex:"눈으로 직접 보게 해서 ‘이렇게 심각하구나’ 느끼게 하려는 거야."},
+  {clue:"바다거북·고래·바닷새 등 <em>여러 생물이 피해 입은 사례</em>를 나란히 제시했어.",
+   q:"여러 사례를 든 까닭은?",ops:["동물을 좋아해서","문제가 얼마나 심각한지 구체적으로 보여 주려고","글이 심심해서"],a:1,
+   ex:"구체적 사례를 여러 개 들면 ‘정말 심각한 문제구나’ 하고 설득력이 커져."},
+];
+/* ===== 송사리 추론 ===== */
+const POEMQ=[
+  {q:"시에서 송사리는 어떤 상황에 처해 있나?",ops:["물이 너무 맑아 신난다","농약·폐수로 오염돼 살 곳이 없어졌다","친구가 너무 많아 복잡하다"],a:1,ex:"‘논엔 농약, 연못엔 폐수, 이젠 살 데가 없네요’ → 오염돼 살 곳을 잃었어."},
+  {q:"송사리가 처한 상황을 보는 시인의 관점은?",ops:["긍정적","부정적","중립적"],a:1,ex:"인간 때문에 벌어진 이 일을 안타깝고 옳지 않게 봄 → 부정적."},
+  {q:"시인이 이 시로 하려는 말(의도)은?",ops:["송사리를 잡아 기르자","환경 오염을 멈추고 생물이 살 곳을 지키자","연못을 없애자"],a:1,ex:"오염으로 생명이 살 곳을 잃는 현실을 비판하고, 환경을 지키자는 뜻을 전해."},
+];
+
+/* ===== 상태 ===== */
+const KEY="churon2_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.read=ST.read||{}; ST.infer=ST.infer||{}; ST.poem=ST.poem||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+/* 공통 렌더 (clue 유무) */
+function renderQ(listId,data,store,scoreId){
+  const box=document.getElementById(listId); box.innerHTML='';
+  data.forEach((it,i)=>{
+    const c=document.createElement(listId==='inferList'?'div':'div');
+    c.className=(listId==='inferList')?'card':'';
+    c.style.margin=(listId==='inferList')?'':'14px 0';
+    let head=`<div class="qlabel">${i+1}번</div>`;
+    if(it.clue)head+=`<div class="clue"><span class="l">🔎 단서</span>${it.clue}</div>`;
+    head+=`<div class="q">${it.q}</div>`;
+    c.innerHTML=head;
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      if(store[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(store[i]!==undefined)return;
+        store[i]=(k===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(k===it.a?'ok':'no');fb.innerHTML=(k===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn(scoreId,store,data.length);
+      };
+      c.appendChild(b);
+    });
+    if(store[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(store[i]?'ok':'no');fb.innerHTML=(store[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn(scoreId,store,data.length);
+}
+function renderAll(){
+  renderQ('readQ',READQ,ST.read,'readScore');
+  renderQ('inferList',INFER,ST.infer,'inferScore');
+  renderQ('poemQ',POEMQ,ST.poem,'poemScore');
+}
+function updateProg(){
+  const done=cnt(ST.read)+cnt(ST.infer)+cnt(ST.poem);
+  const total=READQ.length+INFER.length+POEMQ.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderAll(); updateProg();
+</script>

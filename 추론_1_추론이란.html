@@ -1,0 +1,308 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>추론이란? · 추론하며 읽고 듣기 ①</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#3a5aa0; --brand2:#5a7cc4; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#eef1f8; --ok:#3a5aa0; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 14px;border-radius:20px;font-size:13.5px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  /* formula */
+  .formula{display:flex;align-items:stretch;gap:8px;margin:14px 0}
+  .formula .b{flex:1;border-radius:14px;padding:12px 8px;text-align:center;font-weight:800;font-size:13.5px;line-height:1.35;color:#fff}
+  .formula .b .ic{font-size:24px;display:block;margin-bottom:3px}
+  .formula .k{background:#5b6b8c} .formula .c{background:#8a6db0} .formula .r{background:var(--brand)}
+  .formula .op{align-self:center;font-size:20px;font-weight:800;color:var(--sub)}
+  .ex-line{background:var(--soft);border:1px solid #d3ddef;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14.5px;line-height:1.6}
+  .ex-line b{color:var(--brand)}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox h3{margin:0 0 5px;font-size:15.5px}
+  .kbox.blue{border-color:var(--brand);background:var(--soft)}
+  /* quiz */
+  .clue{background:#fff;border:1.5px dashed var(--brand2);border-radius:12px;padding:11px 13px;margin:6px 0 10px;font-size:14.5px}
+  .clue .l{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.5px;display:block;margin-bottom:3px}
+  .q{font-weight:800;font-size:15.5px;margin:10px 0 8px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px;margin:7px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e9eef8;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  /* viewpoint compare */
+  .vp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .vp .c{border-radius:14px;padding:12px;text-align:center;border:1.5px solid}
+  .vp .pos{border-color:#bcd0ec;background:#eef2fb} .vp .neg{border-color:#e6c4b6;background:#fbeee7}
+  .vp .c .em{font-size:30px} .vp .c b{display:block;margin-top:4px} .vp .c .tag{font-size:12px;font-weight:800;margin-top:6px}
+  .vp .pos .tag{color:var(--brand)} .vp .neg .tag{color:var(--warn)}
+  .chipset{display:flex;gap:7px;margin-top:4px}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+  .tagsm{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+  .tg-view{background:#e7edf8;color:var(--brand)} .tg-int{background:#f3ecdd;color:var(--gold)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>추론이란? <small>2단원 추론하며 읽고 듣기 · ① 기초</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="what" class="on">🔍 추론이란?</button>
+    <button data-t="game">🕵️ 추론 연습</button>
+    <button data-t="view">🧭 의도와 관점</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== WHAT ===== -->
+  <section id="what" class="on">
+    <div class="card">
+      <span class="eyebrow">2단원 · 추론하며 읽고 듣기</span>
+      <h2 class="big">‘추론’이 뭘까?</h2>
+      <p class="lead">글이나 말에는 <b>안 써 있고, 안 말한</b> 속뜻이 숨어 있어. 그걸 <b>단서로 알아내는 것</b>이 추론이야.</p>
+      <div class="kbox blue">
+        <h3>🔍 추론이란</h3>
+        내가 <b>이미 아는 것</b>과 <b>보이는 단서</b>를 근거로, <b>숨은 답(판단)</b>을 이끌어 내는 것.
+      </div>
+      <div class="formula">
+        <div class="b k"><span class="ic">🧠</span>내가 아는 것<br>(배경지식)</div>
+        <div class="op">+</div>
+        <div class="b c"><span class="ic">🔎</span>글·상황의<br>단서</div>
+        <div class="op">=</div>
+        <div class="b r"><span class="ic">💡</span>추론<br>(숨은 답)</div>
+      </div>
+      <div class="ex-line">
+        🌧️ <b>예시</b> — 아침에 일어나니 <b>땅이 젖어 있다</b>(단서). ‘비가 오면 땅이 젖는다’(내가 아는 것). →
+        <b>“밤에 비가 왔구나!”</b> (추론)
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">왜 추론이 필요할까?</span>
+      <h2 class="big" style="font-size:18px">글쓴이는 일부러 숨겨</h2>
+      <p style="margin:6px 2px">글쓴이나 말하는 사람은 <b>뻔한 건 생략</b>하고, <b>속마음(의도)을 일부러 숨기기도</b> 해. 그래서 그냥 읽으면 놓쳐.<br>
+      👉 <b>추론하며 읽으면</b> 글에 담긴 뜻을 <b>훨씬 더 잘 이해</b>할 수 있어.</p>
+      <div class="kbox">
+        <b>추론하며 읽기</b> = 글에 드러나지 않은 <b>의도와 관점</b>을 짐작하며 읽는 것<br>
+        <span class="mini">→ ① 내 <b>배경지식</b>을 바탕으로 ② 글에 나타난 <b>정보</b>를 단서로 추론!</span>
+      </div>
+      <div style="text-align:center;margin-top:10px"><button class="btn" onclick="go('game')">추론 연습하러 가기 →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== GAME ===== -->
+  <section id="game">
+    <div class="card" style="padding-bottom:8px">
+      <span class="eyebrow">🕵️ 추론 연습</span>
+      <h2 class="big" style="font-size:18px">단서를 보고 알아맞혀 봐</h2>
+      <p class="lead">‘내가 아는 것 + 단서’로 숨은 답을 골라. 탐정처럼!</p>
+    </div>
+    <div id="gameList"></div>
+    <div class="scoreline" id="gameScore"></div>
+    <div style="text-align:center;margin:8px 0"><button class="btn" onclick="go('view')">의도와 관점 배우러 가기 →</button></div>
+  </section>
+
+  <!-- ===== VIEWPOINT ===== -->
+  <section id="view">
+    <div class="card">
+      <span class="eyebrow">🧭 관점</span>
+      <h2 class="big" style="font-size:18px">같은 걸 봐도 다르게 본다</h2>
+      <p class="lead"><b>관점</b> = 어떤 대상을 <b>보는 태도·방향</b>이야. 같은 은행잎도 이렇게 달라 봐.</p>
+      <div class="vp">
+        <div class="c pos"><div class="em">🍂✨</div><b>“온 세상이 황금빛으로 물드는 계절!”</b><div class="tag">긍정적 관점 👍</div></div>
+        <div class="c neg"><div class="em">🍂🤢</div><b>“고약한 은행 냄새가 진동하는 계절…”</b><div class="tag">부정적 관점 👎</div></div>
+      </div>
+      <div class="kbox">
+        <b>관점 3가지</b><br>
+        👍 <b>긍정적</b> — 좋다·옳다고 봄<br>
+        👎 <b>부정적</b> — 나쁘다·옳지 않다고 봄<br>
+        😐 <b>중립적</b> — 어느 편도 아니고 중간
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 관점 맞히기</span>
+      <h2 class="big" style="font-size:17px">이 문장의 관점은?</h2>
+      <div id="vpList"></div>
+      <div class="scoreline" id="vpScore"></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🆚 의도 vs 관점</span>
+      <h2 class="big" style="font-size:17px">두 개를 구별하자</h2>
+      <div class="kbox blue">
+        <span class="tagsm tg-view">관점</span> 대상을 <b>어떻게 보는가</b> (긍정/부정/중립)<br>
+        <span class="tagsm tg-int">의도</span> 그 글·말로 <b>무엇을 하려는가</b> (하고 싶은 말·목적)
+      </div>
+      <p class="lead" style="margin-top:8px">아래는 ‘관점’일까 ‘의도’일까?</p>
+      <div id="intList"></div>
+      <div class="scoreline" id="intScore"></div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 2단원 추론하며 읽고 듣기 · ① 추론이란?<br>진도와 점수는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 추론 연습 ===== */
+const GAME=[
+  {clue:"빵이 사라졌어. 그런데 강아지 입가에 빵 부스러기가 잔뜩 묻어 있어.",
+   q:"무엇을 추론할 수 있을까?",ops:["강아지가 빵을 먹었다","빵이 원래 없었다","동생이 배고파했다"],a:0,
+   ex:"입가의 부스러기(단서) + ‘먹으면 부스러기가 묻는다’(아는 것) → 강아지가 먹었다!"},
+  {clue:"친구가 얼굴이 새빨갛고, 땀을 뻘뻘 흘리며 헉헉대고 있어.",
+   q:"이 친구는 방금 무엇을 했을까?",ops:["추워서 떨고 있다","힘껏 뛰거나 운동했다","깊이 잠들었다"],a:1,
+   ex:"빨간 얼굴·땀·거친 숨(단서) → 방금 몸을 심하게 움직였구나(추론)."},
+  {clue:"어느 생수 광고에 “당신이 마신 건 생수만이 아닙니다”라는 문구와, 물속을 떠다니는 작은 플라스틱 조각 사진이 함께 있어.",
+   q:"이 광고가 말하려는 바는?",ops:["생수가 아주 맛있다","물에 미세 플라스틱 같은 게 섞여 있다","물을 많이 마시자"],a:1,
+   ex:"‘생수만이 아니다’ + 플라스틱 사진(단서) → 물이 오염돼 눈에 안 보이는 게 섞여 있다는 뜻!"},
+  {clue:"눈 쌓인 마당에 한 줄로 발자국이 나 있어.",
+   q:"무엇을 알 수 있을까?",ops:["눈이 곧 그친다","누군가 이 길로 지나갔다","마당이 넓다"],a:1,
+   ex:"발자국(단서) + ‘걸으면 발자국이 남는다’(아는 것) → 누군가 지나갔다."},
+  {clue:"동생 방에서 게임 소리가 나고, 책상엔 안 푼 문제집이 펼쳐진 채 놓여 있어.",
+   q:"동생은 지금 무엇을 하고 있을까?",ops:["공부를 열심히 하고 있다","공부 대신 게임을 하고 있다","잠을 자고 있다"],a:1,
+   ex:"게임 소리 + 안 푼 문제집(단서) → 공부하다 말고 게임 중이구나(추론)."},
+];
+/* ===== 관점 분류 ===== */
+const VP=[
+  {s:"“플라스틱 쓰레기는 정말 골칫거리다.”",a:"부정",ex:"‘골칫거리’ = 나쁘게 보는 말 → 부정적"},
+  {s:"“이 신제품은 편리하고 정말 훌륭하다.”",a:"긍정",ex:"‘훌륭하다’ = 좋게 보는 말 → 긍정적"},
+  {s:"“오늘 낮 최고 기온은 15도입니다.”",a:"중립",ex:"좋다·나쁘다 없이 사실만 → 중립적"},
+  {s:"“온 세상이 황금빛으로 물드는 아름다운 계절!”",a:"긍정",ex:"‘아름다운’ = 좋게 봄 → 긍정적"},
+  {s:"“고약한 냄새가 온 동네에 진동한다.”",a:"부정",ex:"‘고약한’ = 싫게 봄 → 부정적"},
+];
+const VP_OPS=[["긍정","👍 긍정"],["부정","👎 부정"],["중립","😐 중립"]];
+/* ===== 의도 vs 관점 ===== */
+const INT=[
+  {s:"글쓴이는 플라스틱 쓰레기를 나쁘게(부정적으로) 본다.",a:"관점",ex:"‘어떻게 보는가’ → 관점"},
+  {s:"글쓴이는 플라스틱을 줄이자고 사람들을 설득하려 한다.",a:"의도",ex:"‘무엇을 하려는가’ → 의도"},
+  {s:"시인은 송사리를 안타깝게 여긴다.",a:"관점",ex:"대상을 보는 태도 → 관점"},
+  {s:"시인은 환경을 지키자는 말을 전하려 한다.",a:"의도",ex:"글로 하려는 목적 → 의도"},
+];
+const INT_OPS=[["관점","🧭 관점"],["의도","🎯 의도"]];
+
+/* ===== 상태 ===== */
+const KEY="churon1_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.game=ST.game||{}; ST.vp=ST.vp||{}; ST.int=ST.int||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+/* 추론 연습 */
+function renderGame(){
+  const box=document.getElementById('gameList'); box.innerHTML='';
+  GAME.forEach((it,i)=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="qlabel">추론 ${i+1}</div><div class="clue"><span class="l">🔎 단서</span>${it.clue}</div><div class="q">${it.q}</div>`;
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      if(ST.game[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.game[i]!==undefined)return;
+        ST.game[i]=(k===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(k===it.a?'ok':'no');fb.innerHTML=(k===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('gameScore',ST.game,GAME.length);
+      };
+      c.appendChild(b);
+    });
+    if(ST.game[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.game[i]?'ok':'no');fb.innerHTML=(ST.game[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('gameScore',ST.game,GAME.length);
+}
+/* 관점 분류 */
+function renderVP(){
+  const box=document.getElementById('vpList'); box.innerHTML='';
+  VP.forEach((it,i)=>{
+    const d=document.createElement('div'); d.style.margin='14px 0';
+    d.innerHTML=`<div class="q" style="font-weight:700;font-size:14.5px">${i+1}. ${it.s}</div>`;
+    const w=document.createElement('div'); w.className='row3';
+    VP_OPS.forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt'; b.style.textAlign='center'; b.textContent=label;
+      if(ST.vp[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.vp[i]!==undefined)return;
+        ST.vp[i]=(v===it.a); save(); updateProg();
+        [...w.children].forEach(x=>{if(x.textContent.includes(it.a))x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;d.appendChild(fb);
+        scoreFn('vpScore',ST.vp,VP.length);
+      };
+      w.appendChild(b);
+    });
+    d.appendChild(w);
+    if(ST.vp[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.vp[i]?'ok':'no');fb.innerHTML=(ST.vp[i]?'⭕ ':'💡 ')+it.ex;d.appendChild(fb);}
+    box.appendChild(d);
+  });
+  scoreFn('vpScore',ST.vp,VP.length);
+}
+/* 의도 vs 관점 */
+function renderInt(){
+  const box=document.getElementById('intList'); box.innerHTML='';
+  INT.forEach((it,i)=>{
+    const d=document.createElement('div'); d.style.margin='12px 0';
+    d.innerHTML=`<div class="q" style="font-weight:700;font-size:14.5px">${i+1}. ${it.s}</div>`;
+    const w=document.createElement('div'); w.className='row2';
+    INT_OPS.forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt'; b.style.textAlign='center'; b.textContent=label;
+      if(ST.int[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.int[i]!==undefined)return;
+        ST.int[i]=(v===it.a); save(); updateProg();
+        [...w.children].forEach(x=>{if(x.textContent.includes(it.a))x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;d.appendChild(fb);
+        scoreFn('intScore',ST.int,INT.length);
+      };
+      w.appendChild(b);
+    });
+    d.appendChild(w);
+    if(ST.int[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.int[i]?'ok':'no');fb.innerHTML=(ST.int[i]?'⭕ ':'💡 ')+it.ex;d.appendChild(fb);}
+    box.appendChild(d);
+  });
+  scoreFn('intScore',ST.int,INT.length);
+}
+/* 진도 */
+function updateProg(){
+  const done=cnt(ST.game)+cnt(ST.vp)+cnt(ST.int);
+  const total=GAME.length+VP.length+INT.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderGame(); renderVP(); renderInt(); updateProg();
+</script>

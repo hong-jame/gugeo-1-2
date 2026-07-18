@@ -1,0 +1,249 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>추론하며 듣기 · 추론하며 읽고 듣기 ③</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#3a5aa0; --brand2:#5a7cc4; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#eef1f8; --ok:#3a5aa0; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:19px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .readbox{background:linear-gradient(135deg,#3a5aa0,#2f4884);color:#fff;border-radius:14px;padding:14px 15px;margin:10px 0}
+  .readbox .pg{font-size:12px;opacity:.9;font-weight:700}
+  .readbox .big{font-size:20px;font-weight:800;margin:3px 0 2px}
+  .readbox .sub{font-size:12.5px;opacity:.92;line-height:1.5}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.blue{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  .cmp2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+  .cmp2 .c{border-radius:13px;padding:11px;border:1.5px solid}
+  .cmp2 .silver{border-color:#c9cdd4;background:#f4f5f7} .cmp2 .bronze{border-color:#d8b088;background:#f8f0e6}
+  .cmp2 .c .m{font-size:24px;text-align:center} .cmp2 .c b{display:block;text-align:center;margin:2px 0 5px}
+  .cmp2 .c .think{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .cmp2 .c .face{text-align:center;font-size:13px;font-weight:800;margin-top:5px}
+  .cmp2 .silver .face{color:#8a8f98} .cmp2 .bronze .face{color:#b07a3a}
+  .say{background:#eef1f8;border:1px solid #cfd8ea;border-radius:12px;padding:11px 13px;margin:6px 0 10px;font-size:15px}
+  .say .who{font-size:12px;font-weight:800;color:var(--brand);display:block;margin-bottom:2px}
+  .q{font-weight:800;font-size:15px;margin:10px 0 8px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e9eef8;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .result{background:var(--soft);border:1.5px solid var(--brand);border-radius:14px;padding:13px 14px;margin:10px 0;font-size:14.5px}
+  .result .t{font-weight:800;color:var(--brand);font-size:13px;margin-bottom:3px}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>추론하며 듣기 <small>2단원 · ③ 말 속 숨은 의도 듣기</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="what" class="on">👂 추론하며 듣기</button>
+    <button data-t="medal">🥉 동메달 강연</button>
+    <button data-t="talk">💬 말 속 진짜 뜻</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== WHAT ===== -->
+  <section id="what" class="on">
+    <div class="card">
+      <span class="eyebrow">③ 추론하며 듣기</span>
+      <h2 class="big">듣기에도 추론이 필요해</h2>
+      <p class="lead">사람은 하고 싶은 말을 <b>돌려서</b> 하거나 <b>속마음을 숨기기도</b> 해. 그래서 잘 들으려면 <b>숨은 뜻</b>을 추론해야 해.</p>
+      <div class="kbox blue">
+        <b>담화</b> = 사람들이 생각을 표현하며 주고받는 <b>말(대화·강연 등)</b>.<br>
+        <b>추론하며 듣기</b> = 담화에서 <b>겉으로 드러나지 않은 것</b>(숨은 의도·관점)을 짐작하며 듣는 것.
+      </div>
+      <div class="kbox">
+        🔑 <b>이럴 때 고려해!</b><br>
+        • 여러 가지 <b>정보</b> + 그 <b>상황(맥락)</b><br>
+        • 말하는 이의 <b>표정·몸짓</b>(비언어적 표현)
+      </div>
+      <div style="text-align:center;margin-top:8px"><button class="btn" onclick="go('medal')">강연 들으러 가기 →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== MEDAL ===== -->
+  <section id="medal">
+    <div class="card">
+      <span class="eyebrow">🥉 강연 · 청소년을 위한 행복 특강</span>
+      <h2 class="big" style="font-size:18px">동메달이 행복한 까닭은?</h2>
+      <div class="readbox">
+        <div class="pg">📖 교과서 100~103쪽</div>
+        <div class="big">만화를 펴서 읽어요</div>
+        <div class="sub">성재·은주가 강연을 듣고, 강연자의 <b>숨은 의도</b>를 추론하는 이야기야.</div>
+      </div>
+      <p style="margin:8px 2px 4px">강연의 놀라운 사실: <b>은메달보다 동메달 선수가 더 환하게 웃는 경우가 많다!</b> 왜?</p>
+      <div class="cmp2">
+        <div class="c silver"><div class="m">🥈</div><b>은메달 선수</b>
+          <div class="think">“내가 실수만 안 했으면 <b>금메달</b>인데…”</div>
+          <div class="face">😞 실망</div></div>
+        <div class="c bronze"><div class="m">🥉</div><b>동메달 선수</b>
+          <div class="think">“실수했으면 <b>메달도 못 딸</b> 뻔했어!”</div>
+          <div class="face">😄 만족</div></div>
+      </div>
+      <div class="kbox">💡 핵심: 행복을 정한 건 <b>메달 색(결과)</b>이 아니라, <b>결과를 대하는 태도</b>였어!</div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🔎 강연자의 의도 추론</span>
+      <div id="medalQ"></div>
+      <div class="scoreline" id="medalScore"></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 정리</span>
+      <div class="result">
+        <div class="t">🎯 강연자의 의도</div>
+        <b>결과보다 ‘결과를 대하는 태도’가 행복에 더 크게 작용</b>한다는 것을 <b>청소년에게</b> 전하려는 것. (어떤 결과든 긍정적으로 바라보면 더 행복해질 수 있다!)
+      </div>
+      <div class="result" style="border-color:var(--gold)">
+        <div class="t" style="color:var(--gold)">🧩 그렇게 추론한 근거</div>
+        ① 강연 <b>제목</b>이 ‘청소년을 위한 <b>행복</b> 특강’ + ② 두 선수의 다른 태도를 설명하고 <b>‘결과를 대하는 태도’를 강조</b>하며 마무리함.
+      </div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('talk')">말 속 진짜 뜻 찾기 →</button></div>
+  </section>
+
+  <!-- ===== TALK ===== -->
+  <section id="talk">
+    <div class="card" style="padding-bottom:8px">
+      <span class="eyebrow">💬 일상 대화 속 의도</span>
+      <h2 class="big" style="font-size:18px">진짜 하려는 말은?</h2>
+      <p class="lead">겉말 말고 <b>속뜻</b>을 찾아봐. 상황을 잘 보면 보여!</p>
+    </div>
+    <div id="talkList"></div>
+    <div class="scoreline" id="talkScore"></div>
+    <div class="foot">청계중 국어 1-2 · 2단원 추론하며 읽고 듣기 · ③ 추론하며 듣기<br>원문은 교과서로 읽어요 · 진도는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 강연 의도 추론 ===== */
+const MEDAL=[
+  {q:"동메달 선수가 더 기뻐한 진짜 까닭은?",ops:["메달이 더 예뻐서","결과를 긍정적으로 받아들여서","경기를 안 뛰어서"],a:1,ex:"‘메달도 못 딸 뻔했다’며 결과를 긍정적으로 봤기 때문이야."},
+  {q:"이 강연에서 강연자가 진짜 전하려는 것(의도)은?",ops:["운동선수가 대단하다는 것","결과보다 ‘결과를 대하는 태도’가 행복에 크게 작용한다는 것","은메달이 동메달보다 좋다는 것"],a:1,ex:"메달 이야기는 예시일 뿐, 진짜 하려는 말은 ‘태도가 행복을 좌우한다’야."},
+  {q:"성재가 그렇게 의도를 추론한 근거로 알맞은 것은?",ops:["강연이 재미있어서","강연 제목이 ‘행복 특강’이고, 태도를 강조하며 마무리해서","강연이 짧아서"],a:1,ex:"제목(‘행복’ 특강) + 마무리에서 태도 강조 → 이 두 단서로 의도를 추론했어."},
+];
+/* ===== 일상 대화 의도 ===== */
+const TALK=[
+  {sit:"4시에 만나기로 했는데, 은주가 4시 20분에 도착했어.",who:"성재",line:"“지금 몇 시야?”",
+   q:"성재의 진짜 의도는?",ops:["몇 시인지 정말 궁금하다","약속 시간에 늦었다고 나무라는 것","시계를 사고 싶다"],a:1,
+   ex:"약속(4시)보다 늦게 왔으니, ‘늦었잖아’라고 돌려 말한 거야."},
+  {sit:"교실 창문이 열려 있어 몹시 추운 상황.",who:"친구",line:"“나래야, 좀 춥지 않아?”",
+   q:"이 말의 속뜻은?",ops:["날씨를 물어보는 것","창문을 닫아 달라(춥다)는 것","옷을 자랑하는 것"],a:1,
+   ex:"추운 상황 + ‘춥지 않아?’ → ‘창문 좀 닫자’는 부탁이야."},
+  {sit:"재미있어 보이는 영화 포스터를 함께 보고 있어.",who:"친구",line:"“나래야, 내일 바쁘니?”",
+   q:"친구가 하려는 말은?",ops:["내일 같이 영화 보러 가자","내일 학교에 오지 말자","숙제를 대신 해 달라"],a:0,
+   ex:"영화를 보며 ‘내일 바쁘냐’ → ‘시간 되면 같이 보자’는 뜻이야."},
+  {sit:"공부하다 지쳐 단 게 먹고 싶은 상황. “도서관 앞에 아이스크림 가게가 새로 생겼대.”",who:"친구",line:"“머리를 좀 썼더니 단 음식이 당기는걸?”",
+   q:"이 말의 의도는?",ops:["머리가 아프다","아이스크림 먹으러 가자","공부를 더 하자"],a:1,
+   ex:"‘단 게 당긴다’ + ‘가게 생겼대’ → ‘아이스크림 먹으러 가자’는 제안!"},
+  {sit:"동생이 오빠에게 전화. “집 앞에 아이스크림 가게 생겼는데, 은주가 거기 엄청 맛있대.”",who:"동생",line:"(오빠에게) “은주가 거기 아이스크림 엄청 맛있대.”",
+   q:"동생의 속뜻은?",ops:["은주를 소개하려는 것","오빠가 아이스크림을 사다 주길 바라는 것","가게 위치를 알려 주려는 것"],a:1,
+   ex:"‘맛있대’라고 넌지시 → ‘나도 사다 줘’라는 부탁이야."},
+];
+
+/* ===== 상태 ===== */
+const KEY="churon3_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.medal=ST.medal||{}; ST.talk=ST.talk||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+function renderMedal(){
+  const box=document.getElementById('medalQ'); box.innerHTML='';
+  MEDAL.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="q">${it.q}</div>`;
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      if(ST.medal[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.medal[i]!==undefined)return;
+        ST.medal[i]=(k===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(k===it.a?'ok':'no');fb.innerHTML=(k===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('medalScore',ST.medal,MEDAL.length);
+      };
+      c.appendChild(b);
+    });
+    if(ST.medal[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.medal[i]?'ok':'no');fb.innerHTML=(ST.medal[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('medalScore',ST.medal,MEDAL.length);
+}
+function renderTalk(){
+  const box=document.getElementById('talkList'); box.innerHTML='';
+  TALK.forEach((it,i)=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div class="qlabel">상황 ${i+1}</div>
+      <div class="mini" style="margin:3px 2px 6px">🎬 ${it.sit}</div>
+      <div class="say"><span class="who">${it.who}</span>${it.line}</div>
+      <div class="q">${it.q}</div>`;
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      if(ST.talk[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.talk[i]!==undefined)return;
+        ST.talk[i]=(k===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(k===it.a?'ok':'no');fb.innerHTML=(k===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('talkScore',ST.talk,TALK.length);
+      };
+      c.appendChild(b);
+    });
+    if(ST.talk[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.talk[i]?'ok':'no');fb.innerHTML=(ST.talk[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('talkScore',ST.talk,TALK.length);
+}
+function updateProg(){
+  const done=cnt(ST.medal)+cnt(ST.talk);
+  const total=MEDAL.length+TALK.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderMedal(); renderTalk(); updateProg();
+</script>
