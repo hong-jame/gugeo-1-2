@@ -1,0 +1,129 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>1단원 갈등과 토의 · 목차</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#2f6f4e; --brand2:#3f8f66; --gold:#c8973f;
+    --blue:#3a6ea5; --soft:#eef4ef; --sh:0 3px 14px rgba(0,0,0,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.7;font-size:17px;padding-bottom:40px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .back{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;margin-bottom:14px}
+  .hero{background:linear-gradient(135deg,#2f6f4e,#255c40);color:#fff;padding:22px 20px 26px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;bottom:-50px;width:170px;height:170px;background:rgba(255,255,255,.06);border-radius:50%}
+  .hero .u{font-size:13px;font-weight:700;opacity:.9;letter-spacing:.5px}
+  .hero h1{font-size:25px;margin:4px 0 6px;letter-spacing:-.5px;font-weight:800}
+  .hero p{margin:0;font-size:14px;opacity:.92;line-height:1.55}
+  .overall{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;box-shadow:var(--sh)}
+  .overall .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+  .overall .prog{height:8px;background:var(--line);border-radius:8px;margin-top:9px;overflow:hidden}
+  .overall .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .6s}
+  .sec{font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.5px;margin:20px 4px 2px}
+  .subhead{display:flex;align-items:center;gap:8px;margin:16px 2px 2px;font-weight:800;color:var(--brand);font-size:15px}
+  .subhead .l{flex:1;height:1px;background:var(--line)}
+  /* module card */
+  .mod{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px;margin:10px 0;box-shadow:var(--sh);transition:.15s}
+  .mod:active{transform:scale(.99)}
+  .mod .top{display:flex;align-items:flex-start;gap:12px}
+  .mod .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .mod .t{flex:1;min-width:0}
+  .mod .step{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.5px}
+  .mod h3{margin:1px 0 3px;font-size:16.5px;letter-spacing:-.3px}
+  .mod .d{font-size:13px;color:var(--sub);line-height:1.5}
+  .mod .go{color:var(--brand);font-weight:800;font-size:20px;align-self:center}
+  .mod .prog{height:6px;background:var(--line);border-radius:6px;margin-top:12px;overflow:hidden}
+  .mod .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .5s}
+  .mod .pt{font-size:11px;color:var(--sub);font-weight:700;margin-top:5px;display:flex;justify-content:space-between}
+  .mod .pt .done{color:var(--brand)}
+  .note{background:#fbf6ec;border:1px solid #ecdcbb;border-radius:12px;padding:11px 13px;margin:16px 0;font-size:12.5px;color:#7a5f2a;line-height:1.6}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:22px 10px 6px;line-height:1.7}
+</style>
+
+<div class="hero">
+  <div class="wrap" style="padding:0 16px">
+    <a class="back" href="index.html">← 전체 목차</a>
+    <div class="u">1단원</div>
+    <h1>갈등과 토의</h1>
+    <p>소설 속 <b>갈등</b>을 읽고, 여러 사람과 <b>토의</b>하며 문제를 해결해요.<br>아래 순서대로 하나씩 따라가 보세요. 🌱</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="overall">
+    <div class="row"><span>📊 이 단원 전체 진도</span><span id="allPct">0%</span></div>
+    <div class="prog"><i id="allBar"></i></div>
+  </div>
+
+  <div class="subhead">📗 (1) 하늘은 맑건만 <span class="l"></span></div>
+  <div id="g1"></div>
+
+  <div class="subhead">📘 (2) 토의하기 <span class="l"></span></div>
+  <div id="g2"></div>
+
+  <div class="subhead">🌙 한 걸음 더 · 마무리 <span class="l"></span></div>
+  <div id="g3"></div>
+
+  <div class="note">📌 이 자료는 교과서를 바탕으로 만든 <b>학급·개인 학습용</b>입니다. 소설 원문·인용이 포함되어 있어, 외부 공개 전에는 선생님과 상의가 필요해요.</div>
+  <div class="foot">청계중학교 국어 1-2 · 1. 갈등과 토의<br>진도와 점수는 이 기기에 자동 저장돼요</div>
+</div>
+
+<script>
+const MODULES=[
+  {group:"g1", step:"STEP 1", ic:"📖", title:"어휘와 이야기 읽기",
+   d:"어려운 옛말을 탭으로 익히고, 소설을 11장면으로 나눠 읽어요.",
+   href:"하늘은맑건만_1_어휘와읽기.html",
+   key:"hnm1_v1", total:17, count:s=>cnt(s.readOk)+cnt(s.vq)},
+  {group:"g1", step:"STEP 2", ic:"💭", title:"마음 읽기 · 뜻 읽기",
+   d:"주인공의 심리와 작가의 의도를 추론해요. (제일 어려운 부분 특훈!)",
+   href:"하늘은맑건만_2_심리와의도.html",
+   key:"hnm2_v1", total:9, count:s=>Object.values(s.psy||{}).filter(x=>x&&x.r!==undefined).length+(s.device!==undefined?1:0)+((s.theme&&s.theme.length>=4)?1:0)},
+  {group:"g1", step:"STEP 3", ic:"🗂️", title:"학습활동 (사건·갈등·인물)",
+   d:"사건 순서 맞추기, 내적·외적 갈등 정리, 인물 특성까지 게임으로 정리해요.",
+   href:"하늘은맑건만_3_학습활동.html",
+   key:"hnm3_v1", total:21, count:s=>(s.ordProg||0)+cnt(s.conf)+cnt(s.char)+cnt(s.eval)},
+  {group:"g2", step:"STEP 4", ic:"🤝", title:"토의 배우기",
+   d:"토의와 토론의 차이, 역할, 바람직한 태도를 익혀요.",
+   href:"토의하기_1_토의배우기.html",
+   key:"toui1_v1", total:20, count:s=>cnt(s.tt)+cnt(s.role)+cnt(s.or)+cnt(s.att)},
+  {group:"g3", step:"STEP 5", ic:"🦏", title:"긴긴밤 · 1단원 마무리",
+   d:"코뿔소 노든의 갈등을 읽고, 단원 전체를 정리·퀴즈로 마무리해요.",
+   href:"한걸음더_긴긴밤_단원마무리.html",
+   key:"ggb1_v1", total:15, count:s=>cnt(s.readOk)+cnt(s.mind)+cnt(s.quiz)},
+];
+function cnt(o){return o?Object.keys(o).length:0}
+function modPct(m){
+  try{const s=JSON.parse(localStorage.getItem(m.key)||"{}");return Math.min(100,Math.round(Math.min(m.total,m.count(s))/m.total*100));}
+  catch(e){return 0}
+}
+function render(){
+  let sumDone=0,sumTot=0;
+  const html={g1:'',g2:'',g3:''};
+  MODULES.forEach(m=>{
+    const pct=modPct(m);
+    const done=pct>=100;
+    sumTot+=m.total; sumDone+=Math.round(pct/100*m.total);
+    html[m.group]+=`<a class="mod" href="${m.href}">
+      <div class="top"><div class="ic">${m.ic}</div>
+        <div class="t"><div class="step">${m.step}</div><h3>${m.title}</h3><div class="d">${m.d}</div></div>
+        <div class="go">→</div></div>
+      <div class="prog"><i style="width:${pct}%"></i></div>
+      <div class="pt"><span>학습 진도</span><span class="${done?'done':''}">${done?'✅ 완료':pct+'%'}</span></div>
+    </a>`;
+  });
+  document.getElementById('g1').innerHTML=html.g1;
+  document.getElementById('g2').innerHTML=html.g2;
+  document.getElementById('g3').innerHTML=html.g3;
+  const all=sumTot?Math.round(sumDone/sumTot*100):0;
+  document.getElementById('allPct').textContent=all+'%';
+  document.getElementById('allBar').style.width=all+'%';
+}
+render();
+/* 다른 탭/파일에서 학습 후 돌아오면 진도 갱신 */
+window.addEventListener('pageshow',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+</script>

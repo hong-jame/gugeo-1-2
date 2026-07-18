@@ -1,0 +1,371 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>하늘은 맑건만 ③ 학습활동 (사건·갈등·인물)</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#2f6f4e; --brand2:#3f8f66; --gold:#c8973f;
+    --blue:#3a6ea5; --warn:#b4532a; --soft:#eef4ef; --ok:#2f6f4e; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:60px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:19px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  /* ordering game */
+  .ev{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:11px 12px;margin:8px 0;font-size:14.5px;cursor:pointer;transition:.12s}
+  .ev:active{transform:scale(.99)}
+  .ev.done{border-color:var(--ok);background:#e9f4ee;cursor:default}
+  .ev.shake{animation:sh .35s}
+  @keyframes sh{0,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .ev .ord{flex:0 0 30px;height:30px;border-radius:50%;background:var(--line);color:var(--sub);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .ev.done .ord{background:var(--brand);color:#fff}
+  .ev .pic{font-size:22px}
+  .ev .tx{flex:1;line-height:1.4}
+  .status{text-align:center;font-weight:800;font-size:15px;margin:10px 0;min-height:24px}
+  .status.win{color:var(--brand)}
+  .miniresult{display:none;margin-top:8px}
+  .miniresult.show{display:block}
+  .stagerow{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px}
+  .stagerow .k{flex:0 0 60px;font-weight:800;color:var(--gold);font-size:12.5px;padding-top:2px}
+  /* generic quiz */
+  .say{background:#eef4f8;border:1px solid #cfe0ec;border-radius:12px;padding:11px 13px;margin:6px 0 9px;font-size:15px}
+  .say i{color:var(--sub);font-size:12.5px;font-style:normal;display:block;margin-top:3px}
+  .q{font-weight:800;font-size:15px;margin:8px 0 6px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--blue)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e9f4ee;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .fb{margin-top:7px;font-size:13.5px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .type2{display:none;margin-top:8px} .type2.show{display:block}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:11px 13px;margin:10px 0;font-size:14px}
+  .kbox b{color:var(--ink)}
+  .flow .st{background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;margin:5px 0}
+  .flow .st b{color:var(--brand)}
+  textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-size:15px;font-family:inherit;resize:vertical;min-height:70px}
+  .savednote{font-size:12px;color:var(--brand);font-weight:700;margin-top:6px;display:none}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:11px 18px;border-radius:12px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--line)}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>하늘은 맑건만 <small>③ 학습활동 — 사건·갈등·인물</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="order" class="on">📅 사건 순서</button>
+    <button data-t="conf">⚖️ 갈등 정리</button>
+    <button data-t="char">👥 인물 · 마무리</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== ORDER ===== -->
+  <section id="order" class="on">
+    <div class="card">
+      <span class="eyebrow">📅 사건 순서 맞추기</span>
+      <h2 class="big">일이 일어난 순서대로!</h2>
+      <p class="lead">아래는 소설의 중심 사건 8개야. <b>먼저 일어난 일부터 차례로 눌러</b> 봐. 맞으면 번호가 붙어. 틀리면 흔들려!</p>
+      <div id="evList"></div>
+      <div class="status" id="ordStatus"></div>
+      <div style="text-align:center"><button class="btn ghost" onclick="resetOrder()">↺ 다시 하기</button></div>
+      <div class="miniresult" id="ordResult">
+        <div class="kbox"><b>🎬 이야기 흐름</b><br>
+        거스름돈 잘못 받음 → 수만이와 돈 씀 → 삼촌께 들킴 → 물건·돈 버림 → 수만이 협박 → 숙모 돈 훔침 → 점순이 누명 → <b>병원에서 자백</b>(마음 편안).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONFLICT ===== -->
+  <section id="conf">
+    <div class="card">
+      <span class="eyebrow">⚖️ 갈등 정리</span>
+      <h2 class="big" style="font-size:18px">내적일까, 외적일까?</h2>
+      <div class="kbox"><b>내적 갈등</b> = 한 인물의 <b>마음속</b> 두 마음이 부딪침<br><b>외적 갈등</b> = 인물과 <b>바깥 존재</b>가 부딪침 (인물↔인물 · 인물↔사회 · 인물↔자연)</div>
+      <p class="lead">각 상황이 어떤 갈등인지 골라 봐. 외적이면 <b>종류</b>까지!</p>
+      <div id="confList"></div>
+      <div class="scoreline" id="confScore"></div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🔎 문기의 갈등 한눈에</span>
+      <div class="flow">
+        <div class="st"><b>내적 갈등</b> — 돈을 돌려줘야 해 ↔ 갖고 싶어 / 사실대로 말해야 해 ↔ 들킬까 무서워</div>
+        <div class="st"><b>외적 갈등</b> — 문기 ↔ 수만이 (돈 안 주면 소문낸다는 협박)</div>
+        <div class="st"><b>결과</b> — 수만이와의 <b>외적 갈등은 해소</b>됐지만(숙모 돈을 훔쳐 줌), 문기의 <b>내적 갈등은 더 심해짐</b>(죄책감 ↑)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHARACTER ===== -->
+  <section id="char">
+    <div class="card">
+      <span class="eyebrow">👥 인물의 특성</span>
+      <h2 class="big" style="font-size:18px">말과 행동으로 성격 알기</h2>
+      <p class="lead">소설은 인물의 <b>말·행동</b>으로 성격을 보여 줘. 아래 말·행동에 어울리는 성격을 골라 봐.</p>
+      <div id="charList"></div>
+      <div class="scoreline" id="charScore"></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🧑‍⚖️ 문기의 행동, 어떻게 볼까</span>
+      <p style="margin:6px 2px">문기의 행동에는 <b>공감되는 점</b>도, <b>비판할 점</b>도 있어. 아래를 나눠 봐.</p>
+      <div id="evalList"></div>
+      <div class="scoreline" id="evalScore"></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🌟 주제와 나의 생각</span>
+      <div class="kbox" style="border-color:var(--brand);background:#eef4ef">이 소설의 <b>주제</b> = <b>정직하게 사는 삶의 중요성.</b><br>양심을 속이면 마음이 괴롭고, 솔직히 인정할 때 떳떳해진다는 것!</div>
+      <p style="margin:8px 2px 4px">✍️ <b>내가 문기라면</b>, 수만이의 협박을 받았을 때 어떻게 했을까? 이유와 함께 적어 봐.</p>
+      <textarea id="reflect" placeholder="예: 나라면 바로 삼촌이나 선생님께 사실대로 말하고 도움을 요청했을 것이다. 왜냐하면……"></textarea>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="saveReflect()">저장하기</button></div>
+      <div class="savednote" id="saved">✅ 저장했어!</div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 1단원 (1) 하늘은 맑건만 — 현덕<br>학습활동(사건·갈등·인물) · 진도는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 사건 8개 (교과서 라벨 1~8 순서) ===== */
+const EVENTS=[
+  {pic:"🥩",tx:"고깃간에서 거스름돈을 잘못 받은 문기"},           //1
+  {pic:"🏠",tx:"쓰고 남은 거스름돈을 고깃간 집 안마당에 던지는 문기"},//2
+  {pic:"😢",tx:"누명을 쓴 점순이 때문에 괴로워하는 문기"},         //3
+  {pic:"🧔",tx:"삼촌에게 꾸지람을 듣는 문기"},                    //4
+  {pic:"💰",tx:"숙모의 돈을 훔치는 문기"},                        //5
+  {pic:"🛍️",tx:"수만이와 함께 거스름돈으로 여러 물건을 사는 문기"}, //6
+  {pic:"✏️",tx:"수만이가 협박하려고 쓴 낙서 때문에 괴로워하는 문기"},//7
+  {pic:"🏥",tx:"병원에서 삼촌에게 모든 일을 자백한 뒤 편안해진 문기"},//8
+];
+const ORDER=[0,5,3,1,6,4,2,7]; // 정답 순서(라벨 1,6,4,2,7,5,3,8)
+
+/* ===== 갈등 분류 (2단계) ===== */
+const CONF=[
+  {s:"문기가 ‘돈을 돌려줄까, 그냥 쓸까’ 마음속으로 고민한다.",k:"내적",type:null,ex:"한 인물의 마음속 두 마음 → 내적 갈등"},
+  {s:"수만이가 문기에게 ‘돈 안 주면 소문낸다’며 협박한다.",k:"외적",type:"인물↔인물",ex:"문기와 수만이, 두 인물이 부딪침"},
+  {s:"흑인 돈 셜리가 식당에서 인종 차별로 쫓겨난다. (그린 북)",k:"외적",type:"인물↔사회",ex:"차별하는 사회·제도와 부딪침"},
+  {s:"코뿔소 노든이 ‘남을까 떠날까’ 갈팡질팡한다. (긴긴밤)",k:"내적",type:null,ex:"노든의 마음속 두 마음 → 내적 갈등"},
+  {s:"등산객이 갑작스러운 폭설에 갇혀 사투를 벌인다.",k:"외적",type:"인물↔자연",ex:"자연(폭설)과 부딪침"},
+];
+const TYPES=["인물↔인물","인물↔사회","인물↔자연"];
+
+/* ===== 인물 특성 ===== */
+const CHAR=[
+  {who:"문기",say:"수만이가 시키는 대로 하고, 선생님께 끝내 사실을 말하지 못한다.",
+   ops:["소심하고 용기가 부족하다","이기적이고 계산적이다","가족을 아끼고 엄격하다"],a:0},
+  {who:"문기",say:"잘못을 뉘우치고, 남은 돈을 고깃간 집에 돌려준다.",
+   ops:["남을 협박한다","잘못을 뉘우칠 줄 안다","무책임하다"],a:1},
+  {who:"수만이",say:"“돈 안 주면 도둑질했다고 소문낼 테야.” 하며 문기를 협박한다.",
+   ops:["순진하고 착하다","자기 이익을 위해 남을 협박한다","우유부단하다"],a:1},
+  {who:"삼촌",say:"형을 대신해 조카 문기를 키우며, 사람 만들려 애쓰고 잘못은 엄히 타이른다.",
+   ops:["가족을 아끼지만 엄격하다","돈만 밝힌다","무관심하다"],a:0},
+];
+
+/* ===== 문기 행동 평가 (공감/비판) ===== */
+const EVAL=[
+  {s:"용기가 없어 선생님께 끝내 잘못을 말하지 못했다.",k:"공감",ex:"상황이 무서웠던 소심한 문기, 이해가 가는 부분"},
+  {s:"수만이 협박에 못 이겨 숙모의 돈을 훔쳤다.",k:"비판",ex:"이유가 어떻든 도둑질은 잘못된 행동"},
+  {s:"마지막에 삼촌에게 모든 잘못을 솔직히 자백했다.",k:"공감",ex:"용기 내어 정직을 택한 점은 본받을 만함"},
+  {s:"잘못을 남(수만이)의 탓으로 돌리려 했다.",k:"비판",ex:"자기 책임을 회피한 점은 옳지 않음"},
+];
+
+/* ===== 상태 ===== */
+const KEY="hnm3_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.ordProg=ST.ordProg||0; ST.conf=ST.conf||{}; ST.char=ST.char||{}; ST.eval=ST.eval||{}; ST.reflect=ST.reflect||"";
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== 순서 게임 ===== */
+function renderOrder(){
+  const box=document.getElementById('evList'); box.innerHTML='';
+  EVENTS.forEach((e,i)=>{
+    const d=document.createElement('div'); d.className='ev'; d.dataset.i=i;
+    d.innerHTML=`<div class="ord">?</div><div class="pic">${e.pic}</div><div class="tx">${e.tx}</div>`;
+    d.onclick=()=>tapEvent(i,d);
+    box.appendChild(d);
+  });
+  // restore done state
+  for(let p=0;p<ST.ordProg;p++){
+    const idx=ORDER[p], el=box.querySelector(`.ev[data-i="${idx}"]`);
+    el.classList.add('done'); el.querySelector('.ord').textContent=p+1;
+  }
+  updateOrdStatus();
+}
+function tapEvent(i,el){
+  if(el.classList.contains('done'))return;
+  if(i===ORDER[ST.ordProg]){
+    el.classList.add('done'); el.querySelector('.ord').textContent=ST.ordProg+1;
+    ST.ordProg++; save(); updateProg(); updateOrdStatus();
+  }else{
+    el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),350);
+    document.getElementById('ordStatus').textContent='앗, 그 사건은 아직이야. 더 먼저 일어난 일을 찾아봐!';
+  }
+}
+function updateOrdStatus(){
+  const st=document.getElementById('ordStatus');
+  if(ST.ordProg>=ORDER.length){
+    st.textContent='🎉 완벽해! 순서를 다 맞혔어!'; st.classList.add('win');
+    document.getElementById('ordResult').classList.add('show');
+  }else{
+    st.classList.remove('win');
+    if(ST.ordProg>0)st.textContent=`좋아! ${ST.ordProg} / 8`;
+    document.getElementById('ordResult').classList.remove('show');
+  }
+}
+function resetOrder(){ST.ordProg=0;save();updateProg();renderOrder();document.getElementById('ordStatus').textContent='';}
+
+/* ===== 갈등 분류 (2단계) ===== */
+function renderConf(){
+  const box=document.getElementById('confList'); box.innerHTML='';
+  CONF.forEach((it,i)=>{
+    const st=ST.conf[i]||{};
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="say">${it.s}</div>`;
+    // step1
+    const w1=document.createElement('div');
+    ["내적","외적"].forEach(op=>{
+      const b=document.createElement('button'); b.className='opt'; b.style.textAlign='center';
+      b.textContent=(op==="내적"?"😖 내적 갈등":"😠 외적 갈등");
+      if(st.k!==undefined&&op===it.k)b.classList.add('correct');
+      b.onclick=()=>{
+        if(st.k!==undefined)return;
+        st.k=(op===it.k); ST.conf[i]=st; save(); updateProg();
+        [...w1.children].forEach(x=>{if(x.textContent.includes(it.k))x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        if(it.type){ c.querySelector('.type2').classList.add('show'); }
+        else { st.type=true; ST.conf[i]=st; save(); showConfEx(c,it,st); scoreFn('confScore',confDone(),CONF.length); }
+        scoreFn('confScore',confDone(),CONF.length);
+      };
+      w1.appendChild(b);
+    });
+    w1.className='row1'; w1.style.display='grid'; w1.style.gridTemplateColumns='1fr 1fr'; w1.style.gap='7px';
+    c.appendChild(w1);
+    // step2 (종류)
+    const w2=document.createElement('div'); w2.className='type2';
+    w2.innerHTML=`<div class="q">➡️ 외적 갈등이라면, 어떤 종류일까?</div>`;
+    TYPES.forEach(op=>{
+      const b=document.createElement('button'); b.className='opt';
+      b.textContent=op.replace('↔',' ↔ ');
+      if(st.type!==undefined&&st.type!==true&&op===it.type)b.classList.add('correct');
+      b.onclick=()=>{
+        if(st.type!==undefined)return;
+        st.type=(op===it.type?it.type:'wrong:'+op); ST.conf[i]=st; save(); updateProg();
+        [...w2.querySelectorAll('.opt')].forEach(x=>{if(x.textContent.replace(' ↔ ','↔')===it.type)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        showConfEx(c,it,st); scoreFn('confScore',confDone(),CONF.length);
+      };
+      w2.appendChild(b);
+    });
+    const fb=document.createElement('div'); fb.className='fb'; fb.id='cfb'+i; w2.appendChild(fb);
+    c.appendChild(w2);
+    // fb for no-type
+    const fb0=document.createElement('div'); fb0.className='fb'; fb0.id='cfb0'+i; c.appendChild(fb0);
+    box.appendChild(c);
+    // restore
+    if(st.k!==undefined&&it.type&&st.type!==undefined){c.querySelector('.type2').classList.add('show');showConfEx(c,it,st);}
+    if(st.k!==undefined&&!it.type){showConfEx(c,it,st);}
+  });
+  scoreFn('confScore',confDone(),CONF.length);
+}
+function showConfEx(c,it,st){
+  const box=it.type?c.querySelector('.type2 .fb'):c.querySelector('[id^="cfb0"]');
+  if(!box)return;
+  const ok = st.k && (!it.type || st.type===it.type);
+  box.className='fb show '+(ok?'ok':'no');
+  box.innerHTML=(ok?'⭕ ':'💡 ')+it.ex;
+}
+function confDone(){const o={};CONF.forEach((it,i)=>{const s=ST.conf[i];if(s&&s.k!==undefined&&(it.type?s.type!==undefined:true))o[i]=(s.k&&(!it.type||s.type===it.type))});return o}
+
+/* ===== 인물 특성 ===== */
+function renderChar(){
+  const box=document.getElementById('charList'); box.innerHTML='';
+  CHAR.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="qlabel">${it.who}</div><div class="say">“${it.say}”</div><div class="q">이 인물의 성격은?</div>`;
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      if(ST.char[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.char[i]!==undefined)return;
+        ST.char[i]=(k===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        scoreFn('charScore',ST.char,CHAR.length);
+      };
+      c.appendChild(b);
+    });
+    box.appendChild(c);
+  });
+  scoreFn('charScore',ST.char,CHAR.length);
+}
+/* ===== 공감/비판 ===== */
+function renderEval(){
+  const box=document.getElementById('evalList'); box.innerHTML='';
+  EVAL.forEach((it,i)=>{
+    const d=document.createElement('div'); d.style.margin='12px 0';
+    d.innerHTML=`<div class="say" style="background:#faf8f3;border-color:var(--line)">${it.s}</div>`;
+    const w=document.createElement('div'); w.style.display='grid'; w.style.gridTemplateColumns='1fr 1fr'; w.style.gap='7px';
+    ["공감","비판"].forEach(op=>{
+      const b=document.createElement('button'); b.className='opt'; b.style.textAlign='center';
+      b.textContent=(op==="공감"?"🤝 공감·이해":"⚠️ 비판");
+      if(ST.eval[i]!==undefined&&op===it.k)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.eval[i]!==undefined)return;
+        ST.eval[i]=(op===it.k); save(); updateProg();
+        [...w.children].forEach(x=>{if(x.textContent.includes(it.k))x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(op===it.k?'ok':'no');fb.innerHTML=(op===it.k?'⭕ ':'💡 ')+it.ex;d.appendChild(fb);
+        scoreFn('evalScore',ST.eval,EVAL.length);
+      };
+      w.appendChild(b);
+    });
+    d.appendChild(w);
+    if(ST.eval[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.eval[i]?'ok':'no');fb.innerHTML=(ST.eval[i]?'⭕ ':'💡 ')+it.ex;d.appendChild(fb);}
+    box.appendChild(d);
+  });
+  scoreFn('evalScore',ST.eval,EVAL.length);
+}
+function scoreFn(el,store,total){const done=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=done?`맞힌 개수 ${ok} / ${total}`:''}
+function saveReflect(){ST.reflect=document.getElementById('reflect').value;save();const n=document.getElementById('saved');n.style.display='block';setTimeout(()=>n.style.display='none',2000);}
+
+/* ===== 진도 ===== */
+function updateProg(){
+  const done=ST.ordProg + cnt(confDone()) + cnt(ST.char) + cnt(ST.eval);
+  const total=8 + CONF.length + CHAR.length + EVAL.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+/* init */
+renderOrder(); renderConf(); renderChar(); renderEval();
+document.getElementById('reflect').value=ST.reflect||''; updateProg();
+</script>

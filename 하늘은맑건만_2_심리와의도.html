@@ -1,0 +1,490 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>하늘은 맑건만 ② 마음 읽기 · 뜻 읽기</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#2f6f4e; --brand2:#3f8f66; --gold:#c8973f;
+    --blue:#3a6ea5; --warn:#b4532a; --soft:#eef4ef;
+    --pos:#3f8f66; --neg:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:60px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .step{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step .n.b{background:var(--gold)} .step .n.c{background:var(--blue)}
+  .step div b{color:var(--ink)}
+  .quote{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:10px 13px;margin:10px 0;font-size:15.5px;line-height:1.7}
+  .quote em{font-style:normal;background:#f6e5bf;padding:0 3px;border-radius:4px;font-weight:700}
+  /* emotion bank */
+  .ebank{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+  .emo{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center}
+  .emo .f{font-size:28px;line-height:1}
+  .emo b{display:block;font-size:14.5px;margin-top:3px}
+  .emo span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.4}
+  /* body-signal cards */
+  .sig{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid #d8e6dc;border-radius:12px;padding:10px 12px;margin:8px 0}
+  .sig .cue{flex:1;font-size:14.5px}
+  .sig .arrow{color:var(--brand);font-weight:800}
+  .sig .out{font-weight:800;color:var(--brand);font-size:14.5px;white-space:nowrap}
+  /* problems */
+  .q{font-weight:800;font-size:15.5px;margin:10px 0 8px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--blue)}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px;margin:7px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--brand);background:#e9f4ee;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0}
+  .opt.dim{opacity:.5}
+  .hintbox{background:#eef4f8;border:1px solid #cfe0ec;border-radius:12px;padding:10px 13px;margin:8px 0;font-size:14px}
+  .hintbox b{color:var(--blue)}
+  .model{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .model.show{display:block;animation:f .3s}
+  .model .frame{background:#fbfbf9;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.7}
+  .model .frame .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--brand);border-radius:5px;padding:1px 6px;margin-right:5px}
+  .model .frame .lab.b{background:var(--gold)} .model .frame .lab.c{background:var(--blue)}
+  /* graph */
+  #arc{width:100%;height:auto;display:block;touch-action:manipulation}
+  .arc-legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin:4px 4px 0}
+  .arc-read{background:var(--soft);border:1px solid #d8e6dc;border-radius:12px;padding:12px 13px;margin-top:10px;min-height:64px;font-size:14.5px}
+  .arc-read b{color:var(--brand)} .arc-read .em{font-size:22px}
+  .dotbtn{cursor:pointer}
+  /* fill blanks */
+  .fillrow{margin:9px 0;font-size:15.5px;line-height:2.1}
+  .blank{display:inline-block;min-width:78px;border-bottom:2px solid var(--gold);text-align:center;color:var(--gold);font-weight:800;cursor:pointer;padding:0 4px}
+  .blank.done{color:var(--brand);border-color:var(--brand)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .chip{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:6px 13px;font-size:14px;font-weight:700;cursor:pointer}
+  .chip.used{opacity:.35;text-decoration:line-through}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--brand)} .fb.no{color:var(--warn)}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+  .reveal{display:none;margin-top:10px} .reveal.show{display:block;animation:f .3s}
+  .tapmore{color:var(--brand);font-weight:800;font-size:14px;cursor:pointer;display:inline-block;margin-top:6px}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>하늘은 맑건만 <small>② 마음 읽기 · 뜻 읽기 (심리·의도)</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="how" class="on">🧠 마음 읽는 법</button>
+    <button data-t="psy">💭 문기 마음 추론</button>
+    <button data-t="graph">📈 마음 그래프</button>
+    <button data-t="intent">✍️ 작가의 뜻</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ HOW ============ -->
+  <section id="how" class="on">
+    <div class="card">
+      <span class="eyebrow">왜 어렵지?</span>
+      <h2 class="big">‘마음’은 글에 안 적혀 있어</h2>
+      <p class="lead">“문기는 부끄러웠다”라고 딱 안 써 줘. 대신 <b>몸의 반응·말·행동</b>으로 숨겨 놔. 우리가 <b>단서를 보고 찾아내는</b> 거야. 방법만 알면 어렵지 않아!</p>
+      <div class="step"><div class="n">1</div><div><b>무슨 일이 있었지?</b> — 상황을 먼저 본다</div></div>
+      <div class="step"><div class="n b">2</div><div><b>몸·말·행동은?</b> — 얼굴이 빨개졌나, 가슴이 두근거렸나, 뭐라고 했나 (이게 <b>단서</b>!)</div></div>
+      <div class="step"><div class="n c">3</div><div><b>그래서 마음은?</b> — 단서에 맞는 <b>감정 이름</b>을 붙인다</div></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🫀 몸의 신호 → 마음 지도</span>
+      <h2 class="big" style="font-size:18px">이것만 외우면 반은 먹고 들어가</h2>
+      <p class="lead">소설 속 이런 표현이 나오면, 마음은 이거야.</p>
+      <div class="sig"><div class="cue">얼굴이 <b>벌겋게 달아오른다</b></div><span class="arrow">→</span><span class="out">부끄러움·창피함</span></div>
+      <div class="sig"><div class="cue"><b>가슴이 두근거린다</b>, 졸인다</div><span class="arrow">→</span><span class="out">불안·두려움</span></div>
+      <div class="sig"><div class="cue"><b>속이 후련하다</b>, 짐을 푼 듯</div><span class="arrow">→</span><span class="out">홀가분함</span></div>
+      <div class="sig"><div class="cue"><b>뜬눈으로 밤을 새운다</b></div><span class="arrow">→</span><span class="out">죄책감·괴로움</span></div>
+      <div class="sig"><div class="cue"><b>고개를 못 든다</b>, 하늘을 못 본다</div><span class="arrow">→</span><span class="out">떳떳하지 못함</span></div>
+      <div class="sig"><div class="cue"><b>눈치를 살핀다</b></div><span class="arrow">→</span><span class="out">불안·초조</span></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎨 감정 단어 은행</span>
+      <h2 class="big" style="font-size:18px">마음에 이름 붙이기</h2>
+      <p class="lead">‘그냥 기분이 이상했다’가 아니라, 딱 맞는 단어로! 추론 문제 답을 여기서 골라 써도 돼.</p>
+      <div class="ebank" id="ebank"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('psy')">이제 문제 풀어 보기 →</button></div>
+  </section>
+
+  <!-- ============ PSYCHOLOGY PROBLEMS ============ -->
+  <section id="psy">
+    <div class="card" style="padding-bottom:8px">
+      <span class="eyebrow">💭 문기 마음 추론</span>
+      <h2 class="big" style="font-size:18px">단서를 보고 마음을 맞혀 봐</h2>
+      <p class="lead">교과서에도 나오는 진짜 시험 유형이야. 힌트를 먼저 보고, 감정 → 이유 순서로 골라. 틀려도 괜찮아, 바로 알려 줄게.</p>
+    </div>
+    <div id="psyList"></div>
+    <div style="text-align:center;margin:8px 0"><button class="btn" onclick="go('graph')">마음 그래프 보러 가기 →</button></div>
+  </section>
+
+  <!-- ============ EMOTION GRAPH ============ -->
+  <section id="graph">
+    <div class="card">
+      <span class="eyebrow">📈 마음 그래프</span>
+      <h2 class="big" style="font-size:18px">문기 마음이 어떻게 오르내렸을까</h2>
+      <p class="lead">사건이 일어난 순서대로 문기의 마음을 그래프로 그린 거야. <b>점을 탭</b>하면 그때 마음을 알려 줘. 밑바닥까지 떨어졌다가, 자백하고 나서 <b>가장 높이</b> 올라가는 게 보이지?</p>
+      <svg id="arc" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="arc-legend"><span>← 이야기 진행 순서 →</span></div>
+      <div class="arc-read" id="arcRead">👆 그래프의 <b>점</b>을 눌러 보세요.</div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🔑 한눈에 정리</span>
+      <p style="margin:6px 2px">잘못을 <b>숨길수록</b> 마음은 <b>아래로</b> 떨어지고(죄책감↑), <b>솔직하게 자백하자</b> 단숨에 <b>위로</b> 올라가(홀가분). 작가는 이 오르내림으로 무슨 말을 하고 싶었을까? → 다음 탭에서!</p>
+      <div style="text-align:center;margin-top:8px"><button class="btn" onclick="go('intent')">작가의 뜻 알아보기 →</button></div>
+    </div>
+  </section>
+
+  <!-- ============ AUTHOR INTENT ============ -->
+  <section id="intent">
+    <div class="card">
+      <span class="eyebrow">✍️ 작가의 뜻(의도)</span>
+      <h2 class="big" style="font-size:19px">작가는 왜 이렇게 썼을까?</h2>
+      <p class="lead">‘작가의 의도’ = 이 글을 통해 <b>독자에게 하고 싶은 말</b>이야. 세 가지 단서로 찾아보자.</p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🔍 단서 1 · 제목의 비밀</span>
+      <h2 class="big" style="font-size:17px">왜 제목이 ‘하늘은 맑건만’일까?</h2>
+      <div class="quote">“언제나 다름없이 <em>하늘은 맑고 푸르건만</em> 문기는 어쩐지 그 하늘조차 쳐다보기가 두려워졌다.”</div>
+      <span class="tapmore" onclick="rev('t1')">💡 제목의 뜻 열어 보기</span>
+      <div class="reveal" id="t1">
+        <div class="hintbox">‘-건만’은 ‘<b>~지만</b>’이라는 뜻이야. 즉 <b>“하늘은 맑지만 (내 마음은 아니다)”</b>.</div>
+        <p style="margin:8px 2px">하늘은 늘 <b>맑고 깨끗한데</b>, 문기의 마음은 잘못 때문에 <b>어둡고 떳떳하지 못해.</b> 작가는 <b>맑은 하늘 ↔ 흐린 마음</b>을 <b>나란히 대조</b>해서, 문기의 죄책감을 더 뚜렷하게 느끼게 한 거야.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🔍 단서 2 · 소재의 상징</span>
+      <h2 class="big" style="font-size:17px">이 물건·장면은 무엇을 뜻할까?</h2>
+      <p class="lead">눌러서 숨은 뜻을 확인해 봐.</p>
+      <div id="symbols"></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🔍 단서 3 · 왜 이 장면을?</span>
+      <h2 class="big" style="font-size:17px">작가는 왜 ‘교통사고’를 넣었을까?</h2>
+      <div class="q qlabel">보기 중 가장 알맞은 것은?</div>
+      <div id="deviceQ"></div>
+      <div class="fb" id="deviceFb"></div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">🎯 그래서, 주제!</span>
+      <h2 class="big" style="font-size:18px">작가가 하고 싶었던 말</h2>
+      <p class="lead">아래 낱말 칩을 알맞은 빈칸에 넣어 문장을 완성해 봐.</p>
+      <div id="themeFill" class="card" style="box-shadow:none;background:#fbfbf9;margin:8px 0">
+        <div class="fillrow">
+          작가는 문기가 잘못을 <span class="blank" data-slot="0">___</span> 때는
+          마음이 <span class="blank" data-slot="1">___</span>,
+          <span class="blank" data-slot="2">___</span> 자백한 뒤에는
+          마음이 맑아지는 모습을 통해,
+          <span class="blank" data-slot="3">___</span> 하게 사는 삶이 중요하다고 말하고 싶었다.
+        </div>
+      </div>
+      <div class="chips" id="themeChips"></div>
+      <div class="fb" id="themeFb"></div>
+      <div class="reveal" id="themeDone">
+        <div class="hintbox" style="background:#eef4ef;border-color:#d8e6dc">🌟 이 소설의 <b>주제</b>: <b>정직하게 사는 삶의 중요성.</b> 양심을 속이면 마음이 괴롭고, 솔직하게 잘못을 인정할 때 비로소 떳떳해진다는 것!</div>
+      </div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 1단원 (1) 하늘은 맑건만 — 현덕<br>심리 추론 · 작가 의도 특훈 · 진도는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ---------- 감정 단어 은행 ---------- */
+const EMO=[
+  {f:"😰",w:"불안·초조",s:"나쁜 일이 생길까 봐 조마조마"},
+  {f:"😱",w:"두려움",s:"들킬까 봐 무서움"},
+  {f:"😳",w:"부끄러움",s:"창피하고 얼굴이 화끈"},
+  {f:"😔",w:"죄책감",s:"내 잘못이 미안하고 괴로움"},
+  {f:"😞",w:"후회",s:"‘하지 말걸’ 하는 마음"},
+  {f:"😣",w:"괴로움(갈등)",s:"두 마음 사이에서 힘듦"},
+  {f:"😌",w:"홀가분함",s:"짐을 벗은 듯 후련"},
+  {f:"😆",w:"통쾌함",s:"속이 시원하고 즐거움"},
+];
+/* ---------- 심리 추론 문제 ---------- */
+const PSY=[
+  {scene:"고깃간에서 거스름돈을 너무 많이 받았는데, 말을 못 하고 집에 왔다.",
+   quote:"“문기가 <em>가슴을 졸이는</em> 까닭은 무엇일까?”",
+   hint:"‘가슴을 졸인다’는 몸의 신호! → 불안·두려움",
+   e:{q:"이때 문기의 마음은?",ops:["불안·초조","통쾌함","뿌듯함"],a:0},
+   r:{q:"왜 그럴까?",ops:["큰돈을 잘못 받았는데 어쩌면 좋을지 몰라서","친구가 놀려서","배가 고파서"],a:0},
+   model:["돈을 잘못 받은 상황","가슴을 졸임(두근거림)","어떻게 해야 할지 몰라 불안하고 초조하다"]},
+
+  {scene:"수만이와 함께 잘못 받은 돈으로 갖고 싶던 물건을 사며 놀았다.",
+   quote:"문기는 “<em>알 수 없는 두려움</em>”과 “<em>다른 기쁨</em>”을 동시에 느꼈다.",
+   hint:"두 감정이 섞여 있어! 두려움 + 기쁨을 각각 왜 느꼈을지 생각해.",
+   e:{q:"‘두려움’은 왜 느꼈을까?",ops:["나쁜 짓인 걸 알아서(들킬까 봐)","돈이 모자라서","친구가 없어서"],a:0},
+   r:{q:"‘기쁨’은 왜 느꼈을까?",ops:["갖고 싶던 걸 마음껏 사서","혼나지 않아서","숙제가 끝나서"],a:0},
+   model:["나쁜 돈으로 물건을 삼","두려움과 기쁨이 뒤섞임","잘못이라 두렵지만, 갖고 싶던 걸 사서 기쁜 마음"]},
+
+  {scene:"삼촌이 공과 쌍안경을 보여 주며 조용히 타일렀다.",
+   quote:"문기는 “<em>얼굴이 벌겋게 달아</em>” 고개를 숙이고 앉았다.",
+   hint:"‘얼굴이 벌겋게 달았다’ → 부끄러움·창피함!",
+   e:{q:"이때 문기의 마음은?",ops:["부끄러움·창피함","즐거움","지루함"],a:0},
+   r:{q:"왜 그럴까?",ops:["삼촌을 속인 게 양심에 찔려서","날씨가 더워서","혼나는 게 억울해서"],a:0},
+   model:["삼촌에게 잘못을 들킴","얼굴이 벌겋게 달아오름","삼촌을 속인 것이 부끄럽고 양심에 찔린다"]},
+
+  {scene:"공·쌍안경을 버리고 남은 돈을 고깃간 집에 돌려준 뒤 집으로 갔다.",
+   quote:"문기는 “무거운 짐을 풀어 놓은 듯 어깨가 <em>거뜬</em>했다.”, “속이 <em>후련</em>했다.”",
+   hint:"‘속이 후련’, ‘어깨가 거뜬’ → 홀가분함!",
+   e:{q:"이때 문기의 마음은?",ops:["홀가분함","두려움","화남"],a:0},
+   r:{q:"왜 그럴까?",ops:["잘못을 없앤 것 같아서","돈을 벌어서","칭찬을 받아서"],a:0},
+   model:["잘못의 증거를 버리고 돈을 돌려줌","속이 후련하고 어깨가 거뜬함","잘못을 씻어 낸 듯 홀가분하다"]},
+
+  {scene:"내가 훔친 돈 때문에 죄 없는 점순이가 누명을 쓰고 쫓겨나 울었다.",
+   quote:"방 안의 문기는 그 밤을 “<em>뜬눈으로 새웠다.</em>”",
+   hint:"‘뜬눈으로 밤을 새운다’ → 죄책감·괴로움!",
+   e:{q:"이때 문기의 마음은?",ops:["죄책감·괴로움","신남","편안함"],a:0},
+   r:{q:"왜 그럴까?",ops:["내 잘못으로 점순이가 억울하게 벌 받아서","잠자리가 불편해서","시험이 걱정돼서"],a:0},
+   model:["내 잘못으로 점순이가 누명을 씀","뜬눈으로 밤을 새움","죄 없는 사람이 벌 받게 해서 심한 죄책감을 느낌"]},
+
+  {scene:"운동장에서 문기는 맑은 하늘조차 쳐다보기 두려웠다.",
+   quote:"“<em>떳떳이 하늘을 쳐다볼 수 있는</em>, 떳떳이 남을 대할 수 있는 마음이 갖고 싶었다.”",
+   hint:"이건 감정보다 ‘속뜻 풀기’! ‘떳떳이’ = 부끄러움 없이, 당당히.",
+   e:{q:"이 말의 속뜻으로 알맞은 것은?",ops:["잘못 없이 당당하고 떳떳하게 살고 싶다","키가 크고 싶다","날씨가 맑았으면 좋겠다"],a:0},
+   r:{q:"지금 문기가 그러지 못하는 까닭은?",ops:["잘못을 저질러 양심에 걸려서","눈이 나빠서","친구가 없어서"],a:0},
+   model:["죄책감으로 하늘도 못 봄","‘떳떳이 = 당당히’ 살고 싶다는 말","잘못 없이 양심에 거리낌 없는 삶을 바라는 마음"]},
+
+  {scene:"병원에서 삼촌에게 모든 잘못을 하나하나 솔직히 털어놓았다.",
+   quote:"“겹겹으로 몸을 싸고 있던 <em>허물이 한 꺼풀 한 꺼풀 벗어지며</em> 마음이 맑아졌다.”",
+   hint:"‘허물이 벗겨진다’, ‘마음이 맑아진다’ → 홀가분·후련!",
+   e:{q:"자백한 뒤 문기의 마음은?",ops:["홀가분하고 맑아짐","더 두려워짐","억울함"],a:0},
+   r:{q:"왜 그럴까?",ops:["솔직하게 말해 죄책감이 사라져서","벌을 안 받아서","돈을 돌려받아서"],a:0},
+   model:["모든 잘못을 자백함","허물이 벗겨지듯 마음이 맑아짐","정직하게 고백해 죄책감에서 벗어나 홀가분하다"]},
+];
+/* ---------- 마음 그래프 데이터 (양수=좋음, 음수=괴로움) ---------- */
+const ARC=[
+  {x:"거스름돈 씀", y:1,  em:"😰", t:"두렵지만 신남", d:"잘못인 걸 알아 두려우면서도, 갖고 싶던 걸 사서 기쁜 마음이 섞여 있어."},
+  {x:"삼촌께 꾸중", y:-2, em:"😳", t:"부끄러움", d:"삼촌을 속인 게 들통나 얼굴이 벌겋게 달아오르며 부끄러워해."},
+  {x:"물건·돈 버림", y:2,  em:"😌", t:"홀가분함", d:"잘못을 씻어 낸 듯 속이 후련하고 어깨가 거뜬해져."},
+  {x:"수만이 협박", y:-3, em:"😱", t:"두렵고 초조", d:"소문내겠다는 협박에 두렵고 어쩔 줄 몰라 초조해."},
+  {x:"숙모 돈 훔침", y:-4, em:"😔", t:"두렵고 죄책감", d:"두 번째 잘못(도둑질)을 저질러 죄책감과 두려움이 커져."},
+  {x:"점순이 누명", y:-5, em:"😣", t:"심한 죄책감", d:"내 잘못으로 죄 없는 점순이가 벌 받아, 뜬눈으로 밤을 새울 만큼 괴로워해. (가장 밑바닥)"},
+  {x:"자백 실패", y:-4, em:"😞", t:"더 무거운 마음", d:"선생님께 말하려다 못 하고 돌아와, 마음이 더 무거워져."},
+  {x:"삼촌께 자백", y:5,  em:"😄", t:"맑아짐·홀가분", d:"모든 잘못을 솔직히 털어놓자 허물이 벗겨지듯 마음이 맑아져. (가장 높은 곳!)"},
+];
+/* ---------- 소재 상징 ---------- */
+const SYM=[
+  {s:"☀️ 맑고 푸른 하늘",m:"떳떳한 양심 / 깨끗한 마음"},
+  {s:"⚾ 공 · 🔭 쌍안경",m:"문기의 잘못(허물)을 보여 주는 증거"},
+  {s:"🌑 어둠 · 컴컴함",m:"죄책감으로 괴롭고 떳떳하지 못한 마음"},
+  {s:"🌊 공을 물에 던져 버림",m:"잘못을 없애고 깨끗해지고 싶은 마음"},
+];
+/* ---------- 교통사고 장치 문제 ---------- */
+const DEVICE={q:"작가가 ‘교통사고’ 장면을 넣은 까닭으로 가장 알맞은 것은?",
+  ops:["문기가 삼촌에게 모든 것을 자백하게 되는 계기를 만들려고","문기를 벌주어 죽게 하려고","이야기를 슬프게 끝내려고"],a:0,
+  ex:"죽을 뻔한 큰일을 겪고 나서야 문기는 용기를 내어 솔직하게 자백해. 즉 사고는 <b>자백(해결)의 계기</b>를 만드는 장치야."};
+/* ---------- 주제 빈칸 ---------- */
+const THEME={slots:["숨겼을","괴롭지만","솔직하게","정직"], extra:["즐겁고","숨어서"]};
+
+/* ---------- 상태 ---------- */
+const KEY="hnm2_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.psy=ST.psy||{}; ST.device=ST.device; ST.theme=ST.theme||[];
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(t==='graph') drawArc();
+}
+function rev(id){document.getElementById(id).classList.toggle('show')}
+
+/* emotion bank */
+function renderEmo(){
+  document.getElementById('ebank').innerHTML=EMO.map(e=>
+    `<div class="emo"><div class="f">${e.f}</div><b>${e.w}</b><span>${e.s}</span></div>`).join('');
+}
+/* psychology problems (2-step guided) */
+function renderPsy(){
+  const box=document.getElementById('psyList'); box.innerHTML='';
+  PSY.forEach((p,i)=>{
+    const st=ST.psy[i]||{};
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`
+      <div class="qlabel">문제 ${i+1}</div>
+      <p style="margin:4px 2px 8px;font-size:14.5px;color:var(--sub)">${p.scene}</p>
+      <div class="quote">${p.quote}</div>
+      <div class="hintbox">💡 <b>힌트</b> · ${p.hint}</div>
+      <div class="q">1️⃣ ${p.e.q}</div>
+      <div class="opts" data-kind="e"></div>
+      <div class="q q2" style="display:none">2️⃣ ${p.r.q}</div>
+      <div class="opts o2" data-kind="r" style="display:none"></div>
+      <div class="model" id="m${i}">
+        <div class="frame">
+          <div style="margin-bottom:6px"><span class="lab">1 무슨 일</span>${p.model[0]}</div>
+          <div style="margin-bottom:6px"><span class="lab b">2 단서</span>${p.model[1]}</div>
+          <div><span class="lab c">3 그래서 마음은</span><b>${p.model[2]}</b></div>
+        </div>
+      </div>`;
+    box.appendChild(c);
+    const mkOpts=(kind,data)=>{
+      const wrap=c.querySelector(`.opts[data-kind="${kind}"]`);
+      data.ops.forEach((o,k)=>{
+        const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+        if(st[kind]!==undefined){ // already answered
+          if(k===data.a)b.classList.add('correct');
+        }
+        b.onclick=()=>{
+          if(st[kind]!==undefined)return;
+          st[kind]=(k===data.a); ST.psy[i]=st; save(); updateProg();
+          [...wrap.children].forEach((x,xi)=>{
+            if(xi===data.a)x.classList.add('correct');
+            else if(xi===k)x.classList.add('wrong'); else x.classList.add('dim');
+          });
+          if(kind==='e'){ // reveal step2
+            c.querySelector('.q2').style.display='block';
+            c.querySelector('.o2').style.display='block';
+          }else{ // both done → model
+            c.querySelector('#m'+i).classList.add('show');
+          }
+        };
+        wrap.appendChild(b);
+      });
+    };
+    mkOpts('e',p.e); mkOpts('r',p.r);
+    // restore
+    if(st.e!==undefined){c.querySelector('.q2').style.display='block';c.querySelector('.o2').style.display='block';}
+    if(st.r!==undefined){c.querySelector('#m'+i).classList.add('show');}
+  });
+}
+/* emotion graph (SVG) */
+function drawArc(){
+  const svg=document.getElementById('arc');
+  const W=360,H=260,padL=14,padR=14,padT=18,padB=42;
+  const n=ARC.length, plotW=W-padL-padR, plotH=H-padT-padB;
+  const midY=padT+plotH/2;
+  const xAt=i=>padL+plotW*(i/(n-1));
+  const yAt=v=>midY-(v/5)*(plotH/2); // -5..5
+  let g=`<line x1="${padL}" y1="${midY}" x2="${W-padR}" y2="${midY}" stroke="#ccc4b4" stroke-dasharray="3 3"/>`;
+  g+=`<text x="${padL}" y="${padT-4}" font-size="9" fill="var(--pos)">🙂 좋은 마음</text>`;
+  g+=`<text x="${padL}" y="${H-padB+30}" font-size="9" fill="var(--neg)">😣 괴로운 마음</text>`;
+  // path
+  let d='';
+  ARC.forEach((p,i)=>{d+=(i?' L':'M')+' '+xAt(i).toFixed(1)+' '+yAt(p.y).toFixed(1)});
+  g+=`<path d="${d}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // dots
+  ARC.forEach((p,i)=>{
+    const cx=xAt(i),cy=yAt(p.y);
+    const col=p.y>=0?'var(--pos)':'var(--neg)';
+    g+=`<g class="dotbtn" data-i="${i}">
+      <circle cx="${cx}" cy="${cy}" r="12" fill="transparent"/>
+      <circle cx="${cx}" cy="${cy}" r="6.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>
+      <text x="${cx}" y="${cy+4.5}" font-size="12" text-anchor="middle">${p.em}</text>
+    </g>`;
+  });
+  svg.innerHTML=g;
+  svg.querySelectorAll('.dotbtn').forEach(el=>el.onclick=()=>{
+    const p=ARC[+el.dataset.i];
+    document.getElementById('arcRead').innerHTML=
+      `<span class="em">${p.em}</span> <b>${el.dataset.i*1+1}. ${p.x}</b> → <b>${p.t}</b><br><span style="font-size:14px">${p.d}</span>`;
+  });
+}
+/* symbols reveal */
+function renderSym(){
+  document.getElementById('symbols').innerHTML=SYM.map((s,i)=>
+    `<div class="sig" style="cursor:pointer" onclick="this.querySelector('.rv').style.display='inline';this.querySelector('.hd').style.display='none'">
+      <div class="cue"><b>${s.s}</b></div><span class="arrow">→</span>
+      <span class="out"><span class="hd" style="color:var(--sub);font-weight:600">탭!</span><span class="rv" style="display:none">${s.m}</span></span>
+    </div>`).join('');
+}
+/* device question */
+function renderDevice(){
+  const box=document.getElementById('deviceQ'); box.innerHTML='';
+  DEVICE.ops.forEach((o,k)=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+    if(ST.device!==undefined&&k===DEVICE.a)b.classList.add('correct');
+    b.onclick=()=>{
+      if(ST.device!==undefined)return;
+      ST.device=(k===DEVICE.a); save(); updateProg();
+      [...box.children].forEach((x,xi)=>{if(xi===DEVICE.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');});
+      const fb=document.getElementById('deviceFb');
+      fb.className='fb show '+(k===DEVICE.a?'ok':'no');
+      fb.innerHTML=(k===DEVICE.a?'⭕ 정답! ':'💡 ')+DEVICE.ex;
+    };
+    box.appendChild(b);
+  });
+  if(ST.device!==undefined){const fb=document.getElementById('deviceFb');fb.className='fb show ok';fb.innerHTML='⭕ '+DEVICE.ex;}
+}
+/* theme fill-in */
+let pickWord=null;
+function renderTheme(){
+  const chips=document.getElementById('themeChips');
+  const all=[...THEME.slots,...THEME.extra];
+  // stable order without random: interleave
+  const order=[THEME.slots[3],THEME.extra[0],THEME.slots[1],THEME.slots[0],THEME.extra[1],THEME.slots[2]];
+  chips.innerHTML=order.map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('');
+  chips.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+    if(ch.classList.contains('used'))return;
+    pickWord=ch;
+    chips.querySelectorAll('.chip').forEach(c=>c.style.outline='');
+    ch.style.outline='3px solid var(--gold)';
+  });
+  document.querySelectorAll('#themeFill .blank').forEach(bl=>{
+    const slot=+bl.dataset.slot;
+    if(ST.theme[slot]){bl.textContent=ST.theme[slot];bl.classList.add('done');}
+    bl.onclick=()=>{
+      if(!pickWord)return;
+      const w=pickWord.dataset.w;
+      // if blank already filled, free previous chip
+      bl.textContent=w; bl.classList.add('done');
+      ST.theme[slot]=w; save();
+      pickWord.classList.add('used'); pickWord.style.outline=''; pickWord=null;
+      chips.querySelectorAll('.chip').forEach(c=>c.style.outline='');
+      checkTheme();
+    };
+  });
+  checkTheme(true);
+}
+function checkTheme(silent){
+  const filled=THEME.slots.every((w,i)=>ST.theme[i]);
+  if(!filled)return;
+  const ok=THEME.slots.every((w,i)=>ST.theme[i]===w);
+  const fb=document.getElementById('themeFb');
+  fb.className='fb show '+(ok?'ok':'no');
+  fb.textContent=ok?'⭕ 완벽해! 문장이 딱 맞아.':'💡 조금 안 맞아. 빈칸을 다시 눌러 바꿔 볼까? (초록 뜻지도·마음그래프를 참고!)';
+  if(ok){document.getElementById('themeDone').classList.add('show');updateProg();}
+}
+/* progress */
+function updateProg(){
+  const psyDone=Object.values(ST.psy).filter(s=>s&&s.r!==undefined).length;
+  const dev=ST.device!==undefined?1:0;
+  const th=(THEME.slots.every((w,i)=>ST.theme[i]===w))?1:0;
+  const total=PSY.length+1+1;
+  const pct=Math.round((psyDone+dev+th)/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+/* init */
+renderEmo(); renderPsy(); renderSym(); renderDevice(); renderTheme(); updateProg();
+</script>

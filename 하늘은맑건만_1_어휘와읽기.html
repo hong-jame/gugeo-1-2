@@ -1,0 +1,507 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>하늘은 맑건만 ① 어휘와 읽기</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#2f6f4e; --brand2:#3f8f66; --gold:#c8973f;
+    --blue:#3a6ea5; --warn:#b4532a; --soft:#eef4ef;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75; font-size:17px; padding-bottom:80px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:0 14px}
+  /* header */
+  header{
+    position:sticky; top:0; z-index:20; background:rgba(244,241,234,.94);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+  }
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  /* tabs */
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{
+    flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);
+    padding:7px 14px;border-radius:20px;font-size:13.5px;font-weight:700;cursor:pointer
+  }
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px}
+  section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .goal{background:var(--soft);border:1px solid #d8e6dc;border-radius:14px;padding:13px 14px;margin:10px 0}
+  .goal b{color:var(--brand)}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox h3{margin:0 0 6px;font-size:15.5px}
+  .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;margin-right:6px}
+  .t-now{background:#eaf0f7;color:var(--blue)}
+  .t-back{background:#f3ecdd;color:var(--gold)}
+  .t-go{background:#eef4ef;color:var(--brand)}
+  .t-end{background:#f6e9e2;color:var(--warn)}
+  /* people */
+  .people{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .person .face{font-size:34px;line-height:1}
+  .person b{display:block;margin-top:4px;font-size:15px}
+  .person span{display:block;color:var(--sub);font-size:12.5px;margin-top:3px;line-height:1.5}
+  /* vocab cards */
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .flip{perspective:800px;height:96px;cursor:pointer}
+  .flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.open .in{transform:rotateY(180deg)}
+  .flip .fc{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;border:1px solid var(--line)}
+  .flip .front{background:var(--card)}
+  .flip .front b{font-size:17px}
+  .flip .front small{color:var(--sub);font-size:11px;margin-top:3px}
+  .flip .back{background:var(--brand);color:#fff;transform:rotateY(180deg);font-size:13.5px;font-weight:600;line-height:1.5}
+  /* reader */
+  .scene-nav{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+  .scene-nav b{flex:1;font-size:13px;color:var(--sub);text-align:center}
+  .navbtn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:800;cursor:pointer;color:var(--brand)}
+  .navbtn:disabled{opacity:.35}
+  .story{font-size:17.5px;line-height:1.95;letter-spacing:-.1px}
+  .story p{margin:0 0 12px}
+  .w{color:var(--brand);border-bottom:1.5px dashed var(--brand2);font-weight:700;cursor:pointer;padding:0 1px}
+  .w:active{background:var(--soft)}
+  .easy{background:#eef4ef;border:1px solid #d8e6dc;border-radius:12px;padding:12px 13px;margin:12px 0 6px}
+  .easy .l{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.5px;display:block;margin-bottom:3px}
+  .sum{background:#fbf6ec;border:1px dashed var(--gold);border-radius:12px;padding:10px 13px;margin:8px 0;font-weight:700;font-size:15px}
+  .sum span{color:var(--gold);font-size:12px;font-weight:800;display:block}
+  /* check */
+  .check{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .q{font-weight:800;font-size:15.5px;margin-bottom:9px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px;margin:7px 0;font-size:15px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--brand);background:#e9f4ee}
+  .opt.wrong{border-color:#d9a; background:#faeef0}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block}
+  .fb.ok{color:var(--brand)} .fb.no{color:var(--warn)}
+  /* tooltip */
+  #tip{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(110%);transition:transform .28s;padding:0 12px 16px}
+  #tip.show{transform:translateY(0)}
+  #tip .box{max-width:616px;margin:0 auto;background:#20302a;color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+  #tip .box b{font-size:19px;color:#ffe6ad}
+  #tip .box p{margin:6px 0 0;font-size:15px;line-height:1.6}
+  #tip .x{float:right;font-size:22px;color:#9fb3a9;cursor:pointer;line-height:1}
+  #ov{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:40;opacity:0;pointer-events:none;transition:.28s}
+  #ov.show{opacity:1;pointer-events:auto}
+  .done-msg{text-align:center;padding:22px 10px;color:var(--brand);font-weight:800;font-size:16px;display:none}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:4px}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1">
+      <h1>하늘은 맑건만 <small>① 어려운 낱말과 이야기 읽기 · 현덕</small></h1>
+    </div>
+    <span class="pill" id="pctPill">0%</span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <nav class="tabs">
+    <button data-t="intro" class="on">🚪 시작하기</button>
+    <button data-t="vocab">📖 낱말 먼저</button>
+    <button data-t="read">📚 이야기 읽기</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= INTRO ================= -->
+  <section id="intro" class="on">
+    <div class="card">
+      <span class="eyebrow">1단원 · 갈등과 토의</span>
+      <h2 class="big">‘갈등’이 뭘까?</h2>
+      <p class="lead">이 이야기를 읽기 전에, 딱 두 가지만 알고 가자.</p>
+      <div class="kbox">
+        <h3>😖 마음속 갈등 (내적 갈등)</h3>
+        내 <b>마음 안에서</b> 두 마음이 싸우는 거야.<br>
+        <span class="mini">예) “게임하고 싶다 😍 … 근데 숙제 해야 하는데 😟”</span>
+      </div>
+      <div class="kbox" style="border-color:var(--blue)">
+        <h3>😠 밖에서 부딪치는 갈등 (외적 갈등)</h3>
+        <b>나와 다른 사람(또는 세상)</b>이 부딪치는 거야.<br>
+        <span class="mini">예) 나 ↔ 친구 / 나 ↔ 규칙·사회</span>
+      </div>
+      <p style="margin:10px 2px 0">이 소설의 주인공 <b>문기</b>는 이 두 갈등을 <b>동시에</b> 겪어. 문기가 왜 괴로운지, 어떻게 벗어나는지 따라가 보자.</p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">읽기 전에</span>
+      <h2 class="big" style="font-size:18px">등장인물 미리 보기</h2>
+      <p class="lead">이름이 헷갈리면 여기로 다시 오면 돼.</p>
+      <div class="people">
+        <div class="person"><div class="face">😳</div><b>문기</b><span>주인공. 순진하고 소심한 소년</span></div>
+        <div class="person"><div class="face">😏</div><b>수만이</b><span>문기 친구. 꾀 많고 이기적</span></div>
+        <div class="person"><div class="face">🧔</div><b>삼촌<br>(작은아버지)</b><span>문기를 키워 준 사람. 자상하지만 엄격</span></div>
+        <div class="person"><div class="face">👩</div><b>숙모<br>(작은어머니)</b><span>삼촌의 아내</span></div>
+        <div class="person"><div class="face">😢</div><b>점순이</b><span>아랫집 심부름하는 아이</span></div>
+        <div class="person"><div class="face">🥩</div><b>고깃간 주인</b><span>거스름돈을 잘못 내준 사람</span></div>
+      </div>
+      <p style="margin:12px 2px 0" class="mini">💡 이 소설은 <b>1930년대</b> 이야기라서, 지금은 안 쓰는 <b>옛날 낱말</b>이 많이 나와. 그래서 먼저 낱말부터 익히고 읽을 거야.</p>
+    </div>
+
+    <div class="card goal" style="margin-top:0">
+      <span class="eyebrow">오늘의 목표</span>
+      <div style="margin-top:6px">✅ 어려운 옛날 낱말의 <b>뜻</b>을 안다<br>
+      ✅ 이야기를 <b>장면별로</b> 끊어 읽고 <b>줄거리</b>를 안다</div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="btn" onclick="go('vocab')">낱말부터 익히러 가기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VOCAB ================= -->
+  <section id="vocab">
+    <div class="card">
+      <span class="eyebrow">📖 낱말 먼저</span>
+      <h2 class="big" style="font-size:19px">카드를 눌러 뜻을 확인해</h2>
+      <p class="lead">이야기에 나오는 어려운 낱말이야. 다 외울 필요 없어. 읽다가 막히면 이야기 안에서 <span class="w" style="cursor:default">밑줄 친 낱말</span>을 <b>탭</b>하면 뜻이 다시 떠.</p>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+
+    <div class="card" style="margin-top:16px">
+      <span class="eyebrow">🎯 낱말 퀴즈</span>
+      <h2 class="big" style="font-size:18px">뜻에 맞는 낱말 고르기</h2>
+      <div id="vquiz"></div>
+      <div class="scoreline" id="vscore"></div>
+    </div>
+    <div style="text-align:center;margin:8px 0 4px">
+      <button class="btn" onclick="go('read')">이야기 읽으러 가기 →</button>
+    </div>
+  </section>
+
+  <!-- ================= READ ================= -->
+  <section id="read">
+    <div class="scene-nav">
+      <button class="navbtn" id="prevBtn" onclick="scene(-1)">← 이전</button>
+      <b id="sceneMeta"></b>
+      <button class="navbtn" id="nextBtn" onclick="scene(1)">다음 →</button>
+    </div>
+    <div class="card" id="sceneCard"></div>
+    <div class="done-msg" id="doneMsg">🎉 이야기를 끝까지 읽었어!<br><span class="mini" style="font-weight:600">다음 시간엔 ‘줄거리·갈등·인물’을 정리할 거야.</span></div>
+    <div class="scene-nav" style="margin-top:4px">
+      <button class="navbtn" id="prevBtn2" onclick="scene(-1)">← 이전</button>
+      <b id="sceneDots"></b>
+      <button class="navbtn" id="nextBtn2" onclick="scene(1)">다음 →</button>
+    </div>
+  </section>
+
+  <div class="foot">
+    청계중학교 국어 1-2 · 1단원 「갈등과 토의」 (1) 하늘은 맑건만 — 현덕<br>
+    학습용 자료 · 진도와 점수는 이 기기에 자동 저장돼요
+  </div>
+</div>
+
+<div id="ov" onclick="hideTip()"></div>
+<div id="tip"><div class="box"><span class="x" onclick="hideTip()">×</span><b id="tW"></b><p id="tD"></p></div></div>
+
+<script>
+/* ---------- 낱말 사전 (쉬운 뜻) ---------- */
+const DICT = {
+  "중문":"집 안쪽으로 들어가는 문",
+  "안반":"떡을 칠 때 밑에 받치는 넓고 두꺼운 나무 판",
+  "빈탕":"아무것도 없는 텅 빈 상태(헛것)",
+  "연해":"자꾸, 계속해서",
+  "도시":"도무지, 전혀 (‘도시 글이 안 읽힌다’ = 전혀 안 읽힌다)",
+  "지전":"종이돈(지폐)",
+  "둥구미":"짚으로 엮어 만든 그릇",
+  "주빗주빗":"자꾸 머뭇거리는 모양(쭈뼛쭈뼛)",
+  "손이 맞고":"함께 일할 때 마음·생각이 잘 맞고",
+  "활동사진":"‘영화’를 가리키는 옛날 말",
+  "환등 기계":"사진을 크게 비춰 보여 주던 옛날 기계(옛 영사기)",
+  "댓돌":"마루 앞에 오르내리게 놓은 돌 계단",
+  "임시":"바로 그때, ~하려는 무렵",
+  "얼려":"어울려 (‘어울리다’의 준말)",
+  "뒤뚝":"자칫, 까딱 (한 번 잘못하면)",
+  "천 냥 만 냥":"노름(도박)을 달리 이르는 말",
+  "허한":"실속 없고 헛된",
+  "남루한":"옷이 다 해지고 차림새가 초라한",
+  "동이 뜬":"사이가 살짝 벌어진",
+  "금":"물건의 값(가격)",
+  "느물거려":"능글맞게 굴어",
+  "판장":"널빤지로 친 담(울타리)",
+  "빈지판":"한 짝씩 끼웠다 뗐다 하는 나무문",
+  "무춤하고":"놀라서 흠칫 멈추고",
+  "추근추근하게":"질기고 끈덕지게(귀찮게 달라붙듯)",
+  "다리오금":"무릎 뒤쪽의 오목한 부분",
+  "풍길":"소문낼 (‘풍기다’ = 여기서는 소문내다)",
+  "뒤미처":"곧이어, 뒤따라",
+  "붙장":"부엌 벽에 붙여 만든 작은 찬장",
+  "축냈다":"몰래 써서 (돈·양을) 줄어들게 했다",
+  "뱃심":"부끄러움 없이 버티는 배짱",
+  "들창":"벽 위쪽에 낸 작은 창문",
+  "수신":"지금의 ‘도덕’ 과목",
+  "허물":"잘못, 죄",
+  "자백":"자기 잘못을 스스로 사실대로 말함"
+};
+/* 카드로 보여줄 대표 낱말 (읽기 전 미리보기) */
+const CARDS = ["지전","거스름돈","도시","연해","얼려","축냈다","풍길","붙장","수신","허물","무춤하고","뱃심"];
+const EXTRA = {"거스름돈":"낼 돈보다 많이 냈을 때 도로 돌려받는 돈"};
+
+/* ---------- 낱말 퀴즈 ---------- */
+const VQUIZ = [
+  {def:"‘도무지, 전혀’라는 뜻이야.", ans:"도시", ops:["도시","임시","금"]},
+  {def:"몰래 써서 돈이 줄어들게 했다.", ans:"축냈다", ops:["느물거려","축냈다","무춤하고"]},
+  {def:"여기서는 ‘소문내다’라는 뜻!", ans:"풍길", ops:["얼려","풍길","연해"]},
+  {def:"부끄러움 없이 버티는 배짱.", ans:"뱃심", ops:["뱃심","허물","금"]},
+  {def:"지금의 ‘도덕’ 과목을 가리켜.", ans:"수신", ops:["수신","지전","판장"]},
+  {def:"잘못, 죄를 뜻하는 옛말.", ans:"허물", ops:["둥구미","허물","댓돌"]}
+];
+
+/* ---------- 이야기 장면 ---------- */
+/* ⟦낱말⟧ 표시는 탭하면 뜻이 뜨는 낱말 */
+const SCENES = [
+  {t:"t-now",tag:"지금",title:"사라진 공",
+   html:`<p>문기는 ⟦안반⟧ 뒤에 숨겨 둔 공이 사라진 걸 알았다. 팔을 넣어 아무리 더듬어도 ⟦빈탕⟧이다. 가슴이 두근거리기 시작했다.</p>
+   <p>‘혹시 작은어머니(숙모) 손에 들어갔으면 큰일인데…….’ 문기는 아무 일 없는 척 화초에 물을 주며 ⟦연해⟧ 숙모의 눈치를 살핀다. 게다가 책상 서랍에 깊이 감춰 둔 쌍안경까지 보이지 않는다.</p>`,
+   easy:"문기가 몰래 숨겨 둔 <b>공과 쌍안경</b>이 사라졌어. 누가 봤을까 봐 불안해서 어쩔 줄을 몰라.",
+   sum:"문기가 숨겨 둔 물건이 사라져서 불안해한다.",
+   q:"문기가 불안해한 까닭은?",ops:["숨겨 둔 공과 쌍안경이 사라져서","숙제를 못 해서","친구와 싸워서"],a:0,
+   ex:"들키면 안 되는 물건이 사라졌으니 마음이 조마조마한 거야."},
+
+  {t:"t-back",tag:"며칠 전",title:"거스름돈 사건",
+   html:`<p>며칠 전 일이다. 문기는 고기 한 근을 사 오라고 숙모에게 ⟦지전⟧ 한 장을 받아 고깃간에 갔다. 그런데 주인이 <b>거스름돈</b>을 잘못 내주었다. 일 원짜리를 냈는데, 십 원을 낸 것처럼 큰돈을 거슬러 준 것이다.</p>
+   <p>문기는 어리둥절했다. 돈이 잘못됐다고 말하려고 ⟦주빗주빗⟧하는 사이, 사람들에게 밀려 뒷줄로 나오고 말았다.</p>`,
+   easy:"고깃간 주인이 실수로 <b>돈을 훨씬 많이 거슬러 줬어.</b> 문기는 ‘잘못됐어요’라고 말하려다 결국 못 하고 그냥 나와.",
+   sum:"고깃간에서 거스름돈을 잘못(더 많이) 받는다.",
+   q:"문기가 고깃간에서 잘못 받은 것은?",ops:["고기","거스름돈(더 많은 돈)","쌍안경"],a:1,
+   ex:"주인의 실수로 거스름돈을 훨씬 많이 받은 게 모든 일의 시작이야."},
+
+  {t:"t-back",tag:"며칠 전",title:"수만이의 꾐",
+   html:`<p>돌아오는 길에 친구 <b>수만이</b>를 만났다. 문기가 사정을 이야기하자, 수만이는 눈을 끔벅이며 꾀를 냈다. “잔돈만 너희 작은어머니에게 드리고, 나머지는 나랑 쓰자!”</p>
+   <p>결국 두 소년은 ⟦손이 맞고⟧ 말았다. 그들은 공을 사고, 만년필과 쌍안경을 사고, ⟦활동사진⟧ 구경도 갔다. 남은 돈으로는 ⟦환등 기계⟧를 사서 돈을 벌 계획까지 세웠다.</p>`,
+   easy:"수만이가 “<b>남은 돈 우리끼리 쓰자</b>”고 꾀었어. 둘은 마음이 맞아서 공·쌍안경 같은 걸 잔뜩 사며 신나게 써 버려.",
+   sum:"수만이의 꾐에 넘어가 남은 거스름돈을 함께 써 버린다.",
+   q:"문기에게 돈을 쓰자고 꾄 사람은?",ops:["삼촌","수만이","점순이"],a:1,
+   ex:"수만이가 꾀를 내서 문기를 나쁜 길로 이끌어."},
+
+  {t:"t-go",tag:"이야기 전개",title:"삼촌에게 들킴",
+   html:`<p>그날 저녁, ⟦임시⟧에 삼촌이 문기를 불렀다. 삼촌 앞에는 문기가 숨겨 두었던 <b>공</b>이 놓여 있었다. 삼촌은 쌍안경까지 꺼내 들며 “이 공은 값이 꽤 나가겠구나. 수만이가 줬다고?” 하고 물었다.</p>
+   <p>삼촌은 화를 내기보다 조용히 타일렀다. “남이 준다고 아무거나 덥석 받는 것도 생각해 볼 일이다. 앞으로 집안을 일으킬 사람은 너 하나야.” 문기는 얼굴이 벌겋게 달아올랐다.</p>`,
+   easy:"삼촌이 <b>공과 쌍안경을 보여 주며</b> 물어봤어. 화를 크게 내진 않았지만, 문기는 부끄러워서 얼굴이 빨개져.",
+   sum:"삼촌에게 공과 쌍안경을 들키고 조용히 꾸중을 듣는다.",
+   q:"삼촌이 문기에게 보여 주며 물어본 물건은?",ops:["고기와 지전","공과 쌍안경","만년필과 책"],a:1,
+   ex:"삼촌은 문기가 산 공과 쌍안경을 앞에 두고 물어봤어."},
+
+  {t:"t-go",tag:"이야기 전개",title:"후회, 물건과 돈을 버림",
+   html:`<p>혼자가 된 문기는 갑절로 부끄러웠다. 어머니를 일찍 여의고 자신을 길러 준 삼촌을 속인 것이다. ‘⟦뒤뚝⟧ 마음 한번 잘못 먹으면 신세를 망친다’던 삼촌 말이 떠올랐다.</p>
+   <p>마침내 문기는 공과 쌍안경을 들고 나가, 개천에 공을 던지고 쌍안경도 길에 버렸다. 남은 돈은 고깃간 집 마당으로 던져 넣었다. “다시는, 다시는…….” 짐을 벗은 듯 속이 후련했다.</p>`,
+   easy:"문기가 크게 <b>후회</b>했어. 그래서 공·쌍안경을 버리고, 남은 돈도 고깃간 집에 돌려줘. 그러고 나니 마음이 <b>홀가분</b>해져.",
+   sum:"부끄러움에 물건을 버리고 남은 돈을 고깃간 집에 돌려준다.",
+   q:"부끄러움을 느낀 문기가 한 일은?",ops:["삼촌에게 바로 자백했다","공·쌍안경을 버리고 남은 돈을 돌려줬다","수만이와 또 놀러 갔다"],a:1,
+   ex:"잘못을 없던 일로 만들고 싶어서, 물건을 버리고 돈을 돌려준 거야."},
+
+  {t:"t-go",tag:"이야기 전개",title:"수만이의 협박",
+   html:`<p>그런데 수만이가 나타났다. “환등 기계 사러 가자!” 문기가 “난 이제 돈 없어. 다 돌려줬어.”라고 하자, 수만이는 코웃음을 쳤다. “누굴 속여?”</p>
+   <p>다음 날, 길과 학교 담벼락에 “김문기는 ◯◯◯ 했다”라는 낙서가 커다랗게 쓰여 있었다. 수만이가 “돈 안 주면 <b>‘도둑질했다’고 소문내겠다</b>”며 ⟦추근추근하게⟧ 문기를 괴롭혔다.</p>`,
+   easy:"수만이가 “<b>돈 안 주면 도둑질했다고 소문낸다</b>”며 협박해. 담벼락에 낙서까지 하면서 끈질기게 괴롭혀.",
+   sum:"수만이가 소문을 내겠다며 문기를 협박한다. (문기 ↔ 수만이 갈등)",
+   q:"수만이가 문기를 협박한 방법은?",ops:["돈을 안 주면 도둑질했다고 소문내겠다고 함","선생님께 이르겠다고만 함","문기 물건을 빼앗음"],a:0,
+   ex:"이게 바로 문기와 수만이 사이의 ‘밖에서 부딪치는 갈등(외적 갈등)’이야."},
+
+  {t:"t-go",tag:"이야기 전개",title:"두 번째 잘못",
+   html:`<p>협박을 견디지 못한 문기는 집 ⟦붙장⟧ 안에 놓인 잔돈과 ⟦지전⟧ 몇 장이 눈에 들어왔다. 여기서 문기는 <b>두 번째 잘못</b>을 저지르고 만다. 그 돈을 훔쳐 수만이에게 던져 주고 달아난 것이다.</p>
+   <p>‘나는 몰래 작은어머니 돈을 ⟦축냈다⟧. 하지만 갚으면 되지 않나…….’ 문기는 이렇게 되뇌며 스스로를 달래려 했지만 마음은 무겁기만 했다.</p>`,
+   easy:"협박에 못 이긴 문기가 이번엔 <b>숙모(작은어머니)의 돈을 훔쳐서</b> 수만이에게 줘. 첫 번째보다 더 큰 잘못이야.",
+   sum:"협박에 못 이겨 숙모의 돈을 훔쳐 수만이에게 준다.",
+   q:"협박에 못 이겨 문기가 훔친 것은?",ops:["삼촌의 시계","숙모(작은어머니)의 돈","고깃간의 고기"],a:1,
+   ex:"수만이와의 갈등을 피하려다 더 큰 잘못(도둑질)을 저지른 거야."},
+
+  {t:"t-go",tag:"이야기 전개",title:"점순이의 누명",
+   html:`<p>그날 밤, 아랫방 ⟦들창⟧ 밑에서 어린아이 울음소리가 났다. 아랫집 심부름하는 아이 <b>점순이</b>였다. 돈이 없어진 것을 두고, 점순이가 훔쳤다는 소문이 돌아 매를 맞고 쫓겨난 것이다.</p>
+   <p>사실 돈을 가져간 건 문기였다. 아무 죄 없는 점순이가 대신 벌을 받은 것이다. 방 안의 문기는 그 밤을 뜬눈으로 새웠다.</p>`,
+   easy:"문기가 훔친 돈 때문에 <b>엉뚱한 점순이가 누명을 쓰고</b> 쫓겨나. 문기는 죄책감에 밤새 한숨도 못 자.",
+   sum:"문기 때문에 점순이가 누명을 쓰고 쫓겨나, 문기가 괴로워한다.",
+   q:"문기 때문에 억울하게 쫓겨난 사람은?",ops:["수만이","점순이","숙모"],a:1,
+   ex:"내 잘못으로 남이 벌을 받으니, 문기의 마음속 괴로움(내적 갈등)이 더 깊어져."},
+
+  {t:"t-go",tag:"이야기 전개",title:"정직 수업, 그리고 괴로움",
+   html:`<p>이튿날 학교 첫 시간은 ⟦수신⟧ 시간이었는데, 공교롭게도 제목이 <b>‘정직’</b>이었다. 선생님은 “거짓은 나쁜 것, 정직은 귀한 것”이라 말했고, 그 눈길이 자꾸 문기에게 머무는 것 같았다.</p>
+   <p>운동장에 나와도 문기는 힘이 없었다. 늘 맑고 푸른 하늘조차 쳐다보기가 두려웠다. ‘나는 떳떳한 얼굴로 저 하늘을 볼 자격이 없다’ 싶었다.</p>`,
+   easy:"‘정직’ 수업을 들으니 더 찔려. 문기는 잘못이 부끄러워서 <b>맑은 하늘조차 떳떳하게 쳐다보지 못해.</b>",
+   sum:"‘정직’ 수업에 찔리고, 죄책감에 하늘도 못 쳐다본다.",
+   q:"문기가 맑은 하늘을 쳐다보지 못한 까닭은?",ops:["눈이 부셔서","잘못 때문에 떳떳하지 못해서","비가 와서"],a:1,
+   ex:"제목 ‘하늘은 맑건만’이 여기서 나와. 하늘은 맑은데, 문기 마음은 떳떳하지 못한 거지."},
+
+  {t:"t-go",tag:"이야기 전개",title:"자백 실패, 그리고 사고",
+   html:`<p>더는 견딜 수 없던 문기는 담임 선생님 댁을 찾아갔다. 모든 걸 ⟦자백⟧할 결심이었다. 그런데 선생님이 부드럽게 대하자 도리어 말문이 막혔고, 손님까지 오는 바람에 <b>끝내 아무 말도 못 하고</b> 돌아 나왔다.</p>
+   <p>먼저보다 갑절 무거운 마음으로 삼거리를 건너던 그때, 갑자기 자동차가 달려들었다. 문기는 정신을 잃고 말았다.</p>`,
+   easy:"문기가 선생님께 <b>자백하려고</b> 찾아갔지만, 용기가 안 나서 결국 못 말해. 돌아오는 길에 <b>교통사고</b>를 당해.",
+   sum:"선생님께 자백하려다 실패하고, 돌아오다 교통사고를 당한다.",
+   q:"선생님 댁에서 문기는 어떻게 했나?",ops:["모든 걸 자백했다","끝내 말하지 못하고 돌아왔다","선생님과 싸웠다"],a:1,
+   ex:"용기가 부족한 문기의 성격이 잘 드러나는 장면이야."},
+
+  {t:"t-end",tag:"해결",title:"자백과 맑아진 마음",
+   html:`<p>병원에서 눈을 뜬 문기 곁에 삼촌이 있었다. 문기는 입을 열었다. “저는 마땅히 받아야 할 벌을 받은 거예요.”</p>
+   <p>그리고 처음부터 끝까지, 거스름돈을 써 버린 일, 숙모의 돈을 훔친 일까지 하나하나 숨김없이 ⟦자백⟧했다. 그러자 몸을 겹겹이 싸고 있던 ⟦허물⟧이 한 꺼풀씩 벗겨지며 마음이 맑아졌다. <b>“내일도 하늘은 맑아지리라. 이제 그 하늘을 떳떳이 쳐다볼 수 있을 것이다.”</b></p>`,
+   easy:"병원에서 문기가 삼촌에게 <b>모든 잘못을 솔직히 다 말해.</b> 그러자 마음이 맑아지고, 이제 하늘을 떳떳이 볼 수 있게 돼.",
+   sum:"삼촌에게 모든 잘못을 자백하고 마음이 맑아진다. (갈등 해결)",
+   q:"문기의 마음이 맑아진 까닭은?",ops:["돈을 다시 벌어서","삼촌에게 모든 잘못을 자백해서","수만이와 화해해서"],a:1,
+   ex:"정직하게 자백하니 죄책감이 사라졌어. 이 소설의 주제는 ‘정직하게 사는 삶의 중요성’이야."}
+];
+
+/* ---------- 상태 ---------- */
+const KEY="hnm1_v1";
+let ST = JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.cur = ST.cur||0; ST.readOk = ST.readOk||{}; ST.vq = ST.vq||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(t==='read') renderScene();
+}
+
+/* ---------- 낱말 카드 ---------- */
+function renderVocab(){
+  const g=document.getElementById('vgrid');
+  g.innerHTML='';
+  CARDS.forEach(w=>{
+    const def = EXTRA[w]||DICT[w]||'';
+    const el=document.createElement('div');
+    el.className='flip';
+    el.innerHTML=`<div class="in"><div class="fc front"><b>${w}</b><small>탭해서 뜻 보기</small></div><div class="fc back">${def}</div></div>`;
+    el.onclick=()=>el.classList.toggle('open');
+    g.appendChild(el);
+  });
+  renderVQuiz();
+}
+function renderVQuiz(){
+  const box=document.getElementById('vquiz'); box.innerHTML='';
+  VQUIZ.forEach((it,i)=>{
+    const d=document.createElement('div'); d.style.margin='14px 0';
+    d.innerHTML=`<div class="q">${i+1}. ${it.def}</div>`;
+    const shuffled=[...it.ops];
+    shuffled.forEach(op=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=op;
+      b.onclick=()=>{
+        if(d.dataset.done)return;
+        d.dataset.done=1;
+        [...d.querySelectorAll('.opt')].forEach(x=>{
+          if(x.textContent===it.ans)x.classList.add('correct');
+          if(x===b&&op!==it.ans)x.classList.add('wrong');
+        });
+        ST.vq[i]=(op===it.ans); save(); updateProg(); vScore();
+      };
+      d.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+  vScore();
+}
+function vScore(){
+  const done=Object.keys(ST.vq).length, ok=Object.values(ST.vq).filter(Boolean).length;
+  document.getElementById('vscore').textContent = done? `맞힌 개수 ${ok} / ${VQUIZ.length}` : '';
+}
+
+/* ---------- 이야기 ---------- */
+function wrapWords(html){
+  // ⟦낱말⟧ → 탭 가능한 span
+  return html.replace(/⟦(.+?)⟧/g,(m,w)=>{
+    const def=DICT[w]||'';
+    return `<span class="w" data-w="${w}" data-d="${def.replace(/"/g,'&quot;')}">${w}</span>`;
+  });
+}
+function renderScene(){
+  const i=ST.cur, s=SCENES[i];
+  document.getElementById('sceneMeta').textContent=`${i+1} / ${SCENES.length}  ·  ${s.title}`;
+  document.getElementById('sceneDots').textContent=`장면 ${i+1} / ${SCENES.length}`;
+  const answered = ST.readOk[i]!==undefined;
+  let opts=s.ops.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('');
+  document.getElementById('sceneCard').innerHTML=`
+    <div><span class="tag ${s.t}">${s.tag}</span><b style="font-size:16px">${s.title}</b></div>
+    <div class="story" style="margin-top:10px">${wrapWords(s.html)}</div>
+    <div class="easy"><span class="l">🗣️ 쉽게 말하면</span>${s.easy}</div>
+    <div class="sum"><span>✏️ 한 줄 요약</span>${s.sum}</div>
+    <div class="check">
+      <div class="q">❓ ${s.q}</div>
+      ${opts}
+      <div class="fb" id="fb"></div>
+    </div>`;
+  // 낱말 탭
+  document.querySelectorAll('#sceneCard .w').forEach(el=>{
+    el.onclick=()=>showTip(el.dataset.w, el.dataset.d);
+  });
+  // 보기
+  document.querySelectorAll('#sceneCard .opt').forEach(b=>{
+    b.onclick=()=>answer(i,+b.dataset.k,b);
+  });
+  if(answered) lockScene(i);
+  document.getElementById('prevBtn').disabled=document.getElementById('prevBtn2').disabled=(i===0);
+  const last=(i===SCENES.length-1);
+  document.getElementById('nextBtn').disabled=document.getElementById('nextBtn2').disabled=last;
+  document.getElementById('doneMsg').style.display = (last && answered)?'block':'none';
+}
+function answer(i,k,btn){
+  if(ST.readOk[i]!==undefined)return;
+  const s=SCENES[i], ok=(k===s.a);
+  ST.readOk[i]=ok; save(); updateProg();
+  lockScene(i);
+  if(i===SCENES.length-1) document.getElementById('doneMsg').style.display='block';
+}
+function lockScene(i){
+  const s=SCENES[i];
+  document.querySelectorAll('#sceneCard .opt').forEach(b=>{
+    const k=+b.dataset.k;
+    if(k===s.a)b.classList.add('correct');
+  });
+  const fb=document.getElementById('fb');
+  if(fb){
+    const ok=ST.readOk[i];
+    fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'⭕ 잘했어! ':'💡 ')+s.ex;
+    // 틀린 경우 사용자가 고른 건 표시 못하지만(재방문), 정답은 항상 강조
+  }
+}
+function scene(d){
+  const n=ST.cur+d;
+  if(n<0||n>=SCENES.length)return;
+  ST.cur=n; save(); renderScene();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- 툴팁 ---------- */
+function showTip(w,d){
+  document.getElementById('tW').textContent=w;
+  document.getElementById('tD').textContent=d||'(뜻 정보 없음)';
+  document.getElementById('tip').classList.add('show');
+  document.getElementById('ov').classList.add('show');
+}
+function hideTip(){
+  document.getElementById('tip').classList.remove('show');
+  document.getElementById('ov').classList.remove('show');
+}
+
+/* ---------- 진도율 ---------- */
+function updateProg(){
+  const readTotal=SCENES.length, readDone=Object.keys(ST.readOk).length;
+  const vTotal=VQUIZ.length, vDone=Object.keys(ST.vq).length;
+  const pct=Math.round((readDone+vDone)/(readTotal+vTotal)*100);
+  document.getElementById('barFill').style.width=pct+'%';
+  document.getElementById('pctPill').textContent=pct+'%';
+}
+
+/* ---------- init ---------- */
+renderVocab();
+updateProg();
+</script>
