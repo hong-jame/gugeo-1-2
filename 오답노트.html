@@ -1,0 +1,108 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>오답 노트 · 복습</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#b4532a; --brand2:#cf6f45; --gold:#c8973f;
+    --green:#2f6f4e; --soft:#faeee7; --ok:#2f6f4e; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.7;font-size:17px;padding-bottom:40px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .hero{background:linear-gradient(135deg,#b4532a,#8f3f1f);color:#fff;padding:20px 20px 24px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;bottom:-50px;width:160px;height:160px;background:rgba(255,255,255,.06);border-radius:50%}
+  .back{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;margin-bottom:12px}
+  .hero h1{font-size:23px;margin:2px 0 4px;font-weight:800;letter-spacing:-.5px}
+  .hero p{margin:0;font-size:14px;opacity:.92}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:16px 0;box-shadow:var(--sh);text-align:center}
+  .stat b{color:var(--brand);font-size:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  .modtag{font-size:11px;font-weight:800;color:var(--sub);background:#f0ece4;border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+  .q{font-weight:800;font-size:15.5px;margin:2px 0 10px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;margin:7px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e9f4ee;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .box-dots{font-size:12px;color:var(--sub);margin-top:8px}
+  .empty{text-align:center;padding:40px 16px}
+  .empty .em{font-size:56px}
+  .empty h2{color:var(--green);margin:10px 0 4px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer;text-decoration:none}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:22px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+  .done-line{text-align:center;color:var(--green);font-weight:800;margin:14px 0;display:none}
+</style>
+
+<div class="hero">
+  <div class="wrap" style="padding:0 16px">
+    <a class="back" href="index.html">← 전체 목차</a>
+    <h1>📝 오답 노트</h1>
+    <p>틀렸던 문제만 다시! 3번 통과하면 졸업이야.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stat">복습할 문제 <b id="cnt">0</b> 개</div>
+  <div id="list"></div>
+  <div class="done-line" id="doneLine">🎉 오늘 복습 끝! 잘했어.</div>
+  <div class="foot">청계중 국어 1-2 · 오답 노트<br>틀린 문제는 자동으로 여기에 모여요</div>
+</div>
+
+<script>
+var KEY="study_engine_v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function save(s){localStorage.setItem(KEY,JSON.stringify(s))}
+var S=load(); S.wrong=S.wrong||{}; S.xp=S.xp||0;
+var NEED=2; // box>=2 통과(2번 연속 정답)면 졸업
+
+function render(){
+  var keys=Object.keys(S.wrong);
+  document.getElementById('cnt').textContent=keys.length;
+  var box=document.getElementById('list'); box.innerHTML='';
+  if(keys.length===0){
+    box.innerHTML='<div class="empty"><div class="em">🎉</div><h2>오답이 없어요!</h2><p class="mini">아주 잘하고 있어요. 학습을 더 하면 틀린 문제가 여기 모여요.</p><div style="margin-top:16px"><a class="btn" href="index.html">학습하러 가기 →</a></div></div>';
+    document.getElementById('doneLine').style.display='none';
+    return;
+  }
+  keys.forEach(function(k){
+    var it=S.wrong[k];
+    var c=document.createElement('div'); c.className='card';
+    var dots=''; for(var i=0;i<NEED;i++){ dots += (i<(it.box||0)?'🟢':'⚪'); }
+    var opts=(it.opts&&it.opts.length)?it.opts:[it.correct];
+    var oh=opts.map(function(o){return '<button class="opt">'+o+'</button>'}).join('');
+    c.innerHTML='<div class="modtag">'+ (it.mod||'') +'</div><div class="q">'+ (it.q||'문제') +'</div>'+oh+'<div class="fb"></div><div class="box-dots">통과 진행: '+dots+' <span class="mini">('+NEED+'번 맞히면 졸업)</span></div>';
+    var answered=false;
+    c.querySelectorAll('.opt').forEach(function(b){
+      b.onclick=function(){
+        if(answered)return; answered=true;
+        var right=(b.textContent===it.correct);
+        c.querySelectorAll('.opt').forEach(function(x){
+          if(x.textContent===it.correct)x.classList.add('correct');
+          else if(x===b)x.classList.add('wrong'); else x.classList.add('dim');
+        });
+        var fb=c.querySelector('.fb');
+        fb.className='fb show '+(right?'ok':'no');
+        fb.innerHTML=(right?'⭕ 맞았어! ':'💡 다시 기억하자. ')+(it.ex||'');
+        if(right){
+          it.box=(it.box||0)+1; S.xp+=5;
+          if(it.box>=NEED){ delete S.wrong[k]; }
+        } else {
+          it.box=0;
+        }
+        save(S);
+        setTimeout(function(){ render(); window.scrollTo({top:0,behavior:'smooth'}); }, 1100);
+      };
+    });
+    box.appendChild(c);
+  });
+  document.getElementById('doneLine').style.display='none';
+}
+render();
+</script>

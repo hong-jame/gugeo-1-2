@@ -42,6 +42,17 @@
   .unit.lock .no{background:#b8b0a0}
   .unit.lock .go{color:#b8b0a0;font-size:16px}
   .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:26px 10px 6px;line-height:1.7}
+  .statbar{display:flex;gap:8px;margin:16px 0 6px}
+  .statbar .s{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center;box-shadow:var(--sh)}
+  .statbar .s b{display:block;font-size:22px;color:var(--brand);line-height:1.1}
+  .statbar .s span{font-size:11.5px;color:var(--sub)}
+  .goalbar{background:var(--soft);border:1px solid #d8e6dc;border-radius:12px;padding:9px 13px;margin:6px 0 2px;font-size:13px;color:#3a5347;text-align:center;font-weight:700}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 4px}
+  .tool{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none;color:inherit;box-shadow:var(--sh)}
+  .tool:active{transform:scale(.99)}
+  .tool .ic{font-size:22px}
+  .tool b{font-size:14.5px;display:block} .tool .d{font-size:11.5px;color:var(--sub)}
+  .tool .badge2{margin-left:auto;background:var(--warn,#b4532a);color:#fff;font-size:12px;font-weight:800;border-radius:20px;padding:1px 8px}
 </style>
 
 <div class="hero">
@@ -52,7 +63,20 @@
 </div>
 
 <div class="wrap">
-  <div class="intro">📱 단원을 골라 들어가면, <b>작은 학습 파일들</b>이 순서대로 있어요.<br>낱말 → 이야기 → 마음 읽기 → 정리까지 <b>차근차근</b> 따라가면 돼요. 진도는 <b>자동 저장</b>돼요.</div>
+  <div class="statbar">
+    <div class="s"><b id="xp">0</b><span>⭐ 포인트</span></div>
+    <div class="s"><b id="streak">0</b><span>🔥 연속일</span></div>
+    <div class="s"><b id="todayN">0</b><span>오늘 푼 문제</span></div>
+  </div>
+  <div class="goalbar" id="goalbar">오늘의 목표: 5문제 풀기 🎯</div>
+
+  <div class="sec">🧰 학습 도구</div>
+  <div class="tools">
+    <a class="tool" href="진단.html"><span class="ic">🎯</span><div><b>약점 진단</b><span class="d">내 약한 곳 찾기</span></div></a>
+    <a class="tool" href="오답노트.html"><span class="ic">📝</span><div><b>오답 노트</b><span class="d">틀린 문제 복습</span></div><span class="badge2" id="wrongBadge" style="display:none">0</span></a>
+    <a class="tool" href="서술형연습.html"><span class="ic">✍️</span><div><b>서술형 연습</b><span class="d">직접 써 보기</span></div></a>
+    <a class="tool" href="학습결과.html"><span class="ic">📊</span><div><b>학습 결과</b><span class="d">선생님께 제출</span></div></a>
+  </div>
 
   <div class="sec">📖 단원 고르기</div>
   <div id="units"></div>
@@ -130,5 +154,20 @@ function render(){
     </a>`;
   }).join('');
 }
-render();
+function updateTop(){
+  try{
+    var e=JSON.parse(localStorage.getItem('study_engine_v1')||'{}');
+    document.getElementById('xp').textContent=e.xp||0;
+    document.getElementById('streak').textContent=e.streak||0;
+    var tn=e.todayCount||0;
+    document.getElementById('todayN').textContent=tn;
+    document.getElementById('goalbar').innerHTML = tn>=5 ? '오늘의 목표 달성! 🎉 잘했어요' : ('오늘의 목표: '+tn+' / 5문제 🎯');
+    var wc=e.wrong?Object.keys(e.wrong).length:0;
+    var wb=document.getElementById('wrongBadge');
+    if(wc>0){wb.style.display='inline-block';wb.textContent=wc;} else {wb.style.display='none';}
+  }catch(err){}
+}
+render(); updateTop();
+window.addEventListener('pageshow',function(){render();updateTop();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){render();updateTop();}});
 </script>

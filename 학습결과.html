@@ -1,0 +1,169 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>학습 결과 · 나 / 선생님 확인</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#6b4e9e; --brand2:#8a6db8; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#f0ecf7; --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.7;font-size:17px;padding-bottom:40px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .hero{background:linear-gradient(135deg,#6b4e9e,#513a7a);color:#fff;padding:20px 20px 22px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;bottom:-50px;width:160px;height:160px;background:rgba(255,255,255,.06);border-radius:50%}
+  .back{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;margin-bottom:12px}
+  .hero h1{font-size:23px;margin:2px 0 4px;font-weight:800;letter-spacing:-.5px}
+  .tabs{display:flex;gap:6px;max-width:640px;margin:10px auto 0;padding:0 16px}
+  .tabs button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:9px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:14px 0;box-shadow:var(--sh)}
+  input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-size:15px;font-family:inherit}
+  textarea{resize:vertical;min-height:64px;word-break:break-all}
+  .btn{border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 18px;border-radius:12px;cursor:pointer;width:100%;margin-top:8px}
+  .code{background:#f4f0fa;border:1.5px dashed var(--brand2);border-radius:10px;padding:11px;font-size:12px;word-break:break-all;margin-top:8px;font-family:monospace}
+  .kpi{display:flex;gap:10px;text-align:center;margin:6px 0}
+  .kpi .k{flex:1;background:var(--soft);border-radius:12px;padding:10px 4px}
+  .kpi .k b{display:block;font-size:22px;color:var(--brand)} .kpi .k span{font-size:12px;color:var(--sub)}
+  .barrow{margin:9px 0}
+  .barrow .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:3px}
+  .barrow .bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+  .barrow .bar i{display:block;height:100%;border-radius:8px}
+  .lab{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.5px;margin-bottom:6px}
+  .hint{font-size:12.5px;color:var(--sub);line-height:1.6}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:22px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<div class="hero">
+  <div class="wrap" style="padding:0 16px">
+    <a class="back" href="index.html">← 전체 목차</a>
+    <h1>📊 학습 결과</h1>
+  </div>
+</div>
+<div class="tabs">
+  <button data-t="me" class="on">🙋 내 결과</button>
+  <button data-t="teacher">👩‍🏫 선생님 확인</button>
+</div>
+
+<div class="wrap">
+  <!-- 학생 -->
+  <section id="me" class="on">
+    <div class="card">
+      <div class="lab">🙋 내 학습 요약</div>
+      <div id="mySummary"></div>
+    </div>
+    <div class="card">
+      <div class="lab">📤 선생님께 제출하기</div>
+      <p class="hint">아래 <b>이름</b>을 쓰고 <b>코드 만들기</b>를 누른 뒤, 나오는 코드를 복사해 선생님께 보내세요. (카톡·문자 등)</p>
+      <input type="text" id="name" placeholder="이름 (예: 1학년 김국어)" style="margin-top:8px">
+      <button class="btn" onclick="makeCode()">🔑 코드 만들기</button>
+      <div class="code" id="codeOut" style="display:none"></div>
+      <button class="btn" id="copyBtn" style="display:none;background:var(--green)" onclick="copyCode()">📋 코드 복사</button>
+    </div>
+  </section>
+
+  <!-- 선생님 -->
+  <section id="teacher">
+    <div class="card">
+      <div class="lab">👩‍🏫 학생 코드 확인</div>
+      <p class="hint">학생이 보낸 <b>코드</b>를 붙여넣고 <b>확인</b>을 누르면 학습 현황이 보입니다.</p>
+      <textarea id="codeIn" placeholder="여기에 코드를 붙여넣으세요"></textarea>
+      <button class="btn" onclick="decodeCode()">🔍 확인</button>
+      <div id="teacherOut" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <div class="foot">청계중 국어 1-2 · 학습 결과<br>진도는 기기에 저장되므로, 코드로 선생님과 공유해요</div>
+</div>
+
+<script>
+var UNITS=[
+  {n:"1단원 갈등과 토의", mods:[
+    {k:"hnm1_v1",t:17,c:function(s){return L(s.readOk)+L(s.vq)}},
+    {k:"hnm2_v1",t:9, c:function(s){return (s.psy?Object.values(s.psy).filter(function(x){return x&&x.r!==undefined}).length:0)+(s.device!==undefined?1:0)+((s.theme&&s.theme.length>=4)?1:0)}},
+    {k:"hnm3_v1",t:21,c:function(s){return (s.ordProg||0)+L(s.conf)+L(s.char)+L(s.eval)}},
+    {k:"toui1_v1",t:20,c:function(s){return L(s.tt)+L(s.role)+L(s.or)+L(s.att)}},
+    {k:"ggb1_v1",t:15,c:function(s){return L(s.readOk)+L(s.mind)+L(s.quiz)}}
+  ]},
+  {n:"2단원 추론하며 읽고 듣기", mods:[
+    {k:"churon1_v1",t:14,c:function(s){return L(s.game)+L(s.vp)+L(s.int)}},
+    {k:"churon2_v1",t:10,c:function(s){return L(s.read)+L(s.infer)+L(s.poem)}},
+    {k:"churon3_v1",t:8, c:function(s){return L(s.medal)+L(s.talk)}},
+    {k:"churon4_v1",t:10,c:function(s){return L(s.quiz)+L(s.seen)}}
+  ]},
+  {n:"3단원 단어의 세계", mods:[
+    {k:"dan1_v1",t:18,c:function(s){return L(s.morph)+L(s.root)+L(s.type)}},
+    {k:"dan2_v1",t:10,c:function(s){return L(s.game)+L(s.seen)}},
+    {k:"dan3_v1",t:13,c:function(s){return L(s.gen)+L(s.field)+L(s.media)}},
+    {k:"dan4_v1",t:11,c:function(s){return L(s.refine)+L(s.quiz)}}
+  ]},
+  {n:"4단원 매체의 이해와 주장", mods:[
+    {k:"mae1_v1",t:10,c:function(s){return L(s.cmp)+L(s.wise)}},
+    {k:"mae2_v1",t:10,c:function(s){return L(s.claim)+L(s.crit)+L(s.pick)}},
+    {k:"mae3_v1",t:12,c:function(s){return L(s.outline)+L(s.express)+L(s.check)}},
+    {k:"mae4_v1",t:8, c:function(s){return L(s.quiz)}}
+  ]}
+];
+function L(o){return o?Object.keys(o).length:0}
+function get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}}
+function unitPct(u){var d=0,t=0;u.mods.forEach(function(m){t+=m.t;d+=Math.min(m.t,m.c(get(m.k)));});return t?Math.round(d/t*100):0;}
+function collect(){
+  var eng=get("study_engine_v1");
+  var diag=get("diag_v1");
+  var weak="";
+  if(diag.score){var sc=diag.score;var order=Object.keys(sc).sort(function(a,b){return (sc[a].o/sc[a].t)-(sc[b].o/sc[b].t)});var names={voca:"어휘",read:"읽기·문학",infer:"추론",gram:"문법·글쓰기"};weak=names[order[0]]||"";}
+  return {
+    xp:eng.xp||0, st:eng.streak||0, w:L(eng.wrong),
+    u:UNITS.map(function(u){return unitPct(u)}), wk:weak
+  };
+}
+function summaryHtml(d,name){
+  var h='';
+  if(name)h+='<div style="font-weight:800;font-size:17px;margin-bottom:8px">'+name+'</div>';
+  h+='<div class="kpi"><div class="k"><b>'+d.xp+'</b><span>⭐ 포인트</span></div><div class="k"><b>'+d.st+'</b><span>🔥 연속일</span></div><div class="k"><b>'+d.w+'</b><span>📝 복습할 오답</span></div></div>';
+  d.u.forEach(function(p,i){
+    var col=p>=80?'var(--green)':p>=40?'var(--gold)':'var(--warn)';
+    h+='<div class="barrow"><div class="top"><span>'+UNITS[i].n+'</span><span>'+p+'%</span></div><div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div></div>';
+  });
+  if(d.wk)h+='<p class="mini" style="margin-top:8px">🎯 진단 결과 약점: <b>'+d.wk+'</b></p>';
+  return h;
+}
+/* 탭 */
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});
+}});
+/* 내 요약 표시 */
+document.getElementById('mySummary').innerHTML=summaryHtml(collect(),"");
+/* 코드 생성 */
+function enc(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj))))}
+function dec(code){return JSON.parse(decodeURIComponent(escape(atob(code.trim()))))}
+var lastCode="";
+function makeCode(){
+  var d=collect(); d.n=(document.getElementById('name').value||"").slice(0,20);
+  lastCode=enc(d);
+  var out=document.getElementById('codeOut'); out.style.display='block'; out.textContent=lastCode;
+  document.getElementById('copyBtn').style.display='block';
+}
+function copyCode(){
+  if(!lastCode)return;
+  try{navigator.clipboard.writeText(lastCode);}catch(e){}
+  var b=document.getElementById('copyBtn'); var o=b.textContent; b.textContent='✅ 복사됨!'; setTimeout(function(){b.textContent=o},1500);
+}
+/* 코드 해독(선생님) */
+function decodeCode(){
+  var out=document.getElementById('teacherOut');
+  var code=document.getElementById('codeIn').value;
+  if(!code.trim()){out.innerHTML='<p class="mini">코드를 붙여넣으세요.</p>';return;}
+  try{
+    var d=dec(code);
+    out.innerHTML='<div class="card" style="margin:0">'+summaryHtml(d, d.n||"(이름 없음)")+'</div>';
+  }catch(e){ out.innerHTML='<p class="mini" style="color:var(--warn)">코드를 읽을 수 없어요. 다시 확인해 주세요.</p>'; }
+}
+</script>

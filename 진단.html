@@ -1,0 +1,143 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>약점 진단 · 나에게 맞는 학습</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#3a6ea5; --brand2:#5a8bc0; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#eef2f8; --ok:#3a6ea5; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.7;font-size:17px;padding-bottom:40px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .hero{background:linear-gradient(135deg,#3a6ea5,#2c568a);color:#fff;padding:20px 20px 24px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;bottom:-50px;width:160px;height:160px;background:rgba(255,255,255,.06);border-radius:50%}
+  .back{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;margin-bottom:12px}
+  .hero h1{font-size:23px;margin:2px 0 4px;font-weight:800;letter-spacing:-.5px}
+  .hero p{margin:0;font-size:14px;opacity:.92}
+  .prog{height:6px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:#fff;transition:.3s}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:14px 0;box-shadow:var(--sh)}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .area{font-size:11px;font-weight:800;color:var(--brand);background:var(--soft);border-radius:6px;padding:2px 8px;display:inline-block;margin-left:6px}
+  .q{font-weight:800;font-size:16px;margin:8px 0 10px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.sel{border-color:var(--brand);background:var(--soft);font-weight:700}
+  .navbtns{display:flex;gap:8px;margin-top:8px}
+  .btn{flex:1;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:13px;border-radius:12px;cursor:pointer;text-decoration:none;text-align:center}
+  .btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.4}
+  /* result */
+  .barrow{margin:12px 0}
+  .barrow .top{display:flex;justify-content:space-between;font-size:14px;font-weight:800;margin-bottom:4px}
+  .barrow .bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+  .barrow .bar i{display:block;height:100%;border-radius:8px;transition:.6s}
+  .weak-badge{font-size:11px;font-weight:800;color:#fff;background:var(--warn);border-radius:6px;padding:1px 7px;margin-left:6px}
+  .rec{border:1.5px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .rec .ic{font-size:26px}
+  .rec b{font-size:15.5px} .rec .d{font-size:12.5px;color:var(--sub)}
+  .rec .go{margin-left:auto;color:var(--brand);font-weight:800;font-size:20px}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:22px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<div class="hero">
+  <div class="wrap" style="padding:0 16px">
+    <a class="back" href="index.html">← 전체 목차</a>
+    <h1>🎯 약점 진단</h1>
+    <p id="heroP">12문제로 내 약한 부분을 찾아, 딱 맞는 공부를 추천해 줄게!</p>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="quizArea"></div>
+  <div id="resultArea" style="display:none"></div>
+  <div class="foot">청계중 국어 1-2 · 약점 진단</div>
+</div>
+
+<script>
+/* area: voca(어휘) read(문학·읽기) infer(추론) gram(문법·매체) */
+var Q=[
+  {area:"voca",q:"‘거스름돈’의 뜻으로 알맞은 것은?",ops:["낼 돈보다 많이 냈을 때 돌려받는 돈","물건을 사고 낸 돈","은행에 맡긴 돈"],a:0},
+  {area:"voca",q:"옛말 ‘수신(修身)’은 지금의 어떤 과목일까?",ops:["도덕","수학","체육"],a:0},
+  {area:"voca",q:"‘별고 없으셨죠?’에서 ‘별고’의 뜻은?",ops:["특별한 사고","좋은 소식","먼 길"],a:0},
+  {area:"read",q:"「하늘은 맑건만」에서 문기와 수만이의 갈등은?",ops:["내적 갈등","외적 갈등(인물↔인물)","자연과의 갈등"],a:1},
+  {area:"read",q:"문기가 마지막에 마음이 맑아진 까닭은?",ops:["돈을 다시 벌어서","삼촌에게 모든 잘못을 자백해서","수만이와 싸워서"],a:1},
+  {area:"read",q:"한 인물의 마음속에서 두 마음이 부딪치는 갈등은?",ops:["내적 갈등","외적 갈등","인물과 사회의 갈등"],a:0},
+  {area:"infer",q:"‘골칫거리’, ‘지구를 점령했다’ 같은 표현에서 글쓴이의 관점은?",ops:["긍정적","부정적","중립적"],a:1},
+  {area:"infer",q:"약속에 늦은 친구에게 “지금 몇 시야?”라고 말한 진짜 의도는?",ops:["시간이 궁금하다","늦었다고 나무라는 것","시계를 사고 싶다"],a:1},
+  {area:"infer",q:"‘추론’이란 무엇일까?",ops:["글자를 세는 것","아는 것과 단서로 숨은 답을 이끌어내기","소리 내어 읽기"],a:1},
+  {area:"gram",q:"‘나무꾼’의 ‘-꾼’은 무엇일까?",ops:["어근","접사(접미사)","단일어"],a:1},
+  {area:"gram",q:"‘밤나무’는 어떤 단어일까?",ops:["단일어","합성어","파생어"],a:1},
+  {area:"gram",q:"주장하는 글에서 ‘타당한 근거’의 조건이 아닌 것은?",ops:["주장과 관련 있음","믿을 만함","내 감정에 잘 맞음"],a:2},
+];
+var AREAS={
+  voca:{name:"어휘력", ic:"📖", recs:[
+    {href:"하늘은맑건만_1_어휘와읽기.html", t:"어휘와 이야기 읽기", d:"어려운 옛말 익히기"},
+    {href:"단어_3_어휘의양상.html", t:"어휘의 양상", d:"세대·분야·매체 어휘"}
+  ]},
+  read:{name:"읽기·문학(줄거리·갈등)", ic:"📚", recs:[
+    {href:"하늘은맑건만_3_학습활동.html", t:"학습활동(사건·갈등·인물)", d:"줄거리·갈등 정리"},
+    {href:"하늘은맑건만_2_심리와의도.html", t:"마음 읽기·뜻 읽기", d:"인물 심리 파악"}
+  ]},
+  infer:{name:"추론(의도·관점)", ic:"🔍", recs:[
+    {href:"추론_1_추론이란.html", t:"추론이란?", d:"추론 기초 다지기"},
+    {href:"추론_2_추론하며읽기.html", t:"추론하며 읽기", d:"글쓴이 의도·관점"}
+  ]},
+  gram:{name:"문법·글쓰기", ic:"🧩", recs:[
+    {href:"단어_1_단어의짜임.html", t:"단어의 짜임", d:"형태소·합성어·파생어"},
+    {href:"매체_2_주장과근거.html", t:"주장과 근거", d:"타당한 근거 고르기"}
+  ]}
+};
+var cur=0, ans={};
+function renderQ(){
+  var qa=document.getElementById('quizArea');
+  document.getElementById('prog').style.width=(cur/Q.length*100)+'%';
+  var it=Q[cur];
+  var oh=it.ops.map(function(o,k){return '<button class="opt'+(ans[cur]===k?' sel':'')+'" data-k="'+k+'">'+o+'</button>'}).join('');
+  qa.innerHTML='<div class="card"><div class="qlabel">문제 '+(cur+1)+' / '+Q.length+' <span class="area">'+AREAS[it.area].name+'</span></div>'
+    +'<div class="q">'+it.q+'</div>'+oh
+    +'<div class="navbtns">'
+    +(cur>0?'<button class="btn ghost" id="prev">← 이전</button>':'')
+    +'<button class="btn" id="next" '+(ans[cur]===undefined?'disabled':'')+'>'+(cur===Q.length-1?'결과 보기 🎯':'다음 →')+'</button>'
+    +'</div></div>';
+  qa.querySelectorAll('.opt').forEach(function(b){
+    b.onclick=function(){ ans[cur]=+b.dataset.k; renderQ(); };
+  });
+  var nx=document.getElementById('next'); if(nx) nx.onclick=function(){ if(cur===Q.length-1) showResult(); else {cur++; renderQ(); window.scrollTo({top:0,behavior:'smooth'});} };
+  var pv=document.getElementById('prev'); if(pv) pv.onclick=function(){ cur--; renderQ(); window.scrollTo({top:0,behavior:'smooth'}); };
+}
+function showResult(){
+  document.getElementById('prog').style.width='100%';
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('heroP').textContent='진단 완료! 아래에서 내 약점과 추천 학습을 확인해.';
+  var score={voca:{o:0,t:0},read:{o:0,t:0},infer:{o:0,t:0},gram:{o:0,t:0}};
+  Q.forEach(function(it,i){ score[it.area].t++; if(ans[i]===it.a) score[it.area].o++; });
+  // 저장
+  try{localStorage.setItem('diag_v1',JSON.stringify({score:score,ts:Date.now()}));}catch(e){}
+  // 약점 = 정답률 최저
+  var order=Object.keys(score).sort(function(a,b){return (score[a].o/score[a].t)-(score[b].o/score[b].t)});
+  var weakest=order[0];
+  var html='<div class="card"><div class="qlabel">📊 내 약점 지도</div>';
+  Object.keys(score).forEach(function(k){
+    var pct=Math.round(score[k].o/score[k].t*100);
+    var col=pct>=67?'var(--green)':pct>=34?'var(--gold)':'var(--warn)';
+    html+='<div class="barrow"><div class="top"><span>'+AREAS[k].ic+' '+AREAS[k].name+(k===weakest?'<span class="weak-badge">여기부터!</span>':'')+'</span><span>'+score[k].o+'/'+score[k].t+'</span></div><div class="bar"><i style="width:'+pct+'%;background:'+col+'"></i></div></div>';
+  });
+  html+='</div>';
+  html+='<div class="card"><div class="qlabel">✅ 너에게 추천하는 학습</div><p class="mini" style="margin:6px 0 8px">가장 약한 <b>'+AREAS[weakest].name+'</b>부터 시작해 보자!</p>';
+  AREAS[weakest].recs.forEach(function(r){
+    html+='<a class="rec" href="'+r.href+'"><div class="ic">'+AREAS[weakest].ic+'</div><div><b>'+r.t+'</b><div class="d">'+r.d+'</div></div><div class="go">→</div></a>';
+  });
+  html+='<div style="text-align:center;margin-top:12px"><a class="btn ghost" href="index.html" style="display:inline-block;padding:11px 22px">전체 목차로</a></div></div>';
+  var ra=document.getElementById('resultArea'); ra.style.display='block'; ra.innerHTML=html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+renderQ();
+</script>
