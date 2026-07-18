@@ -1,0 +1,236 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>개요와 표현 · 매체의 이해와 주장 ③</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#127a86; --brand2:#3a9aa5; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#e7f2f3; --ok:#127a86; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.teal{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  /* outline structure */
+  .out{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+  .out .row{display:flex;gap:0;border-top:1px solid var(--line)}
+  .out .row:first-child{border-top:none}
+  .out .k{flex:0 0 66px;background:var(--soft);color:var(--brand);font-weight:800;padding:11px 8px;text-align:center;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .out .v{flex:1;padding:11px 12px;font-size:13.5px;line-height:1.5}
+  /* drag-free ordering: tap the role */
+  .part{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0;background:#fbfbf9;font-size:14.5px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .q{font-weight:800;font-size:15px;margin:8px 0 6px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt.center{text-align:center}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e0eff0;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  /* expression before/after */
+  .exbox{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0}
+  .exbox .bad{color:var(--warn);font-size:14px} .exbox .bad s{opacity:.7}
+  .exbox .good{color:var(--brand);font-weight:700;font-size:14px;margin-top:5px}
+  .exbox .tag{font-size:11px;font-weight:800;padding:1px 7px;border-radius:5px;margin-right:5px}
+  .tag-bad{background:#f6e2da;color:var(--warn)} .tag-good{background:#dbeeef;color:var(--brand)}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>주장하는 글 ② <small>4단원 · ② 개요 짜기 · 표현하기</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="outline" class="on">🗂️ 개요 짜기</button>
+    <button data-t="express">✍️ 표현하기</button>
+    <button data-t="check">🎯 점검 게임</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== OUTLINE ===== -->
+  <section id="outline" class="on">
+    <div class="card">
+      <span class="eyebrow">🗂️ 개요 짜기</span>
+      <h2 class="big" style="font-size:18px">글의 뼈대, 서론-본론-결론</h2>
+      <p class="lead">바로 쓰지 말고, 먼저 <b>뼈대(개요)</b>를 짜면 짜임새 있는 글이 돼.</p>
+      <div class="out">
+        <div class="row"><div class="k">서론</div><div class="v"><b>문제 상황</b>을 보여 준다<br><span class="mini">예) 자기 전에 스마트폰 쓰는 청소년이 많다</span></div></div>
+        <div class="row"><div class="k">본론</div><div class="v">주장을 뒷받침하는 <b>타당한 근거</b>를 제시<br><span class="mini">예) ①눈 건강 해침 ②수면에 악영향</span></div></div>
+        <div class="row"><div class="k">결론</div><div class="v">전체 내용을 <b>요약</b>하고 <b>주장을 강조</b>하며 마무리<br><span class="mini">예) 자기 전엔 스마트폰을 쓰지 말자</span></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 어느 단계에 들어갈까?</span>
+      <div id="outlineQ"></div>
+      <div class="scoreline" id="outlineScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('express')">표현하기 →</button></div>
+  </section>
+
+  <!-- ===== EXPRESS ===== -->
+  <section id="express">
+    <div class="card">
+      <span class="eyebrow">✍️ 표현하기</span>
+      <h2 class="big" style="font-size:18px">주장하는 글에 안 어울리는 말</h2>
+      <p class="lead">주장하는 글은 <b>객관적·명확</b>해야 해. 이런 표현은 피하자!</p>
+      <div class="kbox teal">🚫 <b>지나치게 감정적인</b> 표현 <span class="mini">(예: “참 한심하게 느껴진다.”)</span><br>🚫 <b>모호한(애매한)</b> 표현 <span class="mini">(예: “~하는 게 좋을 것 같다.”)</span><br>🚫 <b>지나치게 단정적인</b> 표현 <span class="mini">(예: “~만이 유일한 길이다.”)</span></div>
+      <p style="margin:8px 2px 4px" class="mini">✏️ 유나가 고쳐 쓴 예:</p>
+      <div class="exbox"><div class="bad"><span class="tag tag-bad">고치기 전</span>스마트폰을 놓지 못하는 친구들을 보면 참 <s>한심하게 느껴진다.</s></div>
+        <div class="good"><span class="tag tag-good">고친 후</span>→ 감정적인 표현을 빼고 객관적으로!</div></div>
+      <div class="exbox"><div class="bad"><span class="tag tag-bad">고치기 전</span>자기 전만이라도 스마트폰을 쓰지 않도록 <s>노력해야 할 것 같다.</s></div>
+        <div class="good"><span class="tag tag-good">고친 후</span>→ “노력해야 <b>한다.</b>” 모호함을 빼고 명확하게!</div></div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 이 표현, 주장하는 글에 알맞을까?</span>
+      <div id="expressQ"></div>
+      <div class="scoreline" id="expressScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('check')">점검 게임 →</button></div>
+  </section>
+
+  <!-- ===== CHECK ===== -->
+  <section id="check">
+    <div class="card" style="padding-bottom:8px">
+      <span class="eyebrow">🎯 주장하는 글 점검</span>
+      <h2 class="big" style="font-size:18px">잘 썼는지 확인하기</h2>
+      <p class="lead">주장하는 글을 다 쓴 뒤, 이렇게 점검해!</p>
+    </div>
+    <div id="checkList"></div>
+    <div class="scoreline" id="checkScore"></div>
+    <div class="foot">청계중 국어 1-2 · 4단원 · ② 주장하는 글(개요·표현)<br>진도와 점수는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 개요 단계 분류 ===== */
+const OUTLINE=[
+  {s:"“요즘 자기 전에 스마트폰을 사용하는 청소년이 많다.”",a:"서론",ex:"다룰 문제 상황을 보여 줌 → 서론"},
+  {s:"“어두운 곳에서 스마트폰을 오래 보면 눈 건강을 해친다.”",a:"본론",ex:"주장을 뒷받침하는 근거 → 본론"},
+  {s:"“그러므로 자기 전에는 스마트폰을 사용하지 말자.”",a:"결론",ex:"요약하고 주장을 강조하며 마무리 → 결론"},
+  {s:"“자기 전 스마트폰 사용은 수면의 질을 낮춘다.”",a:"본론",ex:"또 하나의 타당한 근거 → 본론"},
+];
+const OUT_OPS=["서론","본론","결론"];
+/* ===== 표현 O/X ===== */
+const EXPRESS=[
+  {q:"“이렇게 문제가 많은데도 스마트폰을 놓지 못하는 친구들이 참 한심하다.”",ok:false,ex:"지나치게 감정적인 표현 → 피해야 함"},
+  {q:"“연구 결과, 자기 전 스마트폰 사용자는 수면의 질이 낮았다.”",ok:true,ex:"객관적 사실을 명확히 → 알맞음 👍"},
+  {q:"“자기 전엔 스마트폰을 안 쓰는 게 좋을 것 같기도 하다.”",ok:false,ex:"모호한(애매한) 표현 → 명확하게 고쳐야 함"},
+  {q:"“그러므로 자기 전에는 스마트폰을 사용하지 말아야 한다.”",ok:true,ex:"주장을 분명하게 표현 → 알맞음 👍"},
+];
+/* ===== 점검 O/X ===== */
+const CHECK=[
+  {q:"주장이 한 문장으로 분명하게 드러나는가?",ok:true,ex:"주장은 분명해야 해 → 점검 항목 O"},
+  {q:"근거가 주장과 관련 있고, 믿을 만하며, 객관적인가?",ok:true,ex:"타당한 근거의 3조건! → 점검 항목 O"},
+  {q:"감정적이거나 모호한 표현이 있으면 그대로 둔다.",ok:false,ex:"그런 표현은 고쳐야 해 → 잘못된 점검"},
+  {q:"서론-본론-결론의 흐름이 자연스러운가?",ok:true,ex:"짜임새를 점검해야 해 → 점검 항목 O"},
+];
+
+/* ===== 상태 ===== */
+const KEY="mae3_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.outline=ST.outline||{}; ST.express=ST.express||{}; ST.check=ST.check||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+/* 개요 분류 (3지) */
+function renderOutline(){
+  const box=document.getElementById('outlineQ'); box.innerHTML='';
+  OUTLINE.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="part">${it.s}</div>`;
+    const w=document.createElement('div'); w.className='row3';
+    OUT_OPS.forEach(v=>{
+      const b=document.createElement('button'); b.className='opt center'; b.textContent=v;
+      if(ST.outline[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.outline[i]!==undefined)return;
+        ST.outline[i]=(v===it.a); save(); updateProg();
+        [...w.children].forEach(x=>{if(x.textContent===it.a)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('outlineScore',ST.outline,OUTLINE.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(ST.outline[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.outline[i]?'ok':'no');fb.innerHTML=(ST.outline[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('outlineScore',ST.outline,OUTLINE.length);
+}
+/* O/X 공통 */
+function renderOX(listId,data,store,scoreId,labels){
+  const box=document.getElementById(listId); box.innerHTML='';
+  data.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="q" style="font-weight:700;font-size:14px">${i+1}. ${it.q}</div>`;
+    const w=document.createElement('div'); w.className='row2';
+    labels.forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt center'; b.textContent=label;
+      const ans=it.ok?"O":"X";
+      if(store[i]!==undefined&&v===ans)b.classList.add('correct');
+      b.onclick=()=>{
+        if(store[i]!==undefined)return;
+        store[i]=(v===ans); save(); updateProg();
+        [...w.children].forEach((x,xi)=>{const xv=xi===0?"O":"X";if(xv===ans)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===ans?'ok':'no');fb.innerHTML=(v===ans?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn(scoreId,store,data.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(store[i]!==undefined){const ans=it.ok?"O":"X";const fb=document.createElement('div');fb.className='fb show '+(store[i]?'ok':'no');fb.innerHTML=(store[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn(scoreId,store,data.length);
+}
+function updateProg(){
+  const done=cnt(ST.outline)+cnt(ST.express)+cnt(ST.check);
+  const total=OUTLINE.length+EXPRESS.length+CHECK.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderOutline();
+renderOX('expressQ',EXPRESS,ST.express,'expressScore',[["O","👍 알맞음"],["X","🚫 피해야 함"]]);
+renderOX('checkList',CHECK,ST.check,'checkScore',[["O","✅ 맞는 점검"],["X","❌ 잘못된 점검"]]);
+updateProg();
+</script>

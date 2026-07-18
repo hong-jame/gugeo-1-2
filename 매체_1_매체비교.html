@@ -1,0 +1,219 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>매체 비교 · 매체의 이해와 주장 ①</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#127a86; --brand2:#3a9aa5; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#e7f2f3; --ok:#127a86; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.teal{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  .medias{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+  .medias .m{background:var(--soft);border:1px solid #bcdadd;border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;text-align:center}
+  /* compare table */
+  .cmp{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0}
+  .cmp .head{display:grid;grid-template-columns:74px 1fr 1fr}
+  .cmp .head>div{padding:9px 8px;font-weight:800;text-align:center;color:#fff;font-size:13.5px}
+  .cmp .head .lbl{background:#9a938a} .cmp .head .tv{background:#5a6b8c} .cmp .head .net{background:var(--brand)}
+  .cmp .r{display:grid;grid-template-columns:74px 1fr 1fr;border-top:1px solid var(--line)}
+  .cmp .r>div{padding:9px 8px;font-size:12.5px;line-height:1.45}
+  .cmp .r .k{background:#faf8f3;font-weight:800;color:var(--sub);display:flex;align-items:center;justify-content:center;text-align:center}
+  .cmp .r .tv{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  /* quiz */
+  .say{background:var(--soft);border:1px solid #bcdadd;border-radius:12px;padding:11px 13px;margin:6px 0 9px;font-size:15px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .q{font-weight:800;font-size:15px;margin:8px 0 6px}
+  .opt{display:block;width:100%;text-align:center;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e0eff0;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>매체 비교 <small>4단원 매체의 이해와 주장 · ① 대중매체 vs 개인 방송</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="what" class="on">📺 매체란?</button>
+    <button data-t="cmp">⚖️ TV vs 개인방송</button>
+    <button data-t="wise">🧐 현명하게 보기</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== WHAT ===== -->
+  <section id="what" class="on">
+    <div class="card">
+      <span class="eyebrow">4단원 · 매체의 이해와 주장</span>
+      <h2 class="big" style="font-size:18px">매체가 뭘까?</h2>
+      <div class="kbox teal"><b>대중매체</b> = 아주 많은 사람에게 <b>뉴스·정보를 전달</b>하는 수단.</div>
+      <div class="medias"><span class="m">📺 텔레비전</span><span class="m">📻 라디오</span><span class="m">📰 신문</span><span class="m">📖 잡지</span></div>
+      <p style="margin:10px 2px 2px">요즘은 <b>개인 인터넷 방송</b>도 아주 친숙해졌어. 개인이 직접 만드는 방송이지. 이 둘은 뭐가 다를까? 다음 탭에서 비교해 보자!</p>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('cmp')">비교하러 가기 →</button></div>
+  </section>
+
+  <!-- ===== COMPARE ===== -->
+  <section id="cmp">
+    <div class="card">
+      <span class="eyebrow">⚖️ 한눈에 비교</span>
+      <div class="cmp">
+        <div class="head"><div class="lbl"></div><div class="tv">📺 TV 방송</div><div class="net">💻 개인 방송</div></div>
+        <div class="r"><div class="k">만드는 사람</div><div class="tv">여러 방송 <b>전문가</b></div><div><b>누구나</b>(비전문가도)</div></div>
+        <div class="r"><div class="k">방송 내용</div><div class="tv"><b>대중적</b>·다양한 주제</div><div><b>한 주제</b> 집중, 좋아하는 것</div></div>
+        <div class="r"><div class="k">소통 방식</div><div class="tv"><b>일방적</b> 전달</div><div>채팅·댓글로 <b>실시간</b></div></div>
+        <div class="r"><div class="k">영향력</div><div class="tv">오래 큰 영향(줄기 시작)</div><div><b>빠르게</b> 커짐</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 어느 방송의 특징?</span>
+      <div id="cmpQ"></div>
+      <div class="scoreline" id="cmpScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('wise')">현명하게 보기 →</button></div>
+  </section>
+
+  <!-- ===== WISE ===== -->
+  <section id="wise">
+    <div class="card">
+      <span class="eyebrow">🧐 현명한 시청자</span>
+      <h2 class="big" style="font-size:18px">따지면서 보자</h2>
+      <p class="lead">두 방송 모두 우리 생각·행동에 <b>큰 영향</b>을 줘. 그래서 <b>그냥 믿지 말고 따져 봐야</b> 해.</p>
+      <div class="kbox teal">✅ 방송의 <b>정보가 정확한지</b> 따진다<br>✅ 방송 <b>내용이 적절한지</b> 따진다<br>✅ <b>검증 안 된 정보·가짜 뉴스</b>를 조심한다<br>✅ <b>좋은 콘텐츠를 가려내는 능력</b>을 기른다</div>
+      <p class="mini" style="margin:6px 2px">💡 가짜 뉴스는 개인 방송뿐 아니라 <b>TV에도</b> 있을 수 있어. 어떤 방송이든 따지며 봐야 해!</p>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 바람직한 시청 태도?</span>
+      <div id="wiseQ"></div>
+      <div class="scoreline" id="wiseScore"></div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 4단원 매체의 이해와 주장 · ① 매체 비교<br>진도와 점수는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 비교 게임 ===== */
+const CMP=[
+  {s:"여러 방송 전문가(PD·감독 등)가 함께 만든다.",a:"TV",ex:"전문가가 참여 → 텔레비전 방송"},
+  {s:"전문가가 아니어도 누구나 만들 수 있다.",a:"개인",ex:"개인이 주도, 비전문가도 가능 → 개인 인터넷 방송"},
+  {s:"채팅·댓글로 시청자와 실시간으로 소통한다.",a:"개인",ex:"실시간 소통 → 개인 인터넷 방송"},
+  {s:"주로 대중적이고 다양한 주제를 다룬다.",a:"TV",ex:"대중적·다양 → 텔레비전 방송"},
+  {s:"하나의 주제를 집중해서 다루는 경우가 많다.",a:"개인",ex:"한 주제 집중 → 개인 인터넷 방송"},
+  {s:"시청자에게 방송 내용을 일방적으로 전달한다.",a:"TV",ex:"일방적 전달 → 텔레비전 방송"},
+];
+const CMP_OPS=[["TV","📺 TV 방송"],["개인","💻 개인 방송"]];
+/* ===== 태도 O/X ===== */
+const WISE=[
+  {q:"개인 인터넷 방송의 정보는 다 사실이니 그대로 믿는다.",ok:false,ex:"검증 안 된 정보도 많아. 정확한지 따져 봐야 해."},
+  {q:"방송 정보가 정확한지 따지면서 시청한다.",ok:true,ex:"현명한 시청 태도! 👍"},
+  {q:"가짜 뉴스는 텔레비전 방송에는 절대 없다.",ok:false,ex:"TV에도 가짜 뉴스가 나올 수 있어. 어떤 방송이든 따져야 해."},
+  {q:"좋은 콘텐츠를 가려내는 능력을 기른다.",ok:true,ex:"수많은 방송 속에서 꼭 필요한 힘이야! 👍"},
+];
+
+/* ===== 상태 ===== */
+const KEY="mae1_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.cmp=ST.cmp||{}; ST.wise=ST.wise||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+function renderCmp(){
+  const box=document.getElementById('cmpQ'); box.innerHTML='';
+  CMP.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="say">${it.s}</div>`;
+    const w=document.createElement('div'); w.className='row2';
+    CMP_OPS.forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=label;
+      if(ST.cmp[i]!==undefined&&v===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.cmp[i]!==undefined)return;
+        ST.cmp[i]=(v===it.a); save(); updateProg();
+        [...w.children].forEach(x=>{const xv=CMP_OPS.find(o=>o[1]===x.textContent)[0];if(xv===it.a)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===it.a?'ok':'no');fb.innerHTML=(v===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('cmpScore',ST.cmp,CMP.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(ST.cmp[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.cmp[i]?'ok':'no');fb.innerHTML=(ST.cmp[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('cmpScore',ST.cmp,CMP.length);
+}
+function renderWise(){
+  const box=document.getElementById('wiseQ'); box.innerHTML='';
+  WISE.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="q" style="font-weight:700;font-size:14.5px">${i+1}. ${it.q}</div>`;
+    const w=document.createElement('div'); w.className='row2';
+    [["O","👍 바람직함"],["X","👎 아니야"]].forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=label;
+      const ans=it.ok?"O":"X";
+      if(ST.wise[i]!==undefined&&v===ans)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.wise[i]!==undefined)return;
+        ST.wise[i]=(v===ans); save(); updateProg();
+        [...w.children].forEach((x,xi)=>{const xv=xi===0?"O":"X";if(xv===ans)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===ans?'ok':'no');fb.innerHTML=(v===ans?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('wiseScore',ST.wise,WISE.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(ST.wise[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.wise[i]?'ok':'no');fb.innerHTML=(ST.wise[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('wiseScore',ST.wise,WISE.length);
+}
+function updateProg(){
+  const done=cnt(ST.cmp)+cnt(ST.wise);
+  const total=CMP.length+WISE.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderCmp(); renderWise(); updateProg();
+</script>

@@ -95,6 +95,15 @@ const UNITS=[
      {k:"dan3_v1", total:13, count:s=>cnt(s.gen)+cnt(s.field)+cnt(s.media)},
      {k:"dan4_v1", total:11, count:s=>cnt(s.refine)+cnt(s.quiz)}
    ]},
+  {no:"4", title:"매체의 이해와 주장", desc:"매체 비교 · 주장하는 글 쓰기",
+   href:"4단원_매체의이해와주장_목차.html", ready:true,
+   subs:["대중매체·개인방송","주장하는 글"],
+   keys:[
+     {k:"mae1_v1", total:10, count:s=>cnt(s.cmp)+cnt(s.wise)},
+     {k:"mae2_v1", total:10, count:s=>cnt(s.claim)+cnt(s.crit)+cnt(s.pick)},
+     {k:"mae3_v1", total:12, count:s=>cnt(s.outline)+cnt(s.express)+cnt(s.check)},
+     {k:"mae4_v1", total:8,  count:s=>cnt(s.quiz)}
+   ]},
 ];
 function cnt(o){return o?Object.keys(o).length:0}
 function unitProgress(u){

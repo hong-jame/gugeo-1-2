@@ -1,0 +1,118 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>4단원 매체의 이해와 주장 · 목차</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#127a86; --brand2:#3a9aa5; --gold:#c8973f;
+    --soft:#e7f2f3; --sh:0 3px 14px rgba(0,0,0,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.7;font-size:17px;padding-bottom:40px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .back{display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;margin-bottom:14px}
+  .hero{background:linear-gradient(135deg,#127a86,#0d5c66);color:#fff;padding:22px 20px 26px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;bottom:-50px;width:170px;height:170px;background:rgba(255,255,255,.06);border-radius:50%}
+  .hero .u{font-size:13px;font-weight:700;opacity:.9;letter-spacing:.5px}
+  .hero h1{font-size:25px;margin:4px 0 6px;letter-spacing:-.5px;font-weight:800}
+  .hero p{margin:0;font-size:14px;opacity:.92;line-height:1.55}
+  .overall{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0;box-shadow:var(--sh)}
+  .overall .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+  .overall .prog{height:8px;background:var(--line);border-radius:8px;margin-top:9px;overflow:hidden}
+  .overall .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .6s}
+  .subhead{display:flex;align-items:center;gap:8px;margin:16px 2px 2px;font-weight:800;color:var(--brand);font-size:15px}
+  .subhead .l{flex:1;height:1px;background:var(--line)}
+  .mod{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px;margin:10px 0;box-shadow:var(--sh);transition:.15s}
+  .mod:active{transform:scale(.99)}
+  .mod .top{display:flex;align-items:flex-start;gap:12px}
+  .mod .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .mod .t{flex:1;min-width:0}
+  .mod .step{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.5px}
+  .mod h3{margin:1px 0 3px;font-size:16.5px;letter-spacing:-.3px}
+  .mod .d{font-size:13px;color:var(--sub);line-height:1.5}
+  .mod .go{color:var(--brand);font-weight:800;font-size:20px;align-self:center}
+  .mod .prog{height:6px;background:var(--line);border-radius:6px;margin-top:12px;overflow:hidden}
+  .mod .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .5s}
+  .mod .pt{font-size:11px;color:var(--sub);font-weight:700;margin-top:5px;display:flex;justify-content:space-between}
+  .mod .pt .done{color:var(--brand)}
+  .note{background:#fbf6ec;border:1px solid #ecdcbb;border-radius:12px;padding:11px 13px;margin:16px 0;font-size:12.5px;color:#7a5f2a;line-height:1.6}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:22px 10px 6px;line-height:1.7}
+</style>
+
+<div class="hero">
+  <div class="wrap" style="padding:0 16px">
+    <a class="back" href="index.html">← 전체 목차</a>
+    <div class="u">4단원</div>
+    <h1>매체의 이해와 주장</h1>
+    <p>대중매체와 개인 인터넷 방송을 <b>비교</b>하고, 타당한 근거로 <b>주장하는 글</b>을 쓰는 법을 배워요. 📺✍️</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="overall">
+    <div class="row"><span>📊 이 단원 전체 진도</span><span id="allPct">0%</span></div>
+    <div class="prog"><i id="allBar"></i></div>
+  </div>
+
+  <div class="subhead">📺 (1) 대중매체와 개인 인터넷 방송 <span class="l"></span></div>
+  <div id="g1"></div>
+  <div class="subhead">✍️ (2) 주장하는 글 쓰기 <span class="l"></span></div>
+  <div id="g2"></div>
+  <div class="subhead">📱 한 걸음 더 · 마무리 <span class="l"></span></div>
+  <div id="g3"></div>
+
+  <div class="note">📌 이 자료는 교과서를 바탕으로 만든 <b>학급·개인 학습용</b>입니다. 기사문·예시 글 등 원문은 <b>교과서를 펴서</b> 함께 보며 학습하세요.</div>
+  <div class="foot">청계중학교 국어 1-2 · 4. 매체의 이해와 주장<br>진도와 점수는 이 기기에 자동 저장돼요</div>
+</div>
+
+<script>
+const MODULES=[
+  {group:"g1", step:"STEP 1", ic:"📺", title:"매체 비교",
+   d:"대중매체와 개인 인터넷 방송의 특성·영향력을 비교하고, 현명한 시청 태도를 배워요.",
+   href:"매체_1_매체비교.html",
+   key:"mae1_v1", total:10, count:s=>cnt(s.cmp)+cnt(s.wise)},
+  {group:"g2", step:"STEP 2", ic:"🎯", title:"주장하는 글 ① 주장·근거",
+   d:"주장을 한 문장으로 정하고, 타당한 근거(관련·신뢰·객관)를 고르는 연습을 해요.",
+   href:"매체_2_주장과근거.html",
+   key:"mae2_v1", total:10, count:s=>cnt(s.claim)+cnt(s.crit)+cnt(s.pick)},
+  {group:"g2", step:"STEP 3", ic:"✍️", title:"주장하는 글 ② 개요·표현",
+   d:"서론-본론-결론으로 개요를 짜고, 주장하는 글에 알맞은 표현을 익혀요.",
+   href:"매체_3_개요와표현.html",
+   key:"mae3_v1", total:12, count:s=>cnt(s.outline)+cnt(s.express)+cnt(s.check)},
+  {group:"g3", step:"STEP 4", ic:"📱", title:"한 걸음 더 · 단원 마무리",
+   d:"「나는야 호모 미디어쿠스」를 읽고, 4단원 전체를 총정리·종합 퀴즈로 마무리해요.",
+   href:"매체_4_한걸음더_마무리.html",
+   key:"mae4_v1", total:8, count:s=>cnt(s.quiz)},
+];
+function cnt(o){return o?Object.keys(o).length:0}
+function modPct(m){
+  try{const s=JSON.parse(localStorage.getItem(m.key)||"{}");return Math.min(100,Math.round(Math.min(m.total,m.count(s))/m.total*100));}
+  catch(e){return 0}
+}
+function render(){
+  let sumDone=0,sumTot=0; const html={g1:'',g2:'',g3:''};
+  MODULES.forEach(m=>{
+    const pct=modPct(m); const done=pct>=100;
+    sumTot+=m.total; sumDone+=Math.round(pct/100*m.total);
+    html[m.group]+=`<a class="mod" href="${m.href}">
+      <div class="top"><div class="ic">${m.ic}</div>
+        <div class="t"><div class="step">${m.step}</div><h3>${m.title}</h3><div class="d">${m.d}</div></div>
+        <div class="go">→</div></div>
+      <div class="prog"><i style="width:${pct}%"></i></div>
+      <div class="pt"><span>학습 진도</span><span class="${done?'done':''}">${done?'✅ 완료':pct+'%'}</span></div>
+    </a>`;
+  });
+  document.getElementById('g1').innerHTML=html.g1;
+  document.getElementById('g2').innerHTML=html.g2;
+  document.getElementById('g3').innerHTML=html.g3;
+  const all=sumTot?Math.round(sumDone/sumTot*100):0;
+  document.getElementById('allPct').textContent=all+'%';
+  document.getElementById('allBar').style.width=all+'%';
+}
+render();
+window.addEventListener('pageshow',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+</script>

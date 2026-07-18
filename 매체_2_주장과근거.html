@@ -1,0 +1,233 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>주장과 근거 · 매체의 이해와 주장 ②</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6459;
+    --line:#e5dfd2; --brand:#127a86; --brand2:#3a9aa5; --gold:#c8973f;
+    --green:#2f6f4e; --warn:#b4532a; --soft:#e7f2f3; --ok:#127a86; --no:#b4532a;
+    --sh:0 2px 10px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.75;font-size:17px;padding-bottom:70px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .htop{max-width:640px;margin:0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:10px}
+  .htop h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.3px;flex:1}
+  .htop h1 small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:1px}
+  .pill{font-size:11px;background:var(--brand);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .bar{height:5px;background:var(--line)} .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .4s}
+  nav.tabs{display:flex;gap:6px;max-width:640px;margin:0 auto;padding:8px 14px 10px;overflow-x:auto}
+  nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--sub);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  section{display:none;padding-top:14px} section.on{display:block;animation:f .3s}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:12px 0;box-shadow:var(--sh)}
+  h2.big{font-size:20px;margin:6px 2px 2px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;margin:2px 2px 10px}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .kbox{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+  .kbox.teal{border-color:var(--brand);background:var(--soft)}
+  .kbox b{color:var(--ink)}
+  /* steps */
+  .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin:10px 0}
+  .flow .s{background:var(--soft);border:1px solid #bcdadd;border-radius:20px;padding:5px 11px;font-weight:800;font-size:12.5px;color:var(--brand)}
+  .flow .s.on{background:var(--brand);color:#fff}
+  .flow .a{color:var(--sub);font-weight:800}
+  .claim{background:var(--soft);border:1.5px solid var(--brand);border-radius:12px;padding:11px 13px;margin:8px 0;font-weight:700;text-align:center;font-size:15px}
+  /* 3 criteria */
+  .crit{display:flex;gap:10px;align-items:flex-start;margin:9px 0}
+  .crit .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .crit b{color:var(--ink)} .crit .d{font-size:13.5px;color:var(--sub)}
+  /* source card */
+  .src{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0;background:#fbfbf9}
+  .src .from{font-size:11.5px;font-weight:800;color:var(--brand)}
+  .src .txt{font-size:14px;line-height:1.5;margin-top:3px}
+  .qlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--gold)}
+  .q{font-weight:800;font-size:15px;margin:8px 0 6px}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;margin:6px 0;font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt.center{text-align:center}
+  .opt:active{transform:scale(.99)}
+  .opt.correct{border-color:var(--ok);background:#e0eff0;font-weight:700}
+  .opt.wrong{border-color:#d9a;background:#faeef0} .opt.dim{opacity:.5}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fb{margin-top:8px;font-size:14px;font-weight:700;display:none}
+  .fb.show{display:block} .fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+  .scoreline{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .btn{display:inline-block;border:none;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;cursor:pointer}
+  .foot{text-align:center;color:var(--sub);font-size:11.5px;padding:20px 10px 6px;line-height:1.7}
+  .mini{font-size:12px;color:var(--sub)}
+</style>
+
+<header>
+  <div class="htop">
+    <div style="flex:1"><h1>주장하는 글 ① <small>4단원 · ② 주장 정하기 · 근거 마련하기</small></h1></div>
+    <span class="pill" id="pill">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs">
+    <button data-t="claim" class="on">🎯 주장 정하기</button>
+    <button data-t="crit">🔎 좋은 근거란</button>
+    <button data-t="pick">🧪 근거 고르기</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== CLAIM ===== -->
+  <section id="claim" class="on">
+    <div class="card">
+      <span class="eyebrow">② 주장하는 글 쓰기</span>
+      <h2 class="big" style="font-size:18px">주장하는 글은 이렇게 써</h2>
+      <p class="lead">주장하는 글 = 내 <b>의견(주장)</b>을 <b>타당한 근거</b>로 뒷받침해 남을 설득하는 글이야. 쓰는 순서는:</p>
+      <div class="flow"><span class="s on">주장 정하기</span><span class="a">→</span><span class="s on">근거 마련</span><span class="a">→</span><span class="s">개요 짜기</span><span class="a">→</span><span class="s">표현하기</span></div>
+      <p class="mini" style="text-align:center">이 모듈에서는 앞의 두 단계! (뒤 두 단계는 다음 모듈에서)</p>
+      <div class="kbox teal"><b>주장</b>은 <b>한 문장</b>으로, 분명하게!<br><span class="mini">예) 유나의 주장 ↓</span></div>
+      <div class="claim">“자기 전에 스마트폰을 사용하지 말자.”</div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 어느 것이 ‘주장’일까?</span>
+      <div id="claimQ"></div>
+      <div class="scoreline" id="claimScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('crit')">좋은 근거란? →</button></div>
+  </section>
+
+  <!-- ===== CRITERIA ===== -->
+  <section id="crit">
+    <div class="card">
+      <span class="eyebrow">🔎 타당한 근거의 조건</span>
+      <h2 class="big" style="font-size:18px">아무 근거나 안 돼!</h2>
+      <p class="lead">주장을 뒷받침하려면 근거가 이 <b>3가지</b>를 갖춰야 해.</p>
+      <div class="crit"><div class="n">1</div><div><b>관련성</b> — 내 주장과 <b>관련이 있는가?</b><div class="d">엉뚱한 이야기면 X</div></div></div>
+      <div class="crit"><div class="n">2</div><div><b>신뢰성</b> — <b>믿을 만한가?</b> (출처가 분명한가)<div class="d">전문가·기관·연구 결과 등</div></div></div>
+      <div class="crit"><div class="n">3</div><div><b>객관성</b> — <b>누구나 인정할 사실인가?</b><div class="d">‘내 경험상~’ 같은 개인적인 것은 약함</div></div></div>
+      <div class="kbox">💡 자료를 쓸 땐 <b>출처</b>를 꼭 적어 둬야 해!</div>
+    </div>
+    <div class="card">
+      <span class="eyebrow">🎯 이 근거, 써도 될까?</span>
+      <div id="critQ"></div>
+      <div class="scoreline" id="critScore"></div>
+    </div>
+    <div style="text-align:center;margin:6px 0"><button class="btn" onclick="go('pick')">근거 고르기 실전 →</button></div>
+  </section>
+
+  <!-- ===== PICK ===== -->
+  <section id="pick">
+    <div class="card">
+      <span class="eyebrow">🧪 실전 · 근거 고르기</span>
+      <h2 class="big" style="font-size:17px">유나의 주장에 쓸 자료는?</h2>
+      <div class="claim" style="font-size:14px">주장: “자기 전에 스마트폰을 사용하지 말자.”</div>
+      <p class="lead">유나가 찾은 자료들이야. 이 주장에 <b>근거로 쓸 수 있는지</b> 판단해 봐!</p>
+      <div id="pickList"></div>
+      <div class="scoreline" id="pickScore"></div>
+    </div>
+    <div class="foot">청계중 국어 1-2 · 4단원 · ② 주장하는 글(주장·근거)<br>진도와 점수는 이 기기에 저장돼요</div>
+  </section>
+</div>
+
+<script>
+/* ===== 주장 고르기 ===== */
+const CLAIM=[
+  {q:"다음 중 ‘주장’에 해당하는 문장은?",ops:["자기 전에 스마트폰을 사용하지 말자.","스마트폰은 2007년에 처음 나왔다.","오늘 날씨가 흐리다."],a:0,ex:"‘~하자/~해야 한다’처럼 의견·요구를 담은 문장이 주장!"},
+  {q:"주장을 쓸 때 알맞은 것은?",ops:["여러 문장으로 길게, 애매하게","한 문장으로 분명하게","질문 형태로만"],a:1,ex:"주장은 한 문장으로 분명하게 밝혀야 설득력이 생겨."},
+];
+/* ===== 근거 조건 판단 ===== */
+const CRIT=[
+  {q:"“나는 밤에 스마트폰을 봤더니 눈이 나빠진 것 같아.” (내 개인적인 느낌)",ok:false,ex:"개인의 경험·느낌이라 객관성이 약해 → 근거로 부족"},
+  {q:"“○○대학교 병원 안과 교수: 어두운 곳에서 스마트폰을 오래 보면 안압이 높아진다.”",ok:true,ex:"전문가 의견(신뢰성) + 주장과 관련(관련성) → 좋은 근거!"},
+  {q:"“스마트 기술이 발달하며 운동 방법이 변하고 있다.” (자기 전 스마트폰 주장과 무관)",ok:false,ex:"주장과 관련이 없어 → 근거로 부적절"},
+  {q:"“대학교 연구진: 자기 전 스마트폰 사용자는 수면 시간이 짧고 자주 깬다.”",ok:true,ex:"연구 결과(신뢰·객관) + 주장과 관련 → 좋은 근거!"},
+];
+/* ===== 실전 자료 판단 ===== */
+const PICK=[
+  {from:"KBS 뉴스 · 안과 교수 인터뷰",txt:"어두운 곳에서 스마트폰을 오래 보면 눈 건강에 매우 좋지 않고 안압이 높아질 수 있다.",a:true,ex:"신뢰·관련 모두 O → 근거로 활용! (눈 건강 근거)"},
+  {from:"매경헬스 · 잡지",txt:"스마트 기기를 몸에 차고 운동하면 운동량이 자동으로 측정된다.",a:false,ex:"‘자기 전 스마트폰’ 주장과 관련 없음 → 제외"},
+  {from:"우리 반 학생과의 면담",txt:"자기 전에 백색 소음을 들으면 편안히 잠들 수 있어 좋다.",a:false,ex:"개인 경험이라 객관적이지 않고 주장과도 어긋남 → 제외"},
+  {from:"헬스조선 · 대학 연구진",txt:"자기 전 스마트폰 사용자는 수면의 질이 낮고 우울·불안 수준이 더 높았다.",a:true,ex:"연구 결과로 신뢰·객관 O, 주장과 관련 O → 활용! (수면 근거)"},
+];
+
+/* ===== 상태 ===== */
+const KEY="mae2_v1";
+let ST=JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.claim=ST.claim||{}; ST.crit=ST.crit||{}; ST.pick=ST.pick||{};
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function cnt(o){return o?Object.keys(o).length:0}
+
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function scoreFn(el,store,total){const d=cnt(store),ok=Object.values(store).filter(Boolean).length;document.getElementById(el).textContent=d?`맞힌 개수 ${ok} / ${total}`:''}
+
+/* 주장 고르기 (일반 3지선다) */
+function renderClaim(){
+  const box=document.getElementById('claimQ'); box.innerHTML='';
+  CLAIM.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    c.innerHTML=`<div class="qlabel">${i+1}번</div><div class="q">${it.q}</div>`;
+    it.ops.forEach((o,k)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      if(ST.claim[i]!==undefined&&k===it.a)b.classList.add('correct');
+      b.onclick=()=>{
+        if(ST.claim[i]!==undefined)return;
+        ST.claim[i]=(k===it.a); save(); updateProg();
+        [...c.querySelectorAll('.opt')].forEach((x,xi)=>{if(xi===it.a)x.classList.add('correct');else if(xi===k)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(k===it.a?'ok':'no');fb.innerHTML=(k===it.a?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn('claimScore',ST.claim,CLAIM.length);
+      };
+      c.appendChild(b);
+    });
+    if(ST.claim[i]!==undefined){const fb=document.createElement('div');fb.className='fb show '+(ST.claim[i]?'ok':'no');fb.innerHTML=(ST.claim[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn('claimScore',ST.claim,CLAIM.length);
+}
+/* O/X 판단 공통 */
+function renderOX(listId,data,store,scoreId,withSrc){
+  const box=document.getElementById(listId); box.innerHTML='';
+  data.forEach((it,i)=>{
+    const c=document.createElement('div'); c.style.margin='14px 0';
+    if(withSrc){
+      c.innerHTML=`<div class="src"><div class="from">📄 ${it.from}</div><div class="txt">“${it.txt}”</div></div>`;
+    }else{
+      c.innerHTML=`<div class="q" style="font-weight:700;font-size:14px">${i+1}. ${it.q}</div>`;
+    }
+    const w=document.createElement('div'); w.className='row2';
+    const labels = withSrc ? [["O","✅ 근거로 쓴다"],["X","🚫 뺀다"]] : [["O","⭕ 좋은 근거"],["X","❌ 부족함"]];
+    labels.forEach(([v,label])=>{
+      const b=document.createElement('button'); b.className='opt center'; b.textContent=label;
+      const ans=it.ok!==undefined?(it.ok?"O":"X"):(it.a?"O":"X");
+      if(store[i]!==undefined&&v===ans)b.classList.add('correct');
+      b.onclick=()=>{
+        if(store[i]!==undefined)return;
+        store[i]=(v===ans); save(); updateProg();
+        [...w.children].forEach((x,xi)=>{const xv=xi===0?"O":"X";if(xv===ans)x.classList.add('correct');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+        const fb=document.createElement('div');fb.className='fb show '+(v===ans?'ok':'no');fb.innerHTML=(v===ans?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);
+        scoreFn(scoreId,store,data.length);
+      };
+      w.appendChild(b);
+    });
+    c.appendChild(w);
+    if(store[i]!==undefined){const ans=it.ok!==undefined?(it.ok?"O":"X"):(it.a?"O":"X");const fb=document.createElement('div');fb.className='fb show '+(store[i]?'ok':'no');fb.innerHTML=(store[i]?'⭕ ':'💡 ')+it.ex;c.appendChild(fb);}
+    box.appendChild(c);
+  });
+  scoreFn(scoreId,store,data.length);
+}
+function updateProg(){
+  const done=cnt(ST.claim)+cnt(ST.crit)+cnt(ST.pick);
+  const total=CLAIM.length+CRIT.length+PICK.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pill').textContent=pct+'%';
+}
+renderClaim();
+renderOX('critQ',CRIT,ST.crit,'critScore',false);
+renderOX('pickList',PICK,ST.pick,'pickScore',true);
+updateProg();
+</script>
