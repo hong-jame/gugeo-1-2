@@ -183,10 +183,69 @@
     }catch(e){}
   }
 
+  /* ---------- 다음 학습 바로가기 (넷플릭스식) ---------- */
+  var SEQ=[
+    {f:"하늘은맑건만_1_어휘와읽기.html", t:"마음 읽기·뜻 읽기"},   // 다음은 아래 항목 t가 아니라, 각 항목의 "다음 항목"을 링크로 씀
+    {f:"하늘은맑건만_2_심리와의도.html", t:"학습활동(사건·갈등·인물)"},
+    {f:"하늘은맑건만_3_학습활동.html", t:"토의 배우기"},
+    {f:"토의하기_1_토의배우기.html", t:"긴긴밤·1단원 마무리"},
+    {f:"한걸음더_긴긴밤_단원마무리.html", t:"[2단원] 추론이란?"},
+    {f:"추론_1_추론이란.html", t:"추론하며 읽기"},
+    {f:"추론_2_추론하며읽기.html", t:"추론하며 듣기"},
+    {f:"추론_3_추론하며듣기.html", t:"한 걸음 더·2단원 마무리"},
+    {f:"추론_4_한걸음더_마무리.html", t:"[3단원] 단어의 짜임"},
+    {f:"단어_1_단어의짜임.html", t:"새말 만들기"},
+    {f:"단어_2_새말만들기.html", t:"어휘의 양상"},
+    {f:"단어_3_어휘의양상.html", t:"한 걸음 더·3단원 마무리"},
+    {f:"단어_4_한걸음더_마무리.html", t:"[4단원] 매체 비교"},
+    {f:"매체_1_매체비교.html", t:"주장과 근거"},
+    {f:"매체_2_주장과근거.html", t:"개요와 표현"},
+    {f:"매체_3_개요와표현.html", t:"한 걸음 더·4단원 마무리"},
+    {f:"매체_4_한걸음더_마무리.html", t:""}  // 마지막
+  ];
+  function curFile(){ try{ return decodeURIComponent(location.pathname.split("/").pop()||""); }catch(e){ return ""; } }
+  function isComplete(){ var p=document.querySelector(".pill"); return p && p.textContent.replace(/\s/g,"")==="100%"; }
+  function setupNext(){
+    try{
+      var cf=curFile(), idx=-1;
+      for(var i=0;i<SEQ.length;i++){ if(SEQ[i].f===cf){ idx=i; break; } }
+      if(idx<0) return; // 학습 시퀀스 페이지가 아님
+      var last = (idx>=SEQ.length-1);
+      var next = last ? {f:"index.html", t:"전체 목차", home:true} : {f:SEQ[idx+1].f, t:SEQ[idx].t, home:false};
+      var shown=false, bar;
+      function show(){
+        if(shown || !isComplete()) return;
+        shown=true;
+        bar=document.createElement("div");
+        bar.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:9996;background:#fff;border-top:1px solid #e5dfd2;box-shadow:0 -4px 16px rgba(0,0,0,.12);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.8,.2,1);font-family:inherit";
+        var label = last ? "🎉 전체 학습을 마쳤어요!" : ("다음 → " + next.t);
+        var btn = last ? "홈으로" : "이어서 ▶";
+        bar.innerHTML='<div style="max-width:616px;margin:0 auto;display:flex;align-items:center;gap:10px">'
+          +'<div style="flex:1;min-width:0"><div style="font-size:11.5px;font-weight:800;color:#2f6f4e">✅ 이 학습 완료!</div>'
+          +'<div style="font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2b2b2b">'+label+'</div></div>'
+          +'<a href="'+next.f+'" style="flex:0 0 auto;background:#2f6f4e;color:#fff;font-weight:800;font-size:15px;padding:11px 18px;border-radius:12px;text-decoration:none">'+btn+'</a>'
+          +'<button aria-label="닫기" style="flex:0 0 auto;background:none;border:none;font-size:20px;color:#9a938a;cursor:pointer;padding:4px">✕</button></div>';
+        document.body.appendChild(bar);
+        if(ttsBtn) ttsBtn.style.bottom="88px";
+        if(hud) hud.style.bottom="92px";
+        try{ document.body.style.paddingBottom="150px"; }catch(e){}
+        requestAnimationFrame(function(){ bar.style.transform="translateY(0)"; });
+        bar.querySelector("button").onclick=function(){
+          bar.style.transform="translateY(120%)";
+          if(ttsBtn) ttsBtn.style.bottom="16px";
+          if(hud) hud.style.bottom="18px";
+          try{ document.body.style.paddingBottom=""; }catch(e){}
+        };
+      }
+      show();
+      var iv=setInterval(function(){ if(shown){ clearInterval(iv); return; } show(); }, 700);
+    }catch(e){}
+  }
+
   /* ---------- 초기화 ---------- */
   function init(){
     touchDay(); save(S);
-    makeTTS(); updateHud();
+    makeTTS(); updateHud(); setupNext();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
